@@ -60,6 +60,9 @@
     "eyebrow": "Empresas locales. Sin comisión de plataforma.",
     "title": "<line>Alquila un coche en</line><line>{city}</line>",
     "titlePrefix": "Alquila un coche en",
+
+    "imageAlt": "Coches de alquiler de lujo alineados al atardecer en {place}",
+
     "subtitle": "Compara marcas, modelos y tipos de coche en {country}. Tarifas diarias y mensuales, en la moneda que elijas."
   },
   "Search": {
@@ -257,6 +260,8 @@
     "perMonthShort": "/ mes",
     "call": "Llamar",
     "whatsapp": "WhatsApp",
+    "phoneIconAlt": "Icono de teléfono",
+    "whatsappIconAlt": "Icono de WhatsApp",
     "home": "Inicio",
     "breadcrumb": "Ruta de navegación",
     "share": "Compartir",

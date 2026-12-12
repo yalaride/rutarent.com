@@ -61,6 +61,8 @@
     "eyebrow": "Loueurs locaux. Aucun frais de plateforme.",
     "title": "<line>Louer une voiture à</line><line>{city}</line>",
     "titlePrefix": "Louer une voiture à",
+    "imageAlt": "Voitures de location de luxe alignées au coucher du soleil à {place}",
+
     "subtitle": "Comparez marques, modèles et types de voiture en {country}. Tarifs journaliers et mensuels, dans la devise de votre choix."
   },
   "Search": {
@@ -258,6 +260,8 @@
     "perMonthShort": "/ mois",
     "call": "Appeler",
     "whatsapp": "WhatsApp",
+    "phoneIconAlt": "Icône de téléphone",
+    "whatsappIconAlt": "Icône WhatsApp",
     "home": "Accueil",
     "breadcrumb": "Fil d'Ariane",
     "share": "Partager",

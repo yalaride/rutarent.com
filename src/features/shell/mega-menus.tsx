@@ -479,7 +479,7 @@ export function DesktopMenus({ nav }: { nav: HeaderNavModel }) {
                         {brand.logo ? (
                           <Image
                             src={brand.logo}
-                            alt=""
+                            alt={brand.name}
                             width={16}
                             height={16}
                             className="h-full w-full object-contain"

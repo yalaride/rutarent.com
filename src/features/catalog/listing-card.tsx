@@ -3,6 +3,7 @@
 import * as React from "react";
 import Image from "next/image";
 import { MapPin, Star, Crown } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { Badge } from "@/components/ui/badge";
 
 import { Link } from "@/i18n/navigation";
@@ -91,6 +92,7 @@ export function ListingCard({
   variant?: "vertical" | "responsive";
   hideFooter?: boolean;
 }) {
+  const t = useTranslations("Listings");
   const [currentImageIndex, setCurrentImageIndex] = React.useState(0);
   const [isLiked, setIsLiked] = React.useState(false);
   const [contactModal, setContactModal] =
@@ -124,6 +126,8 @@ export function ListingCard({
   const monthlyUnit = formatUnit(listing.perMonthLabel, "mon");
   const viewOfferLabel = listing.viewOfferLabel || "View Offer";
   const visibleHorizontalDots = Math.min(images.length, 4);
+  const phoneIconAlt = t("phoneIconAlt");
+  const whatsappIconAlt = t("whatsappIconAlt");
 
   const featuresList = React.useMemo(
     () =>
@@ -189,9 +193,7 @@ export function ListingCard({
         >
           <HeartIcon
             className={`size-4 transition-colors ${
-              isLiked
-                ? "fill-danger text-danger"
-                : "text-text-primary"
+              isLiked ? "fill-danger text-danger" : "text-text-primary"
             }`}
           />
         </button>
@@ -337,7 +339,7 @@ export function ListingCard({
                 <Image
                   unoptimized
                   src="/icons/phone.svg"
-                  alt=""
+                  alt={phoneIconAlt}
                   width={20}
                   height={20}
                   aria-hidden="true"
@@ -356,7 +358,7 @@ export function ListingCard({
                 <Image
                   unoptimized
                   src="/icons/whatsapp.svg"
-                  alt=""
+                  alt={whatsappIconAlt}
                   width={20}
                   height={20}
                   aria-hidden="true"
@@ -468,9 +470,7 @@ export function ListingCard({
           >
             <HeartIcon
               className={`size-4 stroke-[1.5] transition-colors ${
-                isLiked
-                  ? "fill-danger text-danger"
-                  : "text-text-primary"
+                isLiked ? "fill-danger text-danger" : "text-text-primary"
               }`}
             />
           </button>
@@ -650,7 +650,7 @@ export function ListingCard({
               <Image
                 unoptimized
                 src="/icons/phone.svg"
-                alt=""
+                alt={phoneIconAlt}
                 width={20}
                 height={20}
                 aria-hidden="true"
@@ -669,7 +669,7 @@ export function ListingCard({
               <Image
                 unoptimized
                 src="/icons/whatsapp.svg"
-                alt=""
+                alt={whatsappIconAlt}
                 width={20}
                 height={20}
                 aria-hidden="true"

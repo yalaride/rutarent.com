@@ -60,6 +60,7 @@
     "eyebrow": "Local suppliers. No platform fee.",
     "title": "<line>Rent a Car in</line><line>{city}</line>",
     "titlePrefix": "Rent a car in",
+    "imageAlt": "Luxury rental cars lined up at sunset in {place}",
     "subtitle": "Compare makes, models, and car types across {country}. Daily and monthly rates, shown in the currency you choose."
   },
   "Search": {
@@ -278,6 +279,8 @@
     "perMonthShort": "/ month",
     "call": "Call",
     "whatsapp": "WhatsApp",
+    "phoneIconAlt": "Phone icon",
+    "whatsappIconAlt": "WhatsApp icon",
     "home": "Home",
     "breadcrumb": "Breadcrumb",
     "share": "Share",
