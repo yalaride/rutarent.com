@@ -228,7 +228,7 @@ function BrandSliderView({
                 {brand.logo ? (
                   <Image
                     src={brand.logo}
-                    alt=""
+                    alt={brand.name}
                     width={20}
                     height={20}
                     className="h-full w-full object-contain"

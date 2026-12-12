@@ -60,6 +60,8 @@
     "eyebrow": "Empresas locais. Sem taxa da plataforma.",
     "title": "<line>Alugue um carro em</line><line>{city}</line>",
     "titlePrefix": "Alugue um carro em",
+    "imageAlt": "Carros de luxo para alugar alinhados ao pôr do sol em {place}",
+
     "subtitle": "Compare marcas, modelos e tipos de carro em {country}. Preços diários e mensais, na moeda que escolher."
   },
   "Search": {
@@ -273,6 +275,8 @@
     "perMonthShort": "/ mês",
     "call": "Ligar",
     "whatsapp": "WhatsApp",
+    "phoneIconAlt": "Ícone de telefone",
+    "whatsappIconAlt": "Ícone do WhatsApp",
     "home": "Início",
     "breadcrumb": "Navegação estrutural",
     "share": "Partilhar",

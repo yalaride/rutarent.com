@@ -131,15 +131,11 @@ export async function SiteFooter() {
               >
                 {SOCIALS.map((social) => (
                   <li key={social.src}>
-                    <span
-                      className="inline-flex size-8 items-center justify-center"
-                      role="img"
-                      aria-label={t(social.labelKey)}
-                    >
+                    <span className="inline-flex size-8 items-center justify-center">
                       {/* eslint-disable-next-line @next/next/no-img-element -- tiny static SVG icons */}
                       <img
                         src={social.src}
-                        alt=""
+                        alt={t(social.labelKey)}
                         width={32}
                         height={32}
                         loading="lazy"

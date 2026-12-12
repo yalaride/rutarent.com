@@ -19,13 +19,14 @@ export async function MarketHomeHero({
     scope === "country"
       ? localize(market.countryNames, locale)
       : localize(market.cityNames, locale);
+  const heroAlt = t("Hero.imageAlt", { place });
 
   return (
     <section className="relative z-20 flex h-[627px] w-full flex-col justify-between overflow-visible bg-background-section px-4 pt-24 pb-8 md:h-[499px] md:justify-center md:pt-0 md:pb-0 lg:h-[620px]">
       <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
         <Image
           src="/landing-page/hero.png"
-          alt=""
+          alt={heroAlt}
           fill
           priority
           sizes="100vw"
@@ -33,14 +34,14 @@ export async function MarketHomeHero({
         />
         <Image
           src="/landing-page/hero-tablet.png"
-          alt=""
+          alt={heroAlt}
           fill
           sizes="100vw"
           className="hidden object-cover object-center md:block lg:hidden"
         />
         <Image
           src="/landing-page/hero-mobile.png"
-          alt=""
+          alt={heroAlt}
           fill
           sizes="100vw"
           className="object-cover object-center md:hidden"
