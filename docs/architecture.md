@@ -1,6 +1,6 @@
 # Architecture
 
-VoyRent web is the public marketplace. It is a Next.js App Router application. The NestJS API is a separate service and is not required to run this app.
+RutaRent web is the public marketplace. It is a Next.js App Router application. The NestJS API is a separate service and is not required to run this app.
 
 ## Request path
 

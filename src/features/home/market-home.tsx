@@ -1,8 +1,10 @@
 import { Suspense } from "react";
 import { getTranslations } from "next-intl/server";
 
+import { JsonLd } from "@/server/seo/JsonLd";
 import type { AppLocale } from "@/domain/geo/locales";
 import { getCountry, localize, type Market } from "@/domain/geo/markets";
+import { countryHubPath } from "@/domain/routing/country-paths";
 import { cityRentPath } from "@/domain/routing/rent-paths";
 import { MarketHomeHero } from "@/components/landing-hero/market-home-hero";
 import { ListingSection } from "@/features/catalog/listing-section";
@@ -18,6 +20,11 @@ import { DealerBanner } from "@/components/banner/Dealer-Banner";
 import { BlogSection } from "@/components/blog/Blog-Section";
 import LandingFaqSection from "@/components/faqs/Landing-Section-faqs";
 import { AppDownloadCta } from "@/components/cta/App-Download-CTA";
+import {
+  breadcrumbJsonLd,
+  organizationJsonLd,
+  websiteJsonLd,
+} from "@/server/seo/metadata";
 
 export async function MarketHome({
   market,
@@ -28,9 +35,14 @@ export async function MarketHome({
   locale: AppLocale;
   scope?: "city" | "country";
 }) {
-  const t = await getTranslations({ locale });
-  const brands = await listMakes(market.country, market.city);
+  const [t, footerT, brands] = await Promise.all([
+    getTranslations({ locale }),
+    getTranslations({ locale, namespace: "Footer" }),
+    listMakes(market.country, market.city),
+  ]);
+  const cityName = localize(market.cityNames, locale);
   const countryName = localize(market.countryNames, locale);
+  const countryPath = countryHubPath(market.country);
 
   const country = getCountry(market.country);
 
@@ -47,6 +59,28 @@ export async function MarketHome({
 
   return (
     <>
+      <JsonLd
+        data={organizationJsonLd({
+          telephone: footerT.has("contactPhone")
+            ? footerT("contactPhone")
+            : undefined,
+          email: footerT.has("contactEmail")
+            ? footerT("contactEmail")
+            : undefined,
+        })}
+      />
+      <JsonLd data={websiteJsonLd(market, locale)} />
+      <JsonLd
+        data={breadcrumbJsonLd(locale, [
+          { name: t("Listings.home"), path: "/" },
+          ...(scope === "city"
+            ? countryPath === "/"
+              ? [{ name: cityName }]
+              : [{ name: countryName, path: countryPath }, { name: cityName }]
+            : [{ name: countryName }]),
+        ])}
+      />
+
       <MarketHomeHero market={market} locale={locale} scope={scope} />
 
       <section className="bg-white">
@@ -59,6 +93,7 @@ export async function MarketHome({
 
       <Suspense fallback={<ListingSkeleton />}>
         <ListingSection
+          includeSchema
           market={market}
           locale={locale}
           query={{

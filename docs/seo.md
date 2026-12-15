@@ -4,7 +4,7 @@
 
 Language adds only a prefix and keeps the same page: `/es`, `/ar/`, `/fr/location-voiture-dubai` is a French exception. Currency is a cookie (`currency=USD`) and the URL does not change.
 
-VoyRent follows the same default: `/` and `/ar` are the Dubai homepage. City, make, and listing paths stay as documented below.
+RutaRent follows the same default: `/` and `/ar` are the Dubai homepage. City, make, and listing paths stay as documented below.
 
 | Page         | URL                                                                                           |
 | ------------ | --------------------------------------------------------------------------------------------- |
@@ -36,4 +36,4 @@ Tag Manager renders only when the id is set. `sitemap.xml` is an index. Rent URL
 
 ## Dynamic copy from the API
 
-UI chrome comes from `messages/{locale}.json`. Listing titles and descriptions prefer `listing.seo.title[locale]` and `listing.seo.description[locale]` when NestJS sends them. Otherwise localized templates in `messages/{locale}.json` use vehicle and location details, daily/weekly/monthly prices, gearbox, seats, and supplier. Listing titles omit the default VoyRent brand suffix; other rent pages retain it. Slugs stay language-neutral. The catalog request already sends `locale`, so translated names can replace the fixture strings without a route change.
+UI chrome comes from `messages/{locale}.json`. Listing titles and descriptions prefer `listing.seo.title[locale]` and `listing.seo.description[locale]` when NestJS sends them. Otherwise localized templates in `messages/{locale}.json` use vehicle and location details, daily/weekly/monthly prices, gearbox, seats, and supplier. Listing titles omit the default RutaRent brand suffix; other rent pages retain it. Slugs stay language-neutral. The catalog request already sends `locale`, so translated names can replace the fixture strings without a route change.

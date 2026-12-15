@@ -1,4 +1,4 @@
-# VoyRent marketplace frontend — rules index
+# RutaRent marketplace frontend — rules index
 
 Agent and contributor rules for this Next.js App Router marketplace. Prefer these over generic React advice when they conflict.
 

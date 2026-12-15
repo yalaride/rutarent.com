@@ -11,7 +11,7 @@ import { DocumentLocale } from "@/features/seo/document-locale";
 import { GoogleTagManager } from "@/features/seo/google-tag-manager";
 import { routing } from "@/i18n/routing";
 import { serverEnv } from "@/lib/config/env";
-import { organizationJsonLd, rootVerification } from "@/server/seo/metadata";
+import { rootVerification } from "@/server/seo/metadata";
 import { siteOrigin } from "@/server/seo/origins";
 import "../globals.css";
 
@@ -32,12 +32,12 @@ const arabic = Noto_Sans_Arabic({
 export const metadata: Metadata = {
   metadataBase: new URL(siteOrigin()),
   title: {
-    default: "VoyRent",
-    template: "%s · VoyRent",
+    default: "RutaRent",
+    template: "%s · RutaRent",
   },
   description:
     "Compare rental cars from local suppliers across cities, languages, and currencies.",
-  applicationName: "VoyRent",
+  applicationName: "RutaRent",
   verification: rootVerification(),
   robots: { index: false, follow: false },
 };
@@ -91,12 +91,6 @@ async function LocaleDocument({
     <NextIntlClientProvider locale={locale} messages={messages}>
       <DocumentLocale locale={locale} direction={direction} />
       <GoogleTagManager id={serverEnv.NEXT_PUBLIC_GTM_ID} />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(organizationJsonLd()),
-        }}
-      />
       {children}
     </NextIntlClientProvider>
   );

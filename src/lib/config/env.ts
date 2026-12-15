@@ -14,7 +14,7 @@ const envSchema = z.object({
    * Public origin used for canonical URLs, sitemap, and Open Graph.
    * Replace this when the production domain is connected.
    */
-  NEXT_PUBLIC_SITE_URL: z.string().url().default("https://www.VoyRent.com"),
+  NEXT_PUBLIC_SITE_URL: z.string().url().default("https://www.RutaRent.com"),
   NEXT_PUBLIC_GTM_ID: z.preprocess(
     emptyToUndefined,
     z

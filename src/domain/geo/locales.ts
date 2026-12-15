@@ -14,6 +14,14 @@ export const LOCALE_NAMES: Record<AppLocale, string> = {
   pt: "Português",
 };
 
+export const OPEN_GRAPH_LOCALES: Record<AppLocale, string> = {
+  en: "en_US",
+  es: "es_ES",
+  ar: "ar_AE",
+  fr: "fr_FR",
+  pt: "pt_PT",
+};
+
 export function isLocale(value: string): value is AppLocale {
   return (LOCALES as readonly string[]).includes(value);
 }

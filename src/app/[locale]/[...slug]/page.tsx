@@ -6,7 +6,7 @@ import { setRequestLocale } from "next-intl/server";
 import { Skeleton } from "@/components/ui/skeleton";
 import { makeFromToken } from "@/domain/catalog/directory";
 import type { RawSearchParams } from "@/domain/catalog/params";
-import { DEFAULT_LOCALE, isLocale, LOCALES } from "@/domain/geo/locales";
+import { isLocale, LOCALES } from "@/domain/geo/locales";
 import { countryHubPath } from "@/domain/routing/country-paths";
 import {
   catalogPath,
@@ -26,12 +26,7 @@ import {
   rentView,
   searchQueryFor,
 } from "@/server/rent/resolve-rent";
-import {
-  buildRentMetadata,
-  vehicleJsonLd,
-  websiteJsonLd,
-} from "@/server/seo/metadata";
-import { absoluteUrl } from "@/server/seo/origins";
+import { buildRentMetadata } from "@/server/seo/metadata";
 import { requestLocale } from "@/server/seo/request-locale";
 
 type PageParams = { locale: string; slug: string[] };
@@ -150,18 +145,8 @@ async function RentRouteContent({
     ) {
       redirect({ href: path, locale });
     }
-    const pageUrl = absoluteUrl(
-      locale === DEFAULT_LOCALE ? path : `/${locale}${path}`,
-    );
-
     return (
       <AppShell locale={locale} market={view.market}>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(vehicleJsonLd(listing, locale, pageUrl)),
-          }}
-        />
         <ListingDetail market={view.market} locale={locale} listing={listing} />
       </AppShell>
     );
@@ -178,12 +163,6 @@ async function RentRouteContent({
       scope={view.kind === "country" ? "country" : "city"}
       stickyHeader={false}
     >
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(websiteJsonLd(view.market, locale)),
-        }}
-      />
       {showHome ? (
         <MarketHome
           market={view.market}

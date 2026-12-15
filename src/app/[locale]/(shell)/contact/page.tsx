@@ -14,7 +14,7 @@ export async function generateMetadata({
   const { locale } = await params;
   if (!isLocale(locale)) return {};
   const t = await getTranslations({ locale, namespace: "Contact" });
-  return { title: { absolute: `${t("title")} · VoyRent` } };
+  return { title: { absolute: `${t("title")} · RutaRent` } };
 }
 
 export default function ContactPage({ params }: PageProps) {

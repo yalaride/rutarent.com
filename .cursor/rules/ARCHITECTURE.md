@@ -1,6 +1,6 @@
 # Architecture
 
-VoyRent web is the public marketplace frontend. NestJS is a separate service and is not required to run locally.
+RutaRent web is the public marketplace frontend. NestJS is a separate service and is not required to run locally.
 
 ## Stack
 
