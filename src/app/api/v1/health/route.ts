@@ -5,7 +5,7 @@ export async function GET() {
   return runRoute(async () =>
     jsonOk({
       status: "ok",
-      service: "VoyRent-web",
+      service: "RutaRent-web",
       catalog: isRemoteCatalog ? "remote" : "fixture",
     }),
   );

@@ -29,7 +29,7 @@ export async function generateMetadata({
   if (!isLocale(locale)) return {};
 
   const t = await getTranslations({ locale, namespace: "Meta" });
-  return { title: { absolute: `${t("marketplaceTitle")} · VoyRent` } };
+  return { title: { absolute: `${t("marketplaceTitle")} · RutaRent` } };
 }
 
 export default function CarMarketplacePage({ params }: PageProps) {

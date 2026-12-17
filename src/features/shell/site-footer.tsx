@@ -3,20 +3,24 @@ import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 
 import LayoutWrapper from "@/components/layout/LayoutWrapper";
+import { SITE_ORG } from "@/lib/config/site";
 
 const SOCIALS = [
   {
     src: "/footer/facebook.svg",
+    href: SITE_ORG.sameAs.facebook,
     labelKey: "socialFacebook" as const,
     iconClassName: "size-8",
   },
   {
     src: "/footer/linkedin.svg",
+    href: undefined,
     labelKey: "socialLinkedin" as const,
     iconClassName: "size-[26.67px]",
   },
   {
     src: "/footer/instagram.svg",
+    href: SITE_ORG.sameAs.instagram,
     labelKey: "socialInstagram" as const,
     iconClassName: "size-8",
   },
@@ -35,6 +39,12 @@ type FooterColumn = {
 
 export async function SiteFooter() {
   const t = await getTranslations("Footer");
+  const supportEmail = t.has("contactEmail")
+    ? t("contactEmail")
+    : SITE_ORG.email;
+  const supportPhone = t.has("contactPhone")
+    ? t("contactPhone")
+    : SITE_ORG.telephone;
 
   const columns: FooterColumn[] = [
     {
@@ -116,12 +126,12 @@ export async function SiteFooter() {
               <ul className="flex flex-col gap-[var(--spacing-space-6)] text-[length:var(--text-body)] font-medium leading-[1.5] text-text-secondary">
                 <li>
                   <span dir="ltr" className="inline-block break-all">
-                    {t("contactEmail")}
+                    {supportEmail}
                   </span>
                 </li>
                 <li>
                   <span dir="ltr" className="inline-block whitespace-nowrap">
-                    {t("contactPhone")}
+                    {supportPhone}
                   </span>
                 </li>
               </ul>
@@ -131,18 +141,38 @@ export async function SiteFooter() {
               >
                 {SOCIALS.map((social) => (
                   <li key={social.src}>
-                    <span className="inline-flex size-8 items-center justify-center">
-                      {/* eslint-disable-next-line @next/next/no-img-element -- tiny static SVG icons */}
-                      <img
-                        src={social.src}
-                        alt={t(social.labelKey)}
-                        width={32}
-                        height={32}
-                        loading="lazy"
-                        decoding="async"
-                        className={social.iconClassName}
-                      />
-                    </span>
+                    {social.href ? (
+                      <a
+                        href={social.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex size-8 items-center justify-center"
+                      >
+                        {/* eslint-disable-next-line @next/next/no-img-element -- tiny static SVG icons */}
+                        <img
+                          src={social.src}
+                          alt={t(social.labelKey)}
+                          width={32}
+                          height={32}
+                          loading="lazy"
+                          decoding="async"
+                          className={social.iconClassName}
+                        />
+                      </a>
+                    ) : (
+                      <span className="inline-flex size-8 items-center justify-center">
+                        {/* eslint-disable-next-line @next/next/no-img-element -- tiny static SVG icons */}
+                        <img
+                          src={social.src}
+                          alt={t(social.labelKey)}
+                          width={32}
+                          height={32}
+                          loading="lazy"
+                          decoding="async"
+                          className={social.iconClassName}
+                        />
+                      </span>
+                    )}
                   </li>
                 ))}
               </ul>
@@ -184,8 +214,8 @@ export async function SiteFooter() {
               dir="ltr"
               className="@container flex w-full select-none justify-center overflow-y-clip pt-5 md:pt-7 lg:pt-9"
             >
-              <p className="-mb-[0.009em] translate-y-[7%] whitespace-nowrap bg-linear-to-b from-text-inverse/20 to-transparent bg-clip-text text-center font-sans text-[27cqw] font-medium leading-[0.82] tracking-[-0.02em] text-transparent">
-                Vo<span className="text-[0.70em]">Y</span>Rent
+              <p className="-mb-[0.009em] translate-y-[7%] whitespace-nowrap bg-linear-to-b from-text-inverse/20 to-transparent bg-clip-text text-center font-sans text-[25cqw] font-medium leading-[0.82] tracking-[-0.02em] text-transparent">
+                RutaRent
               </p>
             </div>
           </div>

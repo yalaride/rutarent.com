@@ -19,7 +19,7 @@ export async function generateMetadata({
   if (!isLocale(locale)) return {};
 
   const t = await getTranslations({ locale, namespace: "DealerPlans" });
-  return { title: { absolute: `${t("metaTitle")} · VoyRent` } };
+  return { title: { absolute: `${t("metaTitle")} · RutaRent` } };
 }
 
 export default function DealerPlansPage({ params }: PageProps) {

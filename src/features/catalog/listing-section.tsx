@@ -20,7 +20,9 @@ import {
   ListingSlider,
   type ListingSliderVariant,
 } from "@/components/mian-slider/listing-slider";
+import { JsonLd } from "@/server/seo/JsonLd";
 import LayoutWrapper from "@/components/layout/LayoutWrapper";
+import { itemListJsonLd } from "@/server/seo/metadata";
 
 type ListingWithExtras = VehicleListing & {
   images?: unknown;
@@ -186,6 +188,7 @@ export async function ListingSection({
   useLayoutWrapper = true,
   forceBadge,
   separateFeatured = false,
+  includeSchema = false,
 }: {
   market: Market;
   locale: AppLocale;
@@ -204,6 +207,7 @@ export async function ListingSection({
   useLayoutWrapper?: boolean;
   forceBadge?: ListingBadgeType;
   separateFeatured?: boolean;
+  includeSchema?: boolean;
 }) {
   const [currency, result, t, bodyT] = await Promise.all([
     getDisplayCurrency(market.currency),
@@ -346,11 +350,26 @@ export async function ListingSection({
       </div>
     );
 
+  const schemaElement =
+    includeSchema && sourceItems.length > 0 ? (
+      <JsonLd data={itemListJsonLd(sourceItems, locale, resolvedHeading)} />
+    ) : null;
+
   if (!useLayoutWrapper) {
-    return content;
+    return (
+      <>
+        {schemaElement}
+        {content}
+      </>
+    );
   }
 
-  return <LayoutWrapper className="mt-10">{content}</LayoutWrapper>;
+  return (
+    <LayoutWrapper className="mt-10">
+      {schemaElement}
+      {content}
+    </LayoutWrapper>
+  );
 }
 
 export default ListingSection;

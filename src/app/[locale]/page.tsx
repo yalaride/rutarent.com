@@ -9,7 +9,7 @@ import { MarketHome } from "@/features/home/market-home";
 import { AppShell } from "@/features/shell/app-shell";
 import { routing } from "@/i18n/routing";
 import { getPreferredMarket } from "@/server/preferences/market";
-import { buildRentMetadata, websiteJsonLd } from "@/server/seo/metadata";
+import { buildRentMetadata } from "@/server/seo/metadata";
 import { requestLocale } from "@/server/seo/request-locale";
 
 /** `/` has no city in the URL, so it follows the last region the visitor chose. */
@@ -61,12 +61,6 @@ async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
 
   return (
     <AppShell locale={locale} market={market}>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(websiteJsonLd(market, locale)),
-        }}
-      />
       <MarketHome market={market} locale={locale} />
     </AppShell>
   );

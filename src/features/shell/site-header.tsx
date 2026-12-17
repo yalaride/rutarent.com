@@ -127,7 +127,7 @@ export async function SiteHeader({
             dir="ltr"
             className="flex shrink-0 items-center self-center text-[28px] font-semibold leading-[1.2] tracking-[-0.02em] text-text-inverse transition-opacity hover:opacity-90 group-data-[transparent=false]:text-text-primary in-data-[mega-menu-open=true]:text-text-primary sm:text-[36px]"
           >
-            <span>Voy</span>
+            <span>Ruta</span>
             <span className="text-primary">Rent</span>
           </Link>
 

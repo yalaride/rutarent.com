@@ -1,11 +1,18 @@
+import { getTranslations } from "next-intl/server";
+
+import { JsonLd } from "@/server/seo/JsonLd";
+import { makeBySlug } from "@/domain/catalog/directory";
+import { catalogPath } from "@/domain/routing/rent-paths";
 import type { VehicleSearchQuery } from "@/domain/catalog/params";
 import type { AppLocale } from "@/domain/geo/locales";
-import type { Market } from "@/domain/geo/markets";
+import { localize, type Market } from "@/domain/geo/markets";
 import ListingSection from "@/features/catalog/listing-section";
 import { FilterSidebar } from "@/features/search/filter-sidebar";
 import { SearchToolbar } from "@/features/search/search-toolbar";
 import { listMakes, listModels } from "@/server/catalog/catalog";
+import { breadcrumbJsonLd } from "@/server/seo/metadata";
 import LayoutWrapper from "@/components/layout/LayoutWrapper";
+import LandingFaqSection from "@/components/faqs/Landing-Section-faqs";
 
 export async function SearchScreen({
   market,
@@ -16,13 +23,27 @@ export async function SearchScreen({
   locale: AppLocale;
   query: VehicleSearchQuery;
 }) {
-  const [makes, models] = await Promise.all([
+  const [makes, models, t] = await Promise.all([
     listMakes(market.country, market.city),
     listModels(market.country, market.city),
+    getTranslations({ locale, namespace: "Listings" }),
   ]);
+  const homeLabel = t.has("home") ? t("home") : "Home";
+  const cityName = localize(market.cityNames, locale);
+  const makeName = query.make
+    ? (makeBySlug(query.make)?.name ?? query.make)
+    : undefined;
+  const breadcrumbItems = [
+    { name: homeLabel, path: "/" },
+    ...(makeName
+      ? [{ name: cityName, path: catalogPath(market.city) }, { name: makeName }]
+      : [{ name: cityName }]),
+  ];
 
   return (
     <div className="min-h-screen bg-background-primary">
+      <JsonLd data={breadcrumbJsonLd(locale, breadcrumbItems)} />
+
       {/* 1. Full-Bleed Dark Search & Filter Bar */}
       <SearchToolbar
         country={market.country}
@@ -78,6 +99,7 @@ export async function SearchScreen({
 
           <div className="min-w-0">
             <ListingSection
+              includeSchema
               market={market}
               locale={locale}
               query={query}
@@ -88,6 +110,7 @@ export async function SearchScreen({
             />
           </div>
         </div>
+        <LandingFaqSection />
       </LayoutWrapper>
     </div>
   );

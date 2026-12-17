@@ -21,6 +21,9 @@ import {
   ListingRentalTerms,
   type RentalTermItem,
 } from "@/components/car-detail/ListingRentalTerms";
+import { JsonLd } from "@/server/seo/JsonLd";
+import LandingFaqSection from "@/components/faqs/Landing-Section-faqs";
+
 import {
   ChevronRightIcon,
   HeartIcon,
@@ -33,12 +36,13 @@ import type { VehicleListing } from "@/domain/catalog/types";
 import { convertMinor, formatMoney } from "@/domain/currency/format";
 import type { AppLocale } from "@/domain/geo/locales";
 import { localize, type Market } from "@/domain/geo/markets";
-import { catalogPath } from "@/domain/routing/rent-paths";
+import { catalogPath, listingPath } from "@/domain/routing/rent-paths";
 import { ListingSection } from "@/features/catalog/listing-section";
 import { ListingSkeleton } from "@/features/catalog/listing-skeleton";
 import { Link } from "@/i18n/navigation";
 import { slugify } from "@/lib/slugify";
 import { getDisplayCurrency } from "@/server/preferences/currency";
+import { breadcrumbJsonLd, vehicleJsonLd } from "@/server/seo/metadata";
 
 const FALLBACK_IMAGES = [
   "/blog/blog1.jpg",
@@ -329,6 +333,12 @@ export async function ListingDetail({
           .filter(Boolean)
       : [];
 
+  const detailPath = listingPath({
+    city: listing.city,
+    make: listing.make,
+    model: listing.model,
+    id: listing.id,
+  });
   const galleryImages = rawImages.length > 0 ? rawImages : [...FALLBACK_IMAGES];
 
   const breadcrumbLinkClass =
@@ -599,6 +609,26 @@ export async function ListingDetail({
 
   return (
     <article className="w-full">
+      <JsonLd
+        data={breadcrumbJsonLd(locale, [
+          { name: homeLabel, path: "/" },
+          { name: cityName, path: catalogPath(market.city) },
+          {
+            name: listing.make,
+            path: catalogPath(market.city, { make: listing.makeSlug }),
+          },
+          { name: fullTitle },
+        ])}
+      />
+      <JsonLd
+        data={vehicleJsonLd(
+          { ...listing, fuelType: details.fuelType, images: rawImages },
+          locale,
+          detailPath,
+          { priceMinor: dailyConvertedMinor, currency },
+        )}
+      />
+
       {/* Breadcrumb Bar */}
       <div className="w-full bg-background-primary">
         <LayoutWrapper className="flex min-h-12 items-center py-3 md:min-h-16 md:py-[var(--spacing-space-20)]">
@@ -985,6 +1015,7 @@ export async function ListingDetail({
         labels={contactLabels}
         className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 gap-[var(--spacing-space-12)] border-t border-border-default bg-background-primary px-4 py-3 shadow-[var(--shadow-medium)] sm:hidden"
       />
+      <LandingFaqSection />
     </article>
   );
 }

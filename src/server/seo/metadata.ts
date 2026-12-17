@@ -2,19 +2,24 @@ import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 
 import type { AppLocale } from "@/domain/geo/locales";
-import { LOCALES } from "@/domain/geo/locales";
+import { LOCALES, OPEN_GRAPH_LOCALES } from "@/domain/geo/locales";
 import { localize, type Market } from "@/domain/geo/markets";
 import { makeBySlug } from "@/domain/catalog/directory";
 import type { VehicleListing } from "@/domain/catalog/types";
 import { formatMoney } from "@/domain/currency/format";
 import {
   catalogPath,
+  listingPath,
   type LandingId,
   type RentView,
 } from "@/domain/routing/rent-paths";
 import { DEFAULT_LOCALE } from "@/domain/geo/locales";
+import { SITE_ORG } from "@/lib/config/site";
 import { serverEnv } from "@/lib/config/env";
+import { clean } from "@/lib/schema-utils";
 import { absoluteUrl, siteOrigin } from "@/server/seo/origins";
+
+const languageDisplay = new Intl.DisplayNames(["en"], { type: "language" });
 
 const REGION: Record<string, string> = {
   ae: "AE",
@@ -54,7 +59,7 @@ function languageAlternates(
 }
 
 function titled(value: string): string {
-  return `${value} · VoyRent`;
+  return `${value} · RutaRent`;
 }
 
 function robotsFor(): Metadata["robots"] {
@@ -140,11 +145,7 @@ export async function buildRentMetadata(input: {
     description = meta("filteredDescription", { filter, city });
   }
   if (input.listing) {
-    const name = [
-      input.listing.make,
-      input.listing.model,
-      input.listing.year,
-    ]
+    const name = [input.listing.make, input.listing.model, input.listing.year]
       .filter(Boolean)
       .join(" ");
     title =
@@ -162,11 +163,7 @@ export async function buildRentMetadata(input: {
     description =
       input.listing.seo?.description?.[input.locale] ??
       meta("listingDescription", {
-        vehicle: [
-          input.listing.year,
-          input.listing.make,
-          input.listing.model,
-        ]
+        vehicle: [input.listing.year, input.listing.make, input.listing.model]
           .filter(Boolean)
           .join(" "),
         city,
@@ -185,8 +182,7 @@ export async function buildRentMetadata(input: {
           input.locale,
         ),
         monthly: formatMoney(
-          input.listing.monthlyPriceMinor ??
-            input.listing.dailyPriceMinor * 22,
+          input.listing.monthlyPriceMinor ?? input.listing.dailyPriceMinor * 22,
           input.listing.currency,
           input.locale,
         ),
@@ -210,13 +206,8 @@ export async function buildRentMetadata(input: {
       url: canonical,
       title: pageTitle,
       description,
-      siteName: "VoyRent",
-      locale:
-        input.locale === "ar"
-          ? "ar_AE"
-          : input.locale === "en"
-            ? "en_US"
-            : input.locale,
+      siteName: "RutaRent",
+      locale: OPEN_GRAPH_LOCALES[input.locale],
       images: ogImage ? [{ url: ogImage }] : undefined,
     },
     twitter: {
@@ -237,52 +228,204 @@ export function rootVerification(): Metadata["verification"] {
   };
 }
 
-export function organizationJsonLd() {
+export function organizationJsonLd(options?: {
+  telephone?: string;
+  email?: string;
+}) {
   const origin = siteOrigin();
-  return {
+  const telephone = options?.telephone?.trim() || SITE_ORG.telephone;
+  const email = options?.email?.trim() || SITE_ORG.email;
+  const availableLanguage = LOCALES.map(
+    (code) => languageDisplay.of(code) ?? code,
+  );
+
+  return clean({
     "@context": "https://schema.org",
     "@type": "Organization",
-    name: "VoyRent",
+    name: SITE_ORG.name,
     url: origin,
-  };
+    /* logo: absoluteUrl(SITE_ORG.logoPath),*/
+    telephone,
+    email,
+
+    parentOrganization: {
+      "@type": "Organization",
+      ...SITE_ORG.parentOrganization,
+    },
+    sameAs: Object.values(SITE_ORG.sameAs),
+    contactPoint: {
+      "@type": "ContactPoint",
+      contactType: "customer support",
+      telephone,
+      email,
+      availableLanguage,
+    },
+  });
 }
 
 export function websiteJsonLd(market: Market, locale: AppLocale) {
-  const path = catalogPath(market.city);
-  const url = absoluteUrl(localePath(locale, path));
-  return {
+  const searchUrl = localizedUrl(locale, catalogPath(market.city));
+  return clean({
     "@context": "https://schema.org",
     "@type": "WebSite",
-    name: "VoyRent",
-    url: siteOrigin(),
+    name: SITE_ORG.name,
+    url: localizedUrl(locale, "/"),
+    inLanguage: locale,
     potentialAction: {
       "@type": "SearchAction",
-      target: `${url}?keyword={search_term_string}`,
+      target: `${searchUrl}?keyword={search_term_string}`,
       "query-input": "required name=search_term_string",
     },
-  };
+  });
+}
+
+export function breadcrumbJsonLd(
+  locale: AppLocale,
+  items: Array<{ name: string; path?: string }>,
+) {
+  if (!items.length) return null;
+  return clean({
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, idx) => ({
+      "@type": "ListItem",
+      position: idx + 1,
+      name: item.name,
+      item: item.path ? localizedUrl(locale, item.path) : undefined,
+    })),
+  });
+}
+
+export function itemListJsonLd(
+  items: VehicleListing[],
+  locale: AppLocale,
+  listName: string,
+) {
+  if (!items.length) return null;
+  return clean({
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: listName,
+    numberOfItems: items.length,
+    itemListElement: items.map((item, idx) => {
+      const rawImages = (item as VehicleListing & { images?: unknown }).images;
+      const image =
+        Array.isArray(rawImages) && typeof rawImages[0] === "string"
+          ? rawImages[0].trim()
+          : "";
+      const firstImage =
+        image.length > 0
+          ? /^https?:\/\//i.test(image)
+            ? image
+            : absoluteUrl(image.startsWith("/") ? image : `/${image}`)
+          : undefined;
+
+      return {
+        "@type": "ListItem",
+        position: idx + 1,
+        url: localizedUrl(
+          locale,
+          listingPath({
+            city: item.city,
+            make: item.make,
+            model: item.model,
+            id: item.id,
+          }),
+        ),
+        name: [item.make, item.model, item.year].filter(Boolean).join(" "),
+        image: firstImage,
+      };
+    }),
+  });
+}
+
+export function faqJsonLd(
+  faqs: Array<{ question: string; answer: string }>,
+  locale?: AppLocale,
+) {
+  const mainEntity = faqs
+    .filter((faq) => faq.question?.trim() && faq.answer?.trim())
+    .map((faq) => ({
+      "@type": "Question",
+      name: faq.question.trim(),
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: faq.answer.trim(),
+      },
+    }));
+
+  if (!mainEntity.length) return null;
+  return clean({
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    inLanguage: locale,
+    mainEntity,
+  });
 }
 
 export function vehicleJsonLd(
-  listing: VehicleListing,
+  listing: VehicleListing & { fuelType?: string; images?: unknown },
   locale: AppLocale,
-  pageUrl: string,
+  path: string,
+  display?: { priceMinor: number; currency: string },
 ) {
-  const price = (listing.dailyPriceMinor / 100).toFixed(0);
-  return {
+  const pageUrl = localizedUrl(locale, path);
+  const effectiveMinor = display?.priceMinor ?? listing.dailyPriceMinor;
+  const effectiveCurrency = display?.currency ?? listing.currency;
+  const hasPrice =
+    typeof effectiveMinor === "number" &&
+    effectiveMinor > 0 &&
+    Boolean(effectiveCurrency);
+  const price = hasPrice ? (effectiveMinor / 100).toFixed(2) : undefined;
+  const realImages = Array.isArray(listing.images)
+    ? listing.images
+        .filter(
+          (image): image is string =>
+            typeof image === "string" && image.trim().length > 0,
+        )
+        .map((image) => {
+          const trimmedImage = image.trim();
+          return /^https?:\/\//i.test(trimmedImage)
+            ? trimmedImage
+            : absoluteUrl(
+                trimmedImage.startsWith("/")
+                  ? trimmedImage
+                  : `/${trimmedImage}`,
+              );
+        })
+    : undefined;
+
+  return clean({
     "@context": "https://schema.org",
     "@type": "Car",
-    name: `${listing.make} ${listing.model}`,
-    brand: { "@type": "Brand", name: listing.make },
-    vehicleConfiguration: listing.bodyType,
-    vehicleSeatingCapacity: listing.seats,
+    name: [listing.make, listing.model, listing.year].filter(Boolean).join(" "),
+    brand: listing.make ? { "@type": "Brand", name: listing.make } : undefined,
+    model: listing.model,
+    vehicleModelDate: listing.year ? String(listing.year) : undefined,
+    bodyType: listing.bodyType,
+    vehicleSeatingCapacity: listing.seats || undefined,
+    vehicleTransmission: listing.transmission,
+    fuelType: listing.fuelType,
+    image: realImages,
     url: pageUrl,
-    offers: {
-      "@type": "Offer",
-      priceCurrency: listing.currency,
-      price,
-      availability: "https://schema.org/InStock",
-      url: pageUrl,
-    },
-  };
+    offers: hasPrice
+      ? {
+          "@type": "Offer",
+          priceCurrency: effectiveCurrency,
+          price,
+          priceSpecification: {
+            "@type": "UnitPriceSpecification",
+            price,
+            priceCurrency: effectiveCurrency,
+            unitCode: "DAY",
+            unitText: "per day",
+          },
+          availability: "https://schema.org/InStock",
+          url: pageUrl,
+          seller: listing.supplier?.trim()
+            ? { "@type": "AutoRental", name: listing.supplier.trim() }
+            : undefined,
+        }
+      : undefined,
+  });
 }
