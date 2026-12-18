@@ -27,7 +27,7 @@ function FaqCard({
   const panelId = `${baseId}-panel-${idx}`;
 
   return (
-    <div className="rounded-[var(--radius-12)] border border-border-default bg-background-primary p-[var(--spacing-space-24)]">
+    <div className="rounded-(--radius-12) border border-border-default bg-background-primary p-(--spacing-space-24)">
       <button
         id={buttonId}
         type="button"
@@ -61,7 +61,7 @@ function FaqCard({
         }`}
       >
         <div className="overflow-hidden">
-          <p className="pt-[var(--spacing-space-20)] text-sm font-normal leading-6 text-text-secondary sm:text-base">
+          <p className="pt-(--spacing-space-20) text-sm font-normal leading-6 text-text-secondary sm:text-base">
             {item.answer}
           </p>
         </div>
@@ -74,10 +74,13 @@ export function LandingFaqAccordion({
   items,
   title,
   subtitle,
+  embedded = false,
 }: {
   items: FaqItem[];
   title: string;
-  subtitle: string;
+  subtitle?: string;
+  /** Skip outer section padding + LayoutWrapper when nested in another block. */
+  embedded?: boolean;
 }) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
   const baseId = useId();
@@ -88,50 +91,70 @@ export function LandingFaqAccordion({
   const toggle = (idx: number) =>
     setOpenIndex((prev) => (prev === idx ? null : idx));
 
+  const header = (
+    <div
+      className={`mx-auto mb-6 max-w-3xl text-center sm:mb-10 ${
+        embedded ? "lg:mb-10" : "lg:mb-12"
+      }`}
+    >
+      <h2
+        id={`${baseId}-title`}
+        className="text-3xl font-semibold leading-[1.2] tracking-[-0.02em] text-text-primary sm:text-[40px]"
+      >
+        {title}
+      </h2>
+      {subtitle ? (
+        <p className="mt-3 text-sm font-normal leading-normal text-text-secondary sm:text-base">
+          {subtitle}
+        </p>
+      ) : null}
+    </div>
+  );
+
+  const grid = (
+    <div className="grid grid-cols-1 items-start gap-(--spacing-space-12) lg:grid-cols-2 lg:gap-x-(--spacing-space-24)">
+      {[leftColumn, rightColumn].map((column, columnIndex) => (
+        <div
+          key={columnIndex}
+          className="flex flex-col gap-(--spacing-space-20)"
+        >
+          {column.map((item, columnItemIndex) => {
+            const idx =
+              columnIndex === 0 ? columnItemIndex : splitAt + columnItemIndex;
+
+            return (
+              <FaqCard
+                key={item.id}
+                item={item}
+                idx={idx}
+                isOpen={openIndex === idx}
+                baseId={baseId}
+                onToggle={toggle}
+              />
+            );
+          })}
+        </div>
+      ))}
+    </div>
+  );
+
+  if (embedded) {
+    return (
+      <div aria-labelledby={`${baseId}-title`}>
+        {header}
+        {grid}
+      </div>
+    );
+  }
+
   return (
     <section
-      className="bg-background-primary py-12 sm:py-16 lg:py-[var(--spacing-space-80)]"
+      className="bg-background-primary py-8 sm:py-16 lg:py-(--spacing-space-80)"
       aria-labelledby={`${baseId}-title`}
     >
       <LayoutWrapper>
-        <div className="mx-auto mb-8 max-w-3xl text-center sm:mb-10 lg:mb-12">
-          <h2
-            id={`${baseId}-title`}
-            className="text-3xl font-semibold leading-[1.2] tracking-[-0.02em] text-text-primary sm:text-[40px]"
-          >
-            {title}
-          </h2>
-          <p className="mt-3 text-sm font-normal leading-[1.5] text-text-secondary sm:text-base">
-            {subtitle}
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 items-start gap-[var(--spacing-space-12)] lg:grid-cols-2 lg:gap-x-[var(--spacing-space-24)]">
-          {[leftColumn, rightColumn].map((column, columnIndex) => (
-            <div
-              key={columnIndex}
-              className="flex flex-col gap-[var(--spacing-space-20)]"
-            >
-              {column.map((item, columnItemIndex) => {
-                const idx =
-                  columnIndex === 0
-                    ? columnItemIndex
-                    : splitAt + columnItemIndex;
-
-                return (
-                  <FaqCard
-                    key={item.id}
-                    item={item}
-                    idx={idx}
-                    isOpen={openIndex === idx}
-                    baseId={baseId}
-                    onToggle={toggle}
-                  />
-                );
-              })}
-            </div>
-          ))}
-        </div>
+        {header}
+        {grid}
       </LayoutWrapper>
     </section>
   );

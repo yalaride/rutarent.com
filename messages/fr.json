@@ -29,6 +29,10 @@
     "carBrands": "Marques de voitures",
     "dealers": "Publiez votre location",
     "signIn": "Se connecter",
+    "welcomeGuest": "Bienvenue, invité",
+    "forDealer": "Pour les loueurs",
+    "listYourCar": "Proposez votre voiture",
+    "myProfile": "Mon profil",
     "displaySettings": "Paramètres d'affichage",
     "region": "Région",
     "save": "Sauvegarder",
@@ -59,7 +63,7 @@
   },
   "Hero": {
     "eyebrow": "Loueurs locaux. Aucun frais de plateforme.",
-    "title": "<line>Louer une voiture à</line><line>{city}</line>",
+    "title": "<line>Louer une voiture</line><line>à {city}</line>",
     "titlePrefix": "Louer une voiture à",
     "imageAlt": "Voitures de location de luxe alignées au coucher du soleil à {place}",
 
@@ -439,12 +443,25 @@
     "monthly": "Mensuel",
     "airportDelivery": "Livraison à l'aéroport",
     "seatsCount": "{count} places",
-    "clearFilter": "Effacer le filtre :",
+    "clearFilter": "Tout effacer",
+    "clearAll": "Tout effacer",
+    "filtersLabel": "Filtres :",
     "removeFilter": "Supprimer le filtre {label}",
     "sortBy": "Trier par :",
     "sortRecommended": "Meilleures offres",
     "sortPriceAsc": "Prix : croissant",
-    "sortPriceDesc": "Prix : décroissant"
+    "sortPriceDesc": "Prix : décroissant",
+    "carsFound": "{count} voitures trouvées",
+    "title": "Louer une voiture à {city}",
+    "breadcrumbHome": "Accueil",
+    "breadcrumbRent": "Louer une voiture",
+    "filter": "Filtres",
+    "quickSuv": "SUV",
+    "quickSedan": "Berline",
+    "quickNoDeposit": "Sans dépôt",
+    "quickFreeDelivery": "Livraison gratuite",
+    "clearAllFilters": "Effacer tous les filtres",
+    "closeFilters": "Fermer les filtres"
   },
   "Trust": {
     "title": "Une place de marché, pas un intermédiaire",
@@ -477,6 +494,88 @@
       "post2Date": "Juillet 2026",
       "post3Title": "Checklist pour acheter une voiture d'occasion",
       "post3Date": "Juillet 2026"
+    }
+  },
+  "SearchSeo": {
+    "pricesTitle": "Tarifs de location de voitures à {city}",
+    "colModel": "Modèle et année",
+    "colDaily": "Journalier",
+    "colWeekly": "Hebdomadaire",
+    "colMonthly": "Mensuel",
+    "articleTitle": "Louer une voiture à {city} : offres quotidiennes, hebdomadaires et mensuelles abordables",
+    "intro": "Vous cherchez une voiture de location à {city} ? VoyRent vous met en relation directe avec des loueurs locaux de confiance pour comparer les prix, vérifier ce qui est inclus et réserver sans commission d'intermédiaire. Que vous ayez besoin d'une citadine pour quelques jours ou d'un SUV pour un mois, vous trouvez tout au même endroit.",
+    "whyHeading": "Pourquoi louer avec VoyRent ?",
+    "whyBody": "Chaque annonce affiche d'emblée le tarif journalier, hebdomadaire et mensuel, ainsi que la limite kilométrique, la caution et l'assurance. Vous pouvez appeler ou écrire au loueur via WhatsApp depuis l'annonce, demander une livraison gratuite et confirmer la réservation en quelques minutes.",
+    "budgetHeading": "Des voitures pour tous les budgets et trajets",
+    "budgetBody": "Choisissez berlines économiques, SUV familiaux, voitures de luxe et sportives auprès de loueurs vérifiés à {city}. Affinez la recherche par marque, prix, places, carburant et caution, puis triez par meilleures offres pour voir d'abord les prix les plus bas.",
+    "periodsHeading": "Durées de location flexibles",
+    "periodsBody": "La location à la journée convient aux courts séjours, la semaine offre un meilleur tarif en vacances, et le mois propose le prix le plus bas par jour pour les longs séjours. De nombreux loueurs proposent aussi sans caution, livraison gratuite et l'ajout d'un chauffeur ou d'une assurance.",
+    "faqTitle": "Tout ce que vous devez savoir",
+    "faq": {
+      "q1": {
+        "question": "Comment VoyRent vérifie-t-elle les annonces ?",
+        "answer": "Nous examinons les annonces pour limiter les publications en double, incomplètes ou trompeuses. Nous recommandons aux locataires d'inspecter le véhicule et de vérifier les détails avant de confirmer une réservation."
+      },
+      "q2": {
+        "question": "Puis-je contacter le vendeur directement ?",
+        "answer": "Oui. Chaque annonce vous permet de contacter directement le loueur par téléphone, WhatsApp ou formulaire, sans marge d'intermédiaire."
+      },
+      "q3": {
+        "question": "Faut-il créer un compte ?",
+        "answer": "Non. Vous pouvez parcourir les voitures et contacter les loueurs sans compte. Un compte vous aide à enregistrer des favoris et à gérer vos demandes au même endroit."
+      },
+      "q4": {
+        "question": "À quelle fréquence les annonces sont-elles mises à jour ?",
+        "answer": "Les loueurs mettent régulièrement à jour la disponibilité et les tarifs. Confirmez le prix et la disponibilité les plus récents directement auprès du loueur avant de réserver."
+      },
+      "q5": {
+        "question": "Pourquoi certaines voitures ont-elles plus de photos que d'autres ?",
+        "answer": "Les partenaires téléchargent les photos de chaque véhicule. Nous encourageons des galeries complètes, mais le nombre de photos varie selon le vendeur."
+      },
+      "q6": {
+        "question": "VoyRent est-elle un concessionnaire ?",
+        "answer": "Non. VoyRent est une place de marché qui met les locataires en relation directe avec des partenaires de location vérifiés. Nous ne possédons pas les véhicules listés."
+      }
+    },
+    "locationsTitle": "Lieux populaires",
+    "locationsSubtitle": "Trouvez une voiture de location près de chez vous, des quartiers animés de Dubaï et des aéroports aux autres émirats.",
+    "areasTitle": "Quartiers de Dubaï",
+    "airportsTitle": "Aéroports",
+    "emiratesTitle": "Autres émirats",
+    "searchesTitle": "Recherches populaires",
+    "areas": {
+      "dubaiMarina": "Louer une voiture à Dubai Marina",
+      "downtownDubai": "Louer une voiture à Downtown Dubai",
+      "businessBay": "Louer une voiture à Business Bay",
+      "jlt": "Louer une voiture à JLT",
+      "alBarsha": "Louer une voiture à Al Barsha",
+      "deira": "Louer une voiture à Deira",
+      "palmJumeirah": "Louer une voiture à Palm Jumeirah"
+    },
+    "airports": {
+      "dxb": "Louer une voiture à l'aéroport DXB",
+      "dwc": "Louer une voiture à l'aéroport DWC",
+      "auh": "Louer une voiture à l'aéroport AUH",
+      "shj": "Louer une voiture à l'aéroport SHJ",
+      "rkt": "Louer une voiture à l'aéroport RKT"
+    },
+    "emirates": {
+      "abuDhabi": "Louer une voiture à Abou Dabi",
+      "sharjah": "Louer une voiture à Charjah",
+      "ajman": "Louer une voiture à Ajman",
+      "rasAlKhaimah": "Louer une voiture à Ras el Khaïmah",
+      "fujairah": "Louer une voiture à Fujaïrah",
+      "alAin": "Louer une voiture à Al Ain",
+      "ummAlQuwain": "Louer une voiture à Oumm al Qaïwaïn"
+    },
+    "searches": {
+      "cheap": "Location de voiture pas chère à {city}",
+      "monthly": "Location de voiture mensuelle à {city}",
+      "luxury": "Location de voiture de luxe à {city}",
+      "noDeposit": "Location de voiture sans caution",
+      "suv": "Location de SUV à {city}",
+      "sports": "Location de voiture de sport à {city}",
+      "weekly": "Location de voiture hebdomadaire à {city}"
     }
   },
   "Faq": {
@@ -564,7 +663,10 @@
     "filterWithCount": "Filtrer ({count})",
     "filtersHeading": "Filtres",
     "closeFilters": "Fermer les filtres",
+    "clearAll": "Tout effacer",
     "clearAllFilters": "Effacer tous les filtres",
+    "apply": "Appliquer",
+    "searchBrands": "Rechercher des marques...",
     "carType": "Type de voiture",
     "brandAndModel": "Marque et modèle",
     "brand": "Marque",

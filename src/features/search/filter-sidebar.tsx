@@ -5,6 +5,7 @@ import {
   Check,
   ChevronDown,
   ChevronUp,
+  Search,
   SlidersHorizontal,
   X,
 } from "lucide-react";
@@ -47,9 +48,11 @@ interface FilterSidebarProps {
   makes: MakeOption[];
   models: ModelOption[];
   facets?: BackendFilterFacets;
-  variant?: "default" | "drawer";
+  variant?: "default" | "drawer" | "mobile";
   hideMobileTrigger?: boolean;
   basePath?: string;
+  onApply?: () => void;
+  onClearAll?: () => void;
 }
 
 function buildBasePathUrl(
@@ -79,30 +82,53 @@ function AccordionCard({
   title,
   defaultOpen = false,
   children,
+  appearance = "card",
 }: {
   title: string;
   defaultOpen?: boolean;
   children: React.ReactNode;
+  appearance?: "card" | "sheet";
 }) {
   const [open, setOpen] = React.useState(defaultOpen);
+  const isSheet = appearance === "sheet";
 
   return (
-    <div className="rounded-[var(--radius-16)] bg-background-primary p-[var(--spacing-space-12)]">
+    <div
+      className={
+        isSheet
+          ? "border-b border-border-subtle py-4"
+          : "rounded-[var(--radius-16)] bg-background-primary p-[var(--spacing-space-12)]"
+      }
+    >
       <button
         type="button"
         onClick={() => setOpen((prev) => !prev)}
-        className="flex h-8 w-full cursor-pointer items-center justify-between gap-[var(--spacing-space-10)] text-start font-sans text-[length:var(--text-body)] font-medium leading-[var(--text-body--line-height)] text-background-section"
+        className={`flex w-full cursor-pointer items-center justify-between gap-[var(--spacing-space-10)] text-start font-sans font-medium ${
+          isSheet
+            ? "h-auto text-base leading-6 text-text-primary"
+            : "h-8 text-[length:var(--text-body)] leading-[var(--text-body--line-height)] text-background-section"
+        }`}
         aria-expanded={open}
       >
         <span>{title}</span>
         {open ? (
-          <ChevronUp className="size-5 shrink-0 text-background-section" />
+          <ChevronUp
+            className={`size-5 shrink-0 ${isSheet ? "text-text-secondary" : "text-background-section"}`}
+          />
         ) : (
-          <ChevronDown className="size-5 shrink-0 text-background-section" />
+          <ChevronDown
+            className={`size-5 shrink-0 ${isSheet ? "text-text-secondary" : "text-background-section"}`}
+          />
         )}
       </button>
       {open ? (
-        <div className="mt-[var(--spacing-space-10)] border-t border-border-subtle pt-[var(--spacing-space-10)]">
+        <div
+          className={
+            isSheet
+              ? "mt-3"
+              : "mt-[var(--spacing-space-10)] border-t border-border-subtle pt-[var(--spacing-space-10)]"
+          }
+        >
           {children}
         </div>
       ) : null}
@@ -262,11 +288,32 @@ export function FilterSidebar({
   variant = "default",
   hideMobileTrigger = false,
   basePath,
+  onApply,
+  onClearAll,
 }: FilterSidebarProps) {
   const router = useRouter();
   const bodyLabels = useTranslations("BodyTypes");
   const t = useTranslations("FilterSidebar");
   const [mobileOpen, setMobileOpen] = React.useState(false);
+  const [brandSearch, setBrandSearch] = React.useState("");
+  const [brandDropdownOpen, setBrandDropdownOpen] = React.useState(false);
+  const brandFieldRef = React.useRef<HTMLDivElement>(null);
+  const isMobileSheet = variant === "mobile";
+  const accordionAppearance = isMobileSheet ? "sheet" : "card";
+
+  React.useEffect(() => {
+    if (!isMobileSheet) return;
+    function handleClickOutside(event: MouseEvent) {
+      if (
+        brandFieldRef.current &&
+        !brandFieldRef.current.contains(event.target as Node)
+      ) {
+        setBrandDropdownOpen(false);
+      }
+    }
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, [isMobileSheet]);
 
   function pushQuery(patch: Partial<VehicleSearchQuery>) {
     const nextQuery: VehicleSearchQuery = {
@@ -284,7 +331,14 @@ export function FilterSidebar({
 
   function clearAll() {
     router.push(basePath ?? catalogPath(city, {}));
+    onClearAll?.();
   }
+
+  const visibleMakes = brandSearch.trim()
+    ? makes.filter((make) =>
+        make.name.toLowerCase().includes(brandSearch.trim().toLowerCase()),
+      )
+    : makes;
 
   const activeCount = [
     query.bodyType,
@@ -309,25 +363,37 @@ export function FilterSidebar({
       : t("filter");
 
   const sidebarContent = (
-    <div className="flex flex-col gap-[var(--spacing-space-12)] rounded-[var(--radius-16)] bg-[#EEEEEE] p-[var(--spacing-space-16)]">
-      {/* Header */}
-      <div className="flex h-6 w-full items-center justify-between">
-        <h2 className="font-sans text-[length:var(--text-body)] font-medium leading-[var(--text-body--line-height)] text-text-primary">
-          {filterTitleText}
-        </h2>
-        {activeCount > 0 ? (
-          <button
-            type="button"
-            onClick={clearAll}
-            className="h-6 cursor-pointer font-sans text-[13px] font-medium leading-[1.1] text-link underline decoration-solid underline-offset-auto transition-opacity hover:opacity-80"
-          >
-            {t("clearAllFilters")}
-          </button>
-        ) : null}
-      </div>
+    <div
+      className={
+        isMobileSheet
+          ? "flex flex-col bg-background-primary"
+          : "flex flex-col gap-[var(--spacing-space-12)] rounded-[var(--radius-16)] bg-[#EEEEEE] p-[var(--spacing-space-16)]"
+      }
+    >
+      {/* Header — desktop / tablet drawer only */}
+      {!isMobileSheet ? (
+        <div className="flex h-6 w-full items-center justify-between">
+          <h2 className="font-sans text-[length:var(--text-body)] font-medium leading-[var(--text-body--line-height)] text-text-primary">
+            {filterTitleText}
+          </h2>
+          {activeCount > 0 ? (
+            <button
+              type="button"
+              onClick={clearAll}
+              className="h-6 cursor-pointer font-sans text-[13px] font-medium leading-[1.1] text-link underline decoration-solid underline-offset-auto transition-opacity hover:opacity-80"
+            >
+              {t("clearAllFilters")}
+            </button>
+          ) : null}
+        </div>
+      ) : null}
 
       {/* 1. Car Type */}
-      <AccordionCard title={t("carType")} defaultOpen>
+      <AccordionCard
+        title={t("carType")}
+        defaultOpen
+        appearance={accordionAppearance}
+      >
         <div className="filter-scrollbar flex max-h-[160px] flex-col overflow-y-auto pe-[var(--spacing-space-10)]">
           {BODY_TYPES.map((type) => {
             const checked = query.bodyType === type;
@@ -358,27 +424,90 @@ export function FilterSidebar({
       {/* 2. Brand & Model */}
       {makes.length > 0 ? (
         <AccordionCard
-          title={t("brandAndModel")}
+          title={isMobileSheet ? t("brand") : t("brandAndModel")}
           defaultOpen={Boolean(query.make || query.model)}
+          appearance={accordionAppearance}
         >
           <div className="space-y-2.5">
-            <CustomFilterSelect
-              value={query.make ?? ""}
-              allLabel={t("allBrands")}
-              ariaLabel={t("brand")}
-              options={makes.map((make) => ({
-                value: make.slug,
-                label: make.name,
-              }))}
-              onChange={(val) =>
-                pushQuery({
-                  make: val || undefined,
-                  model: undefined,
-                })
-              }
-            />
+            {isMobileSheet ? (
+              <div ref={brandFieldRef} className="relative">
+                <Search className="pointer-events-none absolute start-3 top-1/2 z-10 size-4 -translate-y-1/2 text-text-secondary" />
+                <input
+                  type="search"
+                  value={
+                    brandDropdownOpen
+                      ? brandSearch
+                      : (makes.find((m) => m.slug === query.make)?.name ??
+                        brandSearch)
+                  }
+                  onChange={(event) => {
+                    setBrandSearch(event.target.value);
+                    setBrandDropdownOpen(true);
+                  }}
+                  onFocus={() => {
+                    setBrandSearch("");
+                    setBrandDropdownOpen(true);
+                  }}
+                  placeholder={t("searchBrands")}
+                  className="h-11 w-full rounded-[var(--radius-12)] border border-border-default bg-background-primary pe-3 ps-10 text-sm text-text-primary placeholder:text-text-secondary focus:border-primary focus:outline-none"
+                />
+                {brandDropdownOpen ? (
+                  <div className="absolute inset-x-0 top-[calc(100%+4px)] z-20 max-h-40 overflow-y-auto rounded-[var(--radius-12)] border border-border-subtle bg-background-primary shadow-[var(--shadow-large)]">
+                    {visibleMakes.length > 0 ? (
+                      visibleMakes.map((make) => {
+                        const checked = query.make === make.slug;
+                        return (
+                          <button
+                            key={make.slug}
+                            type="button"
+                            onClick={() => {
+                              pushQuery({
+                                make: checked ? undefined : make.slug,
+                                model: undefined,
+                              });
+                              setBrandSearch("");
+                              setBrandDropdownOpen(false);
+                            }}
+                            className={`flex w-full cursor-pointer items-center justify-between px-3 py-2.5 text-start text-sm transition-colors ${
+                              checked
+                                ? "bg-primary/10 font-medium text-primary"
+                                : "text-text-primary hover:bg-background-secondary"
+                            }`}
+                          >
+                            {make.name}
+                            {checked ? (
+                              <Check className="size-4 shrink-0" />
+                            ) : null}
+                          </button>
+                        );
+                      })
+                    ) : (
+                      <p className="px-3 py-2.5 text-sm text-text-secondary">
+                        {t("allBrands")}
+                      </p>
+                    )}
+                  </div>
+                ) : null}
+              </div>
+            ) : (
+              <CustomFilterSelect
+                value={query.make ?? ""}
+                allLabel={t("allBrands")}
+                ariaLabel={t("brand")}
+                options={makes.map((make) => ({
+                  value: make.slug,
+                  label: make.name,
+                }))}
+                onChange={(val) =>
+                  pushQuery({
+                    make: val || undefined,
+                    model: undefined,
+                  })
+                }
+              />
+            )}
 
-            {filteredModels.length > 0 ? (
+            {filteredModels.length > 0 && !isMobileSheet ? (
               <CustomFilterSelect
                 value={query.model ?? ""}
                 allLabel={t("allModels")}
@@ -394,10 +523,30 @@ export function FilterSidebar({
         </AccordionCard>
       ) : null}
 
+      {isMobileSheet && filteredModels.length > 0 ? (
+        <AccordionCard
+          title={t("model")}
+          defaultOpen={Boolean(query.model)}
+          appearance={accordionAppearance}
+        >
+          <CustomFilterSelect
+            value={query.model ?? ""}
+            allLabel={t("allModels")}
+            ariaLabel={t("model")}
+            options={filteredModels.map((model) => ({
+              value: model.slug,
+              label: model.name,
+            }))}
+            onChange={(val) => pushQuery({ model: val || undefined })}
+          />
+        </AccordionCard>
+      ) : null}
+
       {/* 4. Car Rental Options */}
       <AccordionCard
         title={t("carRentalOptions")}
         defaultOpen={query.deposit === "none"}
+        appearance={accordionAppearance}
       >
         <div className="grid grid-cols-2 gap-2">
           <button
@@ -433,6 +582,7 @@ export function FilterSidebar({
       <AccordionCard
         title={t("numberOfSeats")}
         defaultOpen={Boolean(query.seats)}
+        appearance={accordionAppearance}
       >
         <div className="flex flex-wrap gap-2">
           {seatOptions.map((count) => {
@@ -459,6 +609,7 @@ export function FilterSidebar({
       <AccordionCard
         title={t("deliveryOptions")}
         defaultOpen={query.pickup === "airport"}
+        appearance={accordionAppearance}
       >
         <FilterCheckboxRow
           checked={query.pickup === "airport"}
@@ -473,7 +624,7 @@ export function FilterSidebar({
 
       {/* Backend-Gated Sections */}
       {facets?.years && facets.years.length > 0 ? (
-        <AccordionCard title={t("modelYear")}>
+        <AccordionCard title={t("modelYear")} appearance={accordionAppearance}>
           <div className="space-y-1.5 text-sm text-text-secondary">
             {facets.years.map((item) => (
               <div key={item.value} className="flex justify-between">
@@ -488,7 +639,10 @@ export function FilterSidebar({
       ) : null}
 
       {facets?.transmissions && facets.transmissions.length > 0 ? (
-        <AccordionCard title={t("transmission")}>
+        <AccordionCard
+          title={t("transmission")}
+          appearance={accordionAppearance}
+        >
           <div className="space-y-1.5 text-sm text-text-secondary">
             {facets.transmissions.map((item) => (
               <div key={item.slug} className="flex justify-between">
@@ -503,7 +657,7 @@ export function FilterSidebar({
       ) : null}
 
       {facets?.fuelTypes && facets.fuelTypes.length > 0 ? (
-        <AccordionCard title={t("fuelType")}>
+        <AccordionCard title={t("fuelType")} appearance={accordionAppearance}>
           <div className="space-y-1.5 text-sm text-text-secondary">
             {facets.fuelTypes.map((item) => (
               <div key={item.slug} className="flex justify-between">
@@ -518,7 +672,10 @@ export function FilterSidebar({
       ) : null}
 
       {facets?.areas && facets.areas.length > 0 ? (
-        <AccordionCard title={t("locationAndArea")}>
+        <AccordionCard
+          title={t("locationAndArea")}
+          appearance={accordionAppearance}
+        >
           <div className="space-y-1.5 text-sm text-text-secondary">
             {facets.areas.map((item) => (
               <div key={item.slug} className="flex justify-between">
@@ -533,7 +690,7 @@ export function FilterSidebar({
       ) : null}
 
       {facets?.features && facets.features.length > 0 ? (
-        <AccordionCard title={t("carFeatures")}>
+        <AccordionCard title={t("carFeatures")} appearance={accordionAppearance}>
           <div className="space-y-1.5 text-sm text-text-secondary">
             {facets.features.map((item) => (
               <div key={item.slug} className="flex justify-between">
@@ -548,7 +705,10 @@ export function FilterSidebar({
       ) : null}
 
       {facets?.colors && facets.colors.length > 0 ? (
-        <AccordionCard title={t("exteriorCarColor")}>
+        <AccordionCard
+          title={t("exteriorCarColor")}
+          appearance={accordionAppearance}
+        >
           <div className="space-y-2 text-sm text-text-secondary">
             {facets.colors.map((item) => (
               <div
@@ -571,8 +731,23 @@ export function FilterSidebar({
     </div>
   );
 
-  if (variant === "drawer") {
-    return sidebarContent;
+  if (variant === "drawer" || variant === "mobile") {
+    return (
+      <>
+        {sidebarContent}
+        {isMobileSheet && onApply ? (
+          <div className="sticky bottom-0 mt-4 border-t border-border-subtle bg-background-primary pt-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
+            <button
+              type="button"
+              onClick={onApply}
+              className="flex h-12 w-full cursor-pointer items-center justify-center rounded-full bg-primary text-base font-semibold text-primary-foreground transition-opacity hover:opacity-90"
+            >
+              {t("apply")}
+            </button>
+          </div>
+        ) : null}
+      </>
+    );
   }
 
   return (

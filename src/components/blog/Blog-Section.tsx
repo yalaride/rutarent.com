@@ -58,15 +58,15 @@ export async function BlogSection({
 
   return (
     <LayoutWrapper>
-      <section className="flex w-full flex-col gap-8 pt-[var(--spacing-space-20)] pb-12 sm:gap-10 lg:min-h-[519px] lg:pb-[var(--spacing-space-80)]">
+      <section className="flex w-full flex-col gap-6 pt-(--spacing-space-20) pb-6 sm:gap-10 sm:pb-12 lg:min-h-129.75 lg:pb-(--spacing-space-80)">
         {/* Heading Section: stacked on mobile, side-by-side on tablet & desktop */}
-        <div className="flex w-full flex-col justify-between gap-4 sm:min-h-[101px] sm:flex-row sm:items-end sm:gap-2.5">
+        <div className="flex w-full flex-col justify-between gap-4 sm:min-h-25.25 sm:flex-row sm:items-end sm:gap-2.5">
           {/* Title & Subtitle Container */}
-          <div className="flex max-w-[1165px] flex-1 flex-col gap-2.5">
+          <div className="flex max-w-291.25 flex-1 flex-col gap-2.5">
             <h2 className="text-[24px] font-semibold leading-[1.2] text-text-primary ltr:tracking-[-0.02em] sm:text-[36px]">
               {t("title")}
             </h2>
-            <p className="max-w-[530px] text-base font-normal leading-[1.5] text-text-secondary">
+            <p className="max-w-132.5 text-base font-normal leading-normal text-text-secondary">
               {t("subtitle")}
             </p>
           </div>
@@ -86,15 +86,15 @@ export async function BlogSection({
         </div>
 
         {/* Cards: horizontal touch slider on mobile & tablet (< lg), 3-col grid on desktop (lg+) */}
-        <ul className="flex w-full touch-pan-x snap-x snap-mandatory gap-[var(--spacing-space-16)] overflow-x-auto scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:grid lg:grid-cols-3 lg:overflow-visible">
+        <ul className="flex w-full touch-pan-x snap-x snap-mandatory gap-(--spacing-space-16) overflow-x-auto scroll-smooth scrollbar-none [&::-webkit-scrollbar]:hidden lg:grid lg:grid-cols-3 lg:overflow-visible">
           {items.map((post) => (
             <li
               key={post.slug}
-              className="h-[278px] w-full shrink-0 snap-start sm:w-[416px] lg:w-auto"
+              className="h-69.5 w-full shrink-0 snap-start sm:w-104 lg:w-auto"
             >
               <Link
                 href={post.href}
-                className="group relative flex h-full w-full flex-col justify-between overflow-hidden rounded-[var(--radius-24)] bg-background-section px-6 pt-6 pb-[var(--spacing-space-20)] sm:px-8 sm:pt-8"
+                className="group relative flex h-full w-full flex-col justify-between overflow-hidden rounded-(--radius-24) bg-background-section px-6 pt-6 pb-(--spacing-space-20) sm:px-8 sm:pt-8"
               >
                 <Image
                   src={post.image}
@@ -111,13 +111,13 @@ export async function BlogSection({
                 />
 
                 {/* Card Title: max-w 352, min-h 60 */}
-                <h3 className="relative z-10 line-clamp-2 min-h-[60px] max-w-[352px] text-[22px] font-semibold leading-[1.25] text-text-inverse ltr:tracking-[-0.02em] sm:text-[24px]">
+                <h3 className="relative z-10 line-clamp-2 min-h-15 max-w-88 text-[22px] font-semibold leading-tight text-text-inverse ltr:tracking-[-0.02em] sm:text-[24px]">
                   {post.title}
                 </h3>
 
                 {/* Bottom Meta Row: h-32, justify-between */}
                 <div className="relative z-10 flex h-8 w-full items-center justify-between gap-2">
-                  <span className="truncate text-base font-normal leading-[1.5] text-text-inverse">
+                  <span className="truncate text-base font-normal leading-normal text-text-inverse">
                     {t("readTime", { minutes: post.readMinutes })} •{" "}
                     {post.publishedLabel}
                   </span>

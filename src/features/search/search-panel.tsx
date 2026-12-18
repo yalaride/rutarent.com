@@ -24,20 +24,20 @@ const popularSuggestions: SearchSuggestion[] = FAMOUS_SEARCHES.map((item) => ({
 
 const VARIANT_STYLES = {
   hero: {
-    form: "mx-auto w-full max-w-[361px] md:max-w-[561px] lg:max-w-[637px]",
+    form: "mx-auto w-full md:max-w-[561px] lg:max-w-[637px]",
     container:
-      "relative flex h-[54px] w-full items-center justify-between gap-[var(--spacing-space-8)] rounded-[var(--radius-999)] border border-white/50 bg-[#CFCFCF] py-[var(--spacing-space-0)] ps-[var(--spacing-space-16)] pe-[5px] transition-all focus-within:border-white focus-within:bg-white focus-within:shadow-spread dark:border-white/15",
+      "relative flex h-[54px] w-full items-center justify-between gap-[var(--spacing-space-8)] rounded-[var(--radius-999)] border border-border-default bg-background-primary py-[var(--spacing-space-0)] ps-[var(--spacing-space-16)] pe-[5px] transition-all focus-within:border-border-default focus-within:bg-background-primary focus-within:shadow-spread md:border-white/50 md:bg-[#CFCFCF] md:focus-within:border-white md:focus-within:bg-white md:dark:border-white/15",
     icon: "pointer-events-none size-6 shrink-0 text-text-primary",
     input:
       "h-full min-w-0 flex-1 bg-transparent font-sans text-[length:var(--text-body)] font-medium leading-[var(--text-body--line-height)] tracking-normal text-text-primary placeholder:text-text-primary focus:outline-none",
   },
   toolbar: {
-    form: "w-full shrink-0 lg:max-w-[406px]",
+    form: "w-full shrink-0 lg:w-[406px] lg:max-w-[406px]",
     container:
-      "relative flex h-[var(--spacing-dim-48)] w-full items-center gap-[var(--spacing-space-10)] rounded-[var(--radius-999)] border border-border-default bg-transparent py-[var(--spacing-space-10)] pe-[var(--spacing-space-16)] ps-[var(--spacing-space-20)] transition-colors focus-within:border-text-inverse focus-within:bg-text-inverse/10",
-    icon: "pointer-events-none size-6 shrink-0 text-border-default",
+      "relative flex h-[48px] w-full items-center gap-[var(--spacing-space-10)] rounded-[var(--radius-999)] border border-text-inverse/40 bg-transparent py-[var(--spacing-space-10)] pe-[var(--spacing-space-16)] ps-[var(--spacing-space-20)] transition-colors focus-within:border-text-inverse focus-within:bg-text-inverse/10",
+    icon: "pointer-events-none size-5 shrink-0 text-text-inverse/70",
     input:
-      "h-full min-w-0 flex-1 bg-transparent font-sans text-[16px] font-medium leading-[1.5] tracking-normal text-text-inverse placeholder:text-border-default focus:outline-none",
+      "h-full min-w-0 flex-1 bg-transparent font-sans text-[16px] font-medium leading-[1.5] tracking-normal text-text-inverse placeholder:text-text-inverse/55 focus:outline-none",
   },
 } as const;
 
@@ -266,7 +266,7 @@ export function SearchPanel({
                   navigate({ q: undefined });
                 }
               }}
-              className="me-1.5 flex size-7 shrink-0 items-center justify-center rounded-[var(--radius-999)] text-text-inverse/70 transition-colors hover:bg-text-inverse/10 hover:text-text-inverse"
+              className="me-1.5 flex size-7 shrink-0 items-center justify-center rounded-(--radius-999) text-text-inverse/70 transition-colors hover:bg-text-inverse/10 hover:text-text-inverse"
             >
               <X className="size-3.5" />
             </button>
@@ -275,7 +275,7 @@ export function SearchPanel({
           <Button
             type="submit"
             aria-label={t("submit")}
-            className="flex h-[var(--spacing-dim-44)] w-[var(--spacing-dim-44)] shrink-0 items-center justify-center rounded-[var(--radius-999)] bg-primary p-0 text-primary-foreground shadow-sm transition-all hover:bg-primary/90 lg:w-auto lg:min-w-[147px] lg:gap-[var(--spacing-space-10)] lg:px-[var(--spacing-space-24)] lg:py-[var(--spacing-space-10)]"
+            className="flex h-(--spacing-dim-44) w-(--spacing-dim-44) shrink-0 items-center justify-center rounded-(--radius-999) bg-primary p-0 text-primary-foreground shadow-sm transition-all hover:bg-primary/90 lg:w-auto lg:min-w-36.75 lg:gap-(--spacing-space-10) lg:px-(--spacing-space-24) lg:py-(--spacing-space-10)"
           >
             <span className="hidden whitespace-nowrap text-sm font-medium lg:inline">
               {t("submit")}

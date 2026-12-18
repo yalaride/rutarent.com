@@ -200,20 +200,20 @@ function BrandSliderView({
   if (brands.length === 0) return null;
 
   return (
-    <div className="relative flex w-full items-center gap-[var(--spacing-space-10)]  px-[var(--spacing-space-16)] py-[var(--spacing-space-12)]">
+    <div className="relative flex w-full items-center gap-(--spacing-space-10) px-(--spacing-space-16) pt-0 pb-(--spacing-space-8) md:py-(--spacing-space-12)">
       <button
         type="button"
         onClick={() => scroll("left")}
         aria-label={prevLabel}
-        className="hidden h-[var(--spacing-dim-40)] w-[var(--spacing-space-30)] shrink-0 items-center justify-center rounded-[var(--radius-999)] border border-border-default bg-background-primary text-text-primary transition hover:bg-background-secondary active:scale-95 md:flex"
+        className="hidden h-(--spacing-dim-40) w-(--spacing-space-30) shrink-0 items-center justify-center rounded-(--radius-999) border border-border-default bg-background-primary text-text-primary transition hover:bg-background-secondary active:scale-95 md:flex"
       >
-        <ChevronLeft className="h-[14px] w-[14px] transition-transform rtl:rotate-180" />
+        <ChevronLeft className="h-3.5 w-3.5 transition-transform rtl:rotate-180" />
       </button>
 
       <div
         ref={scrollRef}
         onScroll={handleScroll}
-        className="no-scrollbar flex min-w-0 flex-1 items-center gap-[var(--spacing-space-10)] overflow-x-auto py-[var(--spacing-space-4)] [-webkit-overflow-scrolling:touch]"
+        className="no-scrollbar flex min-w-0 flex-1 items-center gap-(--spacing-space-10) overflow-x-auto py-(--spacing-space-4) [-webkit-overflow-scrolling:touch]"
       >
         {COPIES.map((copyIndex) =>
           brands.map((brand, brandIndex) => (
@@ -222,9 +222,9 @@ function BrandSliderView({
               href={catalogPath(city, { make: brand.slug })}
               aria-hidden={copyIndex !== 1}
               tabIndex={copyIndex !== 1 ? -1 : undefined}
-              className="flex h-[var(--spacing-dim-40)] w-auto shrink-0 items-center justify-center gap-[var(--spacing-space-4)] rounded-[var(--radius-999)] border border-border-default bg-background-primary py-[var(--spacing-space-0)] ps-[var(--spacing-space-12)] pe-[var(--spacing-space-16)] transition hover:border-text-primary"
+              className="flex h-(--spacing-dim-40) w-auto shrink-0 items-center justify-center gap-(--spacing-space-4) rounded-(--radius-999) border border-border-default bg-background-primary py-(--spacing-space-0) ps-(--spacing-space-12) pe-(--spacing-space-16) transition hover:border-text-primary"
             >
-              <span className="relative flex h-[var(--spacing-space-20)] w-[var(--spacing-space-20)] shrink-0 items-center justify-center">
+              <span className="relative flex h-(--spacing-space-20) w-(--spacing-space-20) shrink-0 items-center justify-center">
                 {brand.logo ? (
                   <Image
                     src={brand.logo}
@@ -251,9 +251,9 @@ function BrandSliderView({
         type="button"
         onClick={() => scroll("right")}
         aria-label={nextLabel}
-        className="hidden h-[var(--spacing-dim-40)] w-[var(--spacing-space-30)] shrink-0 items-center justify-center rounded-[var(--radius-999)] border border-border-default bg-background-primary text-text-primary transition hover:bg-background-secondary active:scale-95 md:flex"
+        className="hidden h-(--spacing-dim-40) w-(--spacing-space-30) shrink-0 items-center justify-center rounded-(--radius-999) border border-border-default bg-background-primary text-text-primary transition hover:bg-background-secondary active:scale-95 md:flex"
       >
-        <ChevronRight className="h-[14px] w-[14px] transition-transform rtl:rotate-180" />
+        <ChevronRight className="h-3.5 w-3.5 transition-transform rtl:rotate-180" />
       </button>
     </div>
   );

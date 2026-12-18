@@ -108,14 +108,14 @@ export function BrowseCarsSection({ city }: { city: string }) {
 
   return (
     <LayoutWrapper>
-      <section className="flex w-full flex-col gap-[var(--spacing-space-0)] border-t-0   md:gap-[var(--spacing-space-16)] md:pb-[var(--spacing-space-40)] lg:gap-[32px] lg:pb-[var(--spacing-space-0)]">
+      <section className="flex w-full flex-col gap-(--spacing-space-16) border-t-0 md:pb-(--spacing-space-40) lg:gap-8 lg:pb-(--spacing-space-0)">
         {/* Title */}
-        <h2 className="font-sans text-[length:var(--text-h4)] font-semibold leading-[1.26] tracking-[-0.02em] text-text-primary md:text-[length:var(--text-h3)] md:leading-[1.2]">
+        <h2 className="font-sans text-(length:--text-h4) font-semibold leading-[1.26] tracking-[-0.02em] text-text-primary md:text-(length:--text-h3) md:leading-[1.2]">
           {t("title")}
         </h2>
 
         {/* Grid: 3 cols (mobile) -> 4 cols (tablet) -> 5 cols (desktop) */}
-        <div className="grid grid-cols-3 justify-items-center gap-[var(--spacing-space-12)] md:grid-cols-4 md:gap-[var(--spacing-space-16)] lg:grid-cols-5">
+        <div className="grid grid-cols-3 justify-items-center gap-(--spacing-space-12) md:grid-cols-4 md:gap-(--spacing-space-16) lg:grid-cols-5">
           {CATEGORIES.map((item, index) => {
             // Responsive breakdown:
             // Mobile (< 768px): shows 6 items (2 rows of 3)
@@ -136,10 +136,10 @@ export function BrowseCarsSection({ city }: { city: string }) {
               <Link
                 key={item.id}
                 href={href}
-                className={`${visibilityClass} h-[168px] w-full max-w-[109px] flex-col items-center justify-between gap-[var(--spacing-space-12)] rounded-[var(--radius-16)] bg-background-primary px-[var(--spacing-space-0)] py-[14px] md:h-[158px] md:max-w-[164px] md:px-[var(--spacing-space-0)] lg:h-[179px] lg:max-w-[243px] lg:px-[var(--spacing-space-20)]`}
+                className={`${visibilityClass} h-42 w-full max-w-27.25 flex-col items-center justify-between gap-(--spacing-space-12) rounded-(--radius-16) bg-background-primary px-(--spacing-space-0) py-3.5 md:h-39.5 md:max-w-41 md:px-(--spacing-space-0) lg:h-44.75 lg:max-w-60.75 lg:px-(--spacing-space-20)`}
               >
                 {/* Image */}
-                <div className="relative flex min-h-0 w-full max-w-[170px] flex-1 items-center justify-center">
+                <div className="relative flex min-h-0 w-full max-w-42.5 flex-1 items-center justify-center">
                   <Image
                     src={item.image}
                     alt={t(item.key)}
@@ -153,7 +153,7 @@ export function BrowseCarsSection({ city }: { city: string }) {
                 </div>
 
                 {/* Text */}
-                <div className="flex h-[43px] w-full max-w-[203px] shrink-0 flex-col items-center justify-center gap-[var(--spacing-space-4)]">
+                <div className="flex h-10.75 w-full max-w-50.75 shrink-0 flex-col items-center justify-center gap-(--spacing-space-4)">
                   <span className="w-full truncate text-center font-sans text-[18px] font-medium leading-[1.4] text-text-primary">
                     {t(item.key)}
                   </span>
@@ -167,11 +167,11 @@ export function BrowseCarsSection({ city }: { city: string }) {
         </div>
 
         {/* "See more" / "See less" Button: visible on Mobile & Tablet only */}
-        <div className="mt-[var(--spacing-space-16)] flex justify-center md:mt-0 lg:hidden">
+        <div className="mt-(--spacing-space-16) flex justify-center md:mt-0 lg:hidden">
           <button
             type="button"
             onClick={() => setIsExpanded((prev) => !prev)}
-            className="flex h-[var(--spacing-dim-40)] items-center justify-center rounded-[var(--radius-999)] border border-border-default bg-background-primary px-[var(--spacing-space-24)] font-sans text-[length:var(--text-body-small)] font-medium text-text-primary transition hover:bg-background-secondary active:scale-95"
+            className="flex h-(--spacing-dim-40) items-center justify-center rounded-(--radius-999) border border-border-default bg-background-primary px-(--spacing-space-24) font-sans text-(length:--text-body-small) font-medium text-text-primary transition hover:bg-background-secondary active:scale-95"
           >
             {isExpanded ? t("seeLess") : t("seeMore")}
           </button>

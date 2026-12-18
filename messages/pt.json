@@ -28,6 +28,10 @@
     "carBrands": "Marcas de carros",
     "dealers": "Anuncie o seu aluguer",
     "signIn": "Iniciar sessão",
+    "welcomeGuest": "Bem-vindo, convidado",
+    "forDealer": "Para parceiros",
+    "listYourCar": "Anuncie o seu carro",
+    "myProfile": "O meu perfil",
     "displaySettings": "Configurações de exibição",
     "region": "Região",
     "save": "Salvar",
@@ -58,7 +62,7 @@
   },
   "Hero": {
     "eyebrow": "Empresas locais. Sem taxa da plataforma.",
-    "title": "<line>Alugue um carro em</line><line>{city}</line>",
+    "title": "<line>Alugue um carro</line><line>em {city}</line>",
     "titlePrefix": "Alugue um carro em",
     "imageAlt": "Carros de luxo para alugar alinhados ao pôr do sol em {place}",
 
@@ -433,12 +437,25 @@
     "monthly": "Mensal",
     "airportDelivery": "Entrega no aeroporto",
     "seatsCount": "{count} lugares",
-    "clearFilter": "Limpar filtro:",
+    "clearFilter": "Limpar tudo",
+    "clearAll": "Limpar tudo",
+    "filtersLabel": "Filtros:",
     "removeFilter": "Remover filtro {label}",
     "sortBy": "Ordenar por:",
     "sortRecommended": "Melhores ofertas",
     "sortPriceAsc": "Preço: do menor para o maior",
-    "sortPriceDesc": "Preço: do maior para o menor"
+    "sortPriceDesc": "Preço: do maior para o menor",
+    "carsFound": "{count} carros encontrados",
+    "title": "Alugue um carro em {city}",
+    "breadcrumbHome": "Início",
+    "breadcrumbRent": "Alugar um carro",
+    "filter": "Filtros",
+    "quickSuv": "SUV",
+    "quickSedan": "Sedan",
+    "quickNoDeposit": "Sem caução",
+    "quickFreeDelivery": "Entrega grátis",
+    "clearAllFilters": "Limpar todos os filtros",
+    "closeFilters": "Fechar filtros"
   },
   "Cities": {
     "title": "Cidades em {country}",
@@ -459,6 +476,88 @@
       "post2Date": "Julho de 2026",
       "post3Title": "Checklist para comprar um carro usado",
       "post3Date": "Julho de 2026"
+    }
+  },
+  "SearchSeo": {
+    "pricesTitle": "Preços de aluguel de carros em {city}",
+    "colModel": "Modelo e ano",
+    "colDaily": "Diário",
+    "colWeekly": "Semanal",
+    "colMonthly": "Mensal",
+    "articleTitle": "Alugue um carro em {city}: ofertas diárias, semanais e mensais acessíveis",
+    "intro": "Procurando um carro para alugar em {city}? A VoyRent conecta você diretamente a locadoras locais confiáveis para comparar preços, ver o que está incluso e reservar sem taxas de intermediário. Seja um carro econômico por alguns dias ou um SUV pelo mês inteiro, você encontra tudo em um só lugar.",
+    "whyHeading": "Por que alugar com a VoyRent?",
+    "whyBody": "Cada anúncio mostra de imediato a diária, a semanal e a mensal, além do limite de quilometragem, caução e seguro. Você pode ligar ou falar no WhatsApp com a locadora pelo anúncio, perguntar sobre entrega grátis e confirmar a reserva em minutos.",
+    "budgetHeading": "Carros para cada orçamento e viagem",
+    "budgetBody": "Escolha sedãs econômicos, SUVs familiares, carros de luxo e esportivos de locadoras verificadas em {city}. Use os filtros por marca, preço, lugares, combustível e caução, e ordene pelas melhores ofertas para ver primeiro os preços mais baixos.",
+    "periodsHeading": "Períodos de aluguel flexíveis",
+    "periodsBody": "O aluguel diário serve para viagens curtas, o semanal melhora a tarifa nas férias e o mensal oferece o menor preço por dia em estadias longas. Muitas locadoras também oferecem sem caução, entrega grátis e a opção de adicionar motorista ou seguro extra.",
+    "faqTitle": "Tudo o que você precisa saber",
+    "faq": {
+      "q1": {
+        "question": "Como a VoyRent verifica os anúncios?",
+        "answer": "Analisamos os anúncios para reduzir publicações duplicadas, incompletas ou enganosas. Recomendamos que os locatários inspecionem o veículo e confirmem os detalhes antes de finalizar a reserva."
+      },
+      "q2": {
+        "question": "Posso contatar o vendedor diretamente?",
+        "answer": "Sim. Cada anúncio permite falar diretamente com a locadora por telefone, WhatsApp ou formulário, sem margem de intermediário."
+      },
+      "q3": {
+        "question": "É necessário criar uma conta?",
+        "answer": "Não. Você pode navegar pelos carros e contatar locadoras sem conta. Criar uma conta ajuda a salvar favoritos e gerenciar consultas em um só lugar."
+      },
+      "q4": {
+        "question": "Com que frequência os anúncios são atualizados?",
+        "answer": "As locadoras atualizam disponibilidade e preços com regularidade. Confirme a tarifa e a disponibilidade mais recentes diretamente com a locadora antes de reservar."
+      },
+      "q5": {
+        "question": "Por que alguns carros têm mais fotos do que outros?",
+        "answer": "Os parceiros enviam as fotos de cada veículo. Incentivamos galerias completas, mas a quantidade de fotos varia conforme o vendedor."
+      },
+      "q6": {
+        "question": "A VoyRent é uma concessionária?",
+        "answer": "Não. A VoyRent é um marketplace que conecta locatários diretamente a parceiros de aluguel verificados. Não somos donos dos veículos listados."
+      }
+    },
+    "locationsTitle": "Locais populares",
+    "locationsSubtitle": "Encontre um carro para alugar perto de você, das áreas movimentadas de Dubai e aeroportos aos outros emirados.",
+    "areasTitle": "Áreas de Dubai",
+    "airportsTitle": "Aeroportos",
+    "emiratesTitle": "Outros emirados",
+    "searchesTitle": "Buscas populares",
+    "areas": {
+      "dubaiMarina": "Alugar um carro em Dubai Marina",
+      "downtownDubai": "Alugar um carro em Downtown Dubai",
+      "businessBay": "Alugar um carro em Business Bay",
+      "jlt": "Alugar um carro em JLT",
+      "alBarsha": "Alugar um carro em Al Barsha",
+      "deira": "Alugar um carro em Deira",
+      "palmJumeirah": "Alugar um carro em Palm Jumeirah"
+    },
+    "airports": {
+      "dxb": "Alugar um carro no aeroporto DXB",
+      "dwc": "Alugar um carro no aeroporto DWC",
+      "auh": "Alugar um carro no aeroporto AUH",
+      "shj": "Alugar um carro no aeroporto SHJ",
+      "rkt": "Alugar um carro no aeroporto RKT"
+    },
+    "emirates": {
+      "abuDhabi": "Alugar um carro em Abu Dhabi",
+      "sharjah": "Alugar um carro em Sharjah",
+      "ajman": "Alugar um carro em Ajman",
+      "rasAlKhaimah": "Alugar um carro em Ras Al Khaimah",
+      "fujairah": "Alugar um carro em Fujairah",
+      "alAin": "Alugar um carro em Al Ain",
+      "ummAlQuwain": "Alugar um carro em Umm Al Quwain"
+    },
+    "searches": {
+      "cheap": "Aluguel de carro barato em {city}",
+      "monthly": "Aluguel de carro mensal em {city}",
+      "luxury": "Aluguel de carro de luxo em {city}",
+      "noDeposit": "Aluguel de carro sem caução",
+      "suv": "Aluguel de SUV em {city}",
+      "sports": "Aluguel de carro esportivo em {city}",
+      "weekly": "Aluguel de carro semanal em {city}"
     }
   },
   "Faq": {
@@ -565,7 +664,10 @@
     "filterWithCount": "Filtrar ({count})",
     "filtersHeading": "Filtros",
     "closeFilters": "Fechar filtros",
+    "clearAll": "Limpar tudo",
     "clearAllFilters": "Limpar todos os filtros",
+    "apply": "Aplicar",
+    "searchBrands": "Buscar marcas...",
     "carType": "Tipo de carro",
     "brandAndModel": "Marca e modelo",
     "brand": "Marca",

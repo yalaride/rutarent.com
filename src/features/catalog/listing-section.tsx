@@ -300,14 +300,14 @@ export async function ListingSection({
         autoPlay={autoPlay}
       />
     ) : cards.length === 0 ? (
-      <div className="rounded-[var(--radius-16)] border border-dashed border-border-default bg-background-primary px-6 py-12 text-center">
+      <div className="rounded-(--radius-16) border border-dashed border-border-default bg-background-primary px-6 py-12 text-center">
         <h3 className="text-lg font-semibold text-text-primary">
           {t("emptyTitle")}
         </h3>
         <p className="mt-2 text-sm text-text-secondary">{t("emptyBody")}</p>
       </div>
     ) : separateFeatured ? (
-      <div className="flex flex-col gap-[var(--spacing-space-24)]">
+      <div className="flex flex-col gap-(--spacing-space-24)">
         {featuredCards.length > 0 ? (
           <div className={gridClasses}>
             {featuredCards.map((card) => (
@@ -324,7 +324,7 @@ export async function ListingSection({
           <div
             className={`${gridClasses} ${
               featuredCards.length > 0
-                ? "border-t border-border-subtle pt-[var(--spacing-space-24)]"
+                ? "border-t border-border-subtle pt-(--spacing-space-24)"
                 : ""
             }`}
           >
@@ -365,7 +365,7 @@ export async function ListingSection({
   }
 
   return (
-    <LayoutWrapper className="mt-10">
+    <LayoutWrapper className="mt-6 md:mt-10">
       {schemaElement}
       {content}
     </LayoutWrapper>

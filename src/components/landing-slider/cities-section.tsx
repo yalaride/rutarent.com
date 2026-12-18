@@ -95,9 +95,9 @@ export function PopularCitiesSlider({
 
   return (
     <LayoutWrapper>
-      <section aria-labelledby={headingId} className="mt-10 w-full">
+      <section aria-labelledby={headingId} className="mt-6 w-full md:mt-10">
         {/* Header Row: 30px height on mobile, 43px on tablet+ */}
-        <div className="flex min-h-[30px] items-center justify-between gap-4 sm:min-h-[43px]">
+        <div className="flex min-h-7.5 items-center justify-between gap-4 sm:min-h-10.75">
           <h2
             id={headingId}
             className="text-[24px] font-semibold leading-[1.26] text-text-primary ltr:tracking-[-0.02em] sm:text-[36px] sm:leading-[1.2]"
@@ -106,13 +106,13 @@ export function PopularCitiesSlider({
           </h2>
 
           {/* Slider Controls: removed on mobile & tablet, visible on desktop (lg+) */}
-          <div className="hidden shrink-0 items-center gap-[var(--spacing-space-6)] lg:flex">
+          <div className="hidden shrink-0 items-center gap-(--spacing-space-6) lg:flex">
             <button
               type="button"
               onClick={() => handleScroll("prev")}
               disabled={!canScrollPrev}
               aria-label={t("previousSlide")}
-              className="flex h-[var(--spacing-dim-40)] w-[var(--spacing-dim-40)] items-center justify-center rounded-[var(--radius-999)] border border-border-default bg-background-primary text-text-primary transition-colors hover:border-text-primary disabled:cursor-not-allowed disabled:opacity-40"
+              className="flex h-(--spacing-dim-40) w-(--spacing-dim-40) items-center justify-center rounded-(--radius-999) border border-border-default bg-background-primary text-text-primary transition-colors hover:border-text-primary disabled:cursor-not-allowed disabled:opacity-40"
             >
               <ChevronLeftIcon className="size-4 rtl:rotate-180" />
             </button>
@@ -121,7 +121,7 @@ export function PopularCitiesSlider({
               onClick={() => handleScroll("next")}
               disabled={!canScrollNext}
               aria-label={t("nextSlide")}
-              className="flex h-[var(--spacing-dim-40)] w-[var(--spacing-dim-40)] items-center justify-center rounded-[var(--radius-999)] border border-border-default bg-background-primary text-text-primary transition-colors hover:border-text-primary disabled:cursor-not-allowed disabled:opacity-40"
+              className="flex h-(--spacing-dim-40) w-(--spacing-dim-40) items-center justify-center rounded-(--radius-999) border border-border-default bg-background-primary text-text-primary transition-colors hover:border-text-primary disabled:cursor-not-allowed disabled:opacity-40"
             >
               <ChevronRightIcon className="size-4 rtl:rotate-180" />
             </button>
@@ -132,7 +132,7 @@ export function PopularCitiesSlider({
         <ul
           ref={trackRef}
           onScroll={updateScrollButtons}
-          className="-me-4 mt-4 flex h-[200px] touch-pan-x snap-x snap-mandatory gap-[var(--spacing-space-12)] overflow-x-auto scroll-smooth pe-4 [scrollbar-width:none] sm:-me-5 sm:pe-5 lg:me-0 lg:pe-0 [&::-webkit-scrollbar]:hidden"
+          className="-me-4 mt-4 flex h-50 touch-pan-x snap-x snap-mandatory gap-(--spacing-space-12) overflow-x-auto scroll-smooth pe-4 scrollbar-none sm:-me-5 sm:pe-5 lg:me-0 lg:pe-0 [&::-webkit-scrollbar]:hidden"
         >
           {cities.map((city, index) => {
             const fallbackImage =
@@ -145,11 +145,11 @@ export function PopularCitiesSlider({
             return (
               <li
                 key={city.slug}
-                className="h-[200px] w-[311px] shrink-0 snap-start lg:w-[calc((100%-36px)/4)]"
+                className="h-50 w-77.75 shrink-0 snap-start lg:w-[calc((100%-36px)/4)]"
               >
                 <Link
                   href={city.href}
-                  className="group relative flex h-full w-full flex-col justify-end overflow-hidden rounded-[var(--radius-16)] bg-background-section p-[var(--spacing-space-20)]"
+                  className="group relative flex h-full w-full flex-col justify-end overflow-hidden rounded-(--radius-16) bg-background-section p-(--spacing-space-20)"
                 >
                   <Image
                     src={imageSrc}
@@ -174,11 +174,11 @@ export function PopularCitiesSlider({
                   />
 
                   {/* Card Text Block: 271px width, 25px title height */}
-                  <div className="relative z-10 flex w-full max-w-[271px] flex-col gap-0">
-                    <span className="h-[25px] truncate text-[20px] font-semibold leading-[1.26] text-text-inverse ltr:tracking-[-0.02em]">
+                  <div className="relative z-10 flex w-full max-w-67.75 flex-col gap-0">
+                    <span className="h-6.25 truncate text-[20px] font-semibold leading-[1.26] text-text-inverse ltr:tracking-[-0.02em]">
                       {city.name}
                     </span>
-                    <span className="h-[25px] truncate text-[16px] font-normal leading-[1.5] tracking-[0] text-text-inverse">
+                    <span className="h-6.25 truncate text-[16px] font-normal leading-normal tracking-normal text-text-inverse">
                       {typeof city.carCount === "number"
                         ? t("carsAvailable", { count: city.carCount })
                         : (fallbackSubtitle ?? countryName)}

@@ -24,8 +24,8 @@ export async function DealerBanner({
   const t = await getTranslations("DealerBanner");
 
   return (
-    <LayoutWrapper className="relative z-10 mb-20 mt-20 max-lg:!max-w-none max-lg:!px-0">
-      <section className="relative flex min-h-[368px] w-full flex-col items-center justify-center overflow-hidden rounded-none bg-background-section px-4 py-[60px] sm:min-h-[380px] sm:items-start sm:px-8 lg:aspect-[1280/410] lg:min-h-[410px] lg:rounded-[var(--radius-24)] lg:px-[60px] lg:py-[80px]">
+    <LayoutWrapper className="relative z-10 my-6 max-lg:!max-w-none max-lg:!px-0 md:my-20">
+      <section className="relative flex min-h-[368px] w-full flex-col items-center justify-center overflow-hidden rounded-none bg-background-section px-4 py-10 sm:min-h-[380px] sm:items-start sm:px-8 sm:py-[60px] lg:aspect-[1280/410] lg:min-h-[410px] lg:rounded-[var(--radius-24)] lg:px-[60px] lg:py-[80px]">
         {" "}
         {/* Background Image & Gradient — removed on mobile, shown on tablet & desktop */}
         <div

@@ -59,7 +59,7 @@ export function MobileMenu({
         <Button
           variant="ghost"
           size="icon"
-          className="size-6 self-center p-0 text-text-inverse transition-colors hover:bg-white/10 hover:text-text-inverse group-data-[transparent=false]:text-text-primary group-data-[transparent=false]:hover:bg-primary/10 group-data-[transparent=false]:hover:text-primary lg:hidden"
+          className="hidden size-6 self-center p-0 text-text-inverse transition-colors hover:bg-white/10 hover:text-text-inverse group-data-[transparent=false]:text-text-primary group-data-[transparent=false]:hover:bg-primary/10 group-data-[transparent=false]:hover:text-primary md:inline-flex lg:hidden"
           aria-label={t("openMenu")}
         >
           <MenuIcon className="size-6" strokeWidth={2} aria-hidden="true" />
@@ -72,7 +72,7 @@ export function MobileMenu({
       >
         <SheetTitle className="sr-only">{t("menu")}</SheetTitle>
         <div className="relative flex h-full flex-col">
-          <div className="flex h-[68px] shrink-0 items-center justify-between border-b border-border-subtle px-4">
+          <div className="flex h-17 shrink-0 items-center justify-between border-b border-border-subtle px-4">
             <Link
               href="/"
               prefetch={false}
@@ -107,7 +107,7 @@ export function MobileMenu({
             <div className="absolute inset-0 z-10 flex flex-col bg-background-primary">
               <button
                 type="button"
-                className="flex h-[68px] shrink-0 items-center gap-3 border-b border-border-subtle bg-background-secondary px-4 text-body-large font-medium leading-[1.4] text-text-primary"
+                className="flex h-17 shrink-0 items-center gap-3 border-b border-border-subtle bg-background-secondary px-4 text-body-large font-medium leading-[1.4] text-text-primary"
                 onClick={() => setPanel(null)}
               >
                 <ChevronLeftIcon
@@ -288,7 +288,7 @@ function BrandPanel({ nav }: { nav: HeaderNavModel }) {
     <>
       <label className="relative block border-b border-border-subtle">
         <SearchIcon
-          className="pointer-events-none absolute start-5 top-1/2 size-4 -translate-y-1/2 text-text-secondary"
+          className="pointer-events-none absolute inset-s-5 top-1/2 size-4 -translate-y-1/2 text-text-secondary"
           aria-hidden="true"
         />
         <input

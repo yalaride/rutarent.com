@@ -9,7 +9,6 @@ import { cityRentPath } from "@/domain/routing/rent-paths";
 import { MarketHomeHero } from "@/components/landing-hero/market-home-hero";
 import { ListingSection } from "@/features/catalog/listing-section";
 import { ListingSkeleton } from "@/features/catalog/listing-skeleton";
-import { BrandSlider } from "@/features/catalog/brand-slider";
 import { BrowseCarsSection } from "@/features/catalog/broswer-car-section";
 import { listMakes } from "@/server/catalog/catalog";
 import {
@@ -81,13 +80,14 @@ export async function MarketHome({
         ])}
       />
 
-      <MarketHomeHero market={market} locale={locale} scope={scope} />
+      <MarketHomeHero
+        market={market}
+        locale={locale}
+        scope={scope}
+        brands={brands}
+      />
 
-      <section className="bg-white">
-        <BrandSlider city={market.city} brands={brands} />
-      </section>
-
-      <section className="py-10">
+      <section className="py-6 md:py-10">
         <BrowseCarsSection city={market.city} />
       </section>
 
@@ -117,7 +117,7 @@ export async function MarketHome({
         cities={popularCities}
         fallbackSubtitle={countryName}
       />
-      <div className="mt-10">
+      <div className="mt-6 md:mt-10">
         <DealerBanner
           joinHref="/list-your-rental"
           pricingHref="/pricing"

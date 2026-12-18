@@ -28,6 +28,10 @@
     "carBrands": "Car Brands",
     "dealers": "List your Rental",
     "signIn": "Sign In",
+    "welcomeGuest": "Welcome Guest",
+    "forDealer": "For a Dealer",
+    "listYourCar": "List Your Car",
+    "myProfile": "My Profile",
     "displaySettings": "Display Settings",
     "region": "Region",
     "save": "Save",
@@ -58,7 +62,7 @@
   },
   "Hero": {
     "eyebrow": "Local suppliers. No platform fee.",
-    "title": "<line>Rent a Car in</line><line>{city}</line>",
+    "title": "<line>Rent a Car</line><line>in {city}</line>",
     "titlePrefix": "Rent a car in",
     "imageAlt": "Luxury rental cars lined up at sunset in {place}",
     "subtitle": "Compare makes, models, and car types across {country}. Daily and monthly rates, shown in the currency you choose."
@@ -464,6 +468,88 @@
     "badgeCalls": "Direct Customer Calls",
     "imageAlt": "Car dealership advisor presenting vehicles to buyers"
   },
+  "SearchSeo": {
+    "pricesTitle": "{city} Car Rental Prices",
+    "colModel": "Car Model & Year",
+    "colDaily": "Daily",
+    "colWeekly": "Weekly",
+    "colMonthly": "Monthly",
+    "articleTitle": "Rent a Car in {city}: Affordable Daily, Weekly and Monthly Deals",
+    "intro": "Looking for a rental car in {city}? VoyRent connects you directly with trusted local rental companies, so you can compare prices, check what is included and book without paying extra to a middleman. Whether you need a small economy car for a few days or an SUV for the whole month, you can find it in one place.",
+    "whyHeading": "Why rent a car with VoyRent?",
+    "whyBody": "Every listing shows the daily, weekly and monthly rate up front, along with the kilometre limit, deposit terms and insurance details. You can call or WhatsApp the dealer straight from the listing, ask about free delivery and confirm your booking in minutes.",
+    "budgetHeading": "Cars for every budget and trip",
+    "budgetBody": "Choose economy sedans, family SUVs, luxury cars and sports cars from verified dealers across {city}. Use the filters to narrow your search by brand, price range, seats, fuel type and deposit options, then sort by best deals to see the lowest prices first.",
+    "periodsHeading": "Flexible rental periods",
+    "periodsBody": "Daily rentals suit short trips, weekly rentals give you a better rate for a holiday, and monthly rentals offer the lowest price per day for longer stays. Many dealers also offer no-deposit options, free delivery and the choice to add a driver or extra insurance.",
+    "faqTitle": "Everything You Need to Know",
+    "faq": {
+      "q1": {
+        "question": "How does VoyRent verify listings?",
+        "answer": "We review listings to help reduce duplicate, incomplete, or misleading posts. While we aim to maintain listing quality, we recommend that renters inspect the vehicle and verify all details before confirming a booking."
+      },
+      "q2": {
+        "question": "Can I contact a seller directly?",
+        "answer": "Yes. Every listing lets you reach out directly to the rental company by phone, WhatsApp, or inquiry form with no middleman markup."
+      },
+      "q3": {
+        "question": "Is creating an account required?",
+        "answer": "No. You can browse cars and contact dealers without an account. Creating an account helps you save favourites and manage enquiries in one place."
+      },
+      "q4": {
+        "question": "How often are listings updated?",
+        "answer": "Dealers update availability and pricing regularly. We recommend confirming the latest rate and availability directly with the dealer before you book."
+      },
+      "q5": {
+        "question": "Why do some cars have more photos than others?",
+        "answer": "Business users and partners upload photos directly for each vehicle. We encourage complete multi-angle galleries, though photo counts vary depending on the seller."
+      },
+      "q6": {
+        "question": "Is VoyRent a dealership?",
+        "answer": "No. VoyRent is a marketplace that connects renters directly with verified rental partners. We do not own the vehicles listed on the platform."
+      }
+    },
+    "locationsTitle": "Popular Locations",
+    "locationsSubtitle": "Find a rental car near you, from busy Dubai areas and airports to the other emirates.",
+    "areasTitle": "Dubai Areas",
+    "airportsTitle": "Airports",
+    "emiratesTitle": "Other Emirates",
+    "searchesTitle": "Popular Searches",
+    "areas": {
+      "dubaiMarina": "Rent a car in Dubai Marina",
+      "downtownDubai": "Rent a car in Downtown Dubai",
+      "businessBay": "Rent a car in Business Bay",
+      "jlt": "Rent a car in JLT",
+      "alBarsha": "Rent a car in Al Barsha",
+      "deira": "Rent a car in Deira",
+      "palmJumeirah": "Rent a car in Palm Jumeirah"
+    },
+    "airports": {
+      "dxb": "Rent a car at DXB Airport",
+      "dwc": "Rent a car at DWC Airport",
+      "auh": "Rent a car at AUH Airport",
+      "shj": "Rent a car at SHJ Airport",
+      "rkt": "Rent a car at RKT Airport"
+    },
+    "emirates": {
+      "abuDhabi": "Rent a car in Abu Dhabi",
+      "sharjah": "Rent a car in Sharjah",
+      "ajman": "Rent a car in Ajman",
+      "rasAlKhaimah": "Rent a car in Ras Al Khaimah",
+      "fujairah": "Rent a car in Fujairah",
+      "alAin": "Rent a car in Al Ain",
+      "ummAlQuwain": "Rent a car in Umm Al Quwain"
+    },
+    "searches": {
+      "cheap": "Cheap car rental {city}",
+      "monthly": "Monthly car rental {city}",
+      "luxury": "Luxury car rental {city}",
+      "noDeposit": "Car rental without deposit",
+      "suv": "SUV rental {city}",
+      "sports": "Sports car rental {city}",
+      "weekly": "Weekly car rental {city}"
+    }
+  },
   "Faq": {
     "title": "Everything You Need to Know",
     "subtitle": "Manage inventory, track buyer inquiries, and stay in control with a single, easy-to-use dashboard.",
@@ -552,12 +638,25 @@
     "monthly": "Monthly",
     "airportDelivery": "Airport Delivery",
     "seatsCount": "{count} Seats",
-    "clearFilter": "Clear Filter:",
+    "clearFilter": "Clear all",
+    "clearAll": "Clear All",
+    "filtersLabel": "Filters:",
     "removeFilter": "Remove {label} filter",
     "sortBy": "Sort By:",
     "sortRecommended": "Best Deals",
     "sortPriceAsc": "Price: Low to High",
-    "sortPriceDesc": "Price: High to Low"
+    "sortPriceDesc": "Price: High to Low",
+    "carsFound": "{count} cars found",
+    "title": "Rent a Car in {city}",
+    "breadcrumbHome": "Home",
+    "breadcrumbRent": "Rent a Car",
+    "filter": "Filters",
+    "quickSuv": "SUV",
+    "quickSedan": "Sedan",
+    "quickNoDeposit": "No deposit",
+    "quickFreeDelivery": "Free delivery",
+    "clearAllFilters": "Clear all filters",
+    "closeFilters": "Close filters"
   },
 
   "FilterSidebar": {
@@ -565,7 +664,10 @@
     "filterWithCount": "Filter ({count})",
     "filtersHeading": "Filters",
     "closeFilters": "Close filters",
+    "clearAll": "Clear All",
     "clearAllFilters": "Clear all filters",
+    "apply": "Apply",
+    "searchBrands": "Search brands...",
     "carType": "Car Type",
     "brandAndModel": "Brand & Model",
     "brand": "Brand",

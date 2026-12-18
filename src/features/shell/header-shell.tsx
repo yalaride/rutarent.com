@@ -8,13 +8,8 @@ import {
   useSyncExternalStore,
 } from "react";
 import { useParams, usePathname, useSearchParams } from "next/navigation";
-import LayoutWrapper from "@/components/layout/LayoutWrapper";
 
-interface HeaderShellProps {
-  children: React.ReactNode;
-  sticky?: boolean;
-  regionSlugs?: string[];
-}
+import LayoutWrapper from "@/components/layout/LayoutWrapper";
 
 const SEARCH_FILTER_KEYS = [
   "q",
@@ -33,7 +28,6 @@ const SEARCH_FILTER_KEYS = [
   "limit",
 ] as const;
 
-// Fallback tokens if `regionSlugs` is not passed from SiteHeader
 const NON_LANDING_FILTER_TOKENS = [
   "sedan",
   "suv",
@@ -59,9 +53,9 @@ const NON_LANDING_FILTER_TOKENS = [
 
 const emptySubscribe = () => () => {};
 
-function subscribeToScroll(callback: () => void) {
-  window.addEventListener("scroll", callback, { passive: true });
-  return () => window.removeEventListener("scroll", callback);
+function subscribeToScroll(onStoreChange: () => void) {
+  window.addEventListener("scroll", onStoreChange, { passive: true });
+  return () => window.removeEventListener("scroll", onStoreChange);
 }
 
 function getScrollSnapshot() {
@@ -78,7 +72,6 @@ function SearchFilterWatcher({
   onChange: (hasFilters: boolean) => void;
 }) {
   const searchParams = useSearchParams();
-
   const hasFilters = SEARCH_FILTER_KEYS.some((key) => {
     const value = searchParams.get(key);
     return value !== null && value !== "";
@@ -91,11 +84,25 @@ function SearchFilterWatcher({
   return null;
 }
 
+function normalizePath(pathname: string, locale: string) {
+  if (
+    locale &&
+    (pathname === `/${locale}` || pathname.startsWith(`/${locale}/`))
+  ) {
+    return pathname.slice(locale.length + 1) || "/";
+  }
+  return pathname;
+}
+
 export function HeaderShell({
   children,
   sticky = false,
   regionSlugs,
-}: HeaderShellProps) {
+}: {
+  children: React.ReactNode;
+  sticky?: boolean;
+  regionSlugs?: string[];
+}) {
   const pathname = usePathname() ?? "/";
   const params = useParams();
   const locale = typeof params?.locale === "string" ? params.locale : "";
@@ -105,41 +112,32 @@ export function HeaderShell({
     setHasSearchFilters(hasFilters);
   }, []);
 
-  // Strip locale if present via [locale] route param (e.g. /ar/rent-a-car-riyadh -> /rent-a-car-riyadh)
-  const normalizedPath =
-    locale && (pathname === `/${locale}` || pathname.startsWith(`/${locale}/`))
-      ? pathname.slice(locale.length + 1) || "/"
-      : pathname;
+  const path = normalizePath(pathname, locale);
 
   const isLandingPage =
-    normalizedPath === "/" ||
-    /^\/[a-zA-Z]{2,3}(-[a-zA-Z0-9]{2,4})?\/?$/.test(normalizedPath);
+    path === "/" ||
+    /^\/[a-zA-Z]{2,3}(-[a-zA-Z0-9]{2,4})?\/?$/.test(path);
 
-  const isDealerPlansPage = normalizedPath.includes("/list-your-rental");
+  const isDealerPlansPage = path.includes("/list-your-rental");
 
-  // Matches /rent-a-car-<slug> or /<locale>/rent-a-car-<slug>
-  const regionMatch = normalizedPath.match(
+  const regionSlug = path.match(
     /^(?:\/[a-zA-Z]{2,3}(?:-[a-zA-Z0-9]{2,4})?)?\/rent-a-car-([^/]+)\/?$/,
-  );
-
-  const regionSlug = regionMatch?.[1];
+  )?.[1];
 
   const isRegionLandingPage = Boolean(
     regionSlug &&
-    (regionSlugs && regionSlugs.length > 0
-      ? regionSlugs.includes(regionSlug)
-      : !NON_LANDING_FILTER_TOKENS.some((token) =>
-          regionSlug.split("-").includes(token),
-        )),
+      (regionSlugs?.length
+        ? regionSlugs.includes(regionSlug)
+        : !NON_LANDING_FILTER_TOKENS.some((token) =>
+            regionSlug.split("-").includes(token),
+          )),
   );
 
   const isTransparentPage =
     (isLandingPage || isRegionLandingPage || isDealerPlansPage) &&
     !hasSearchFilters;
 
-  // Only watch scroll if the header is actually sticky on a transparent page
   const shouldWatchScroll = isTransparentPage && sticky;
-
   const isScrolled = useSyncExternalStore(
     shouldWatchScroll ? subscribeToScroll : emptySubscribe,
     shouldWatchScroll ? getScrollSnapshot : getServerSnapshot,
@@ -147,7 +145,6 @@ export function HeaderShell({
   );
 
   const isTransparent = isTransparentPage && !isScrolled;
-
   const positionClass = isTransparentPage
     ? sticky
       ? "fixed"
@@ -159,11 +156,11 @@ export function HeaderShell({
   return (
     <header
       data-transparent={isTransparent ? "true" : "false"}
-      className={`group inset-x-0 top-0 z-50 w-full ${positionClass} ${
+      className={`group inset-x-0 top-0 z-50 w-full pt-3 md:pt-0 ${positionClass} ${
         isTransparent
           ? "bg-transparent text-white"
           : "bg-background-primary text-text-primary shadow-xs"
-      } in-data-[mega-menu-open=true]:bg-background-primary in-data-[mega-menu-open=true]:text-text-primary in-data-[mega-menu-open=true]:shadow-none in-data-[mega-menu-open=true]:backdrop-blur-none in-data-[mega-menu-open=true]:transition-none`}
+      } in-data-[mega-menu-open=true]:bg-background-primary in-data-[mega-menu-open=true]:text-text-primary in-data-[mega-menu-open=true]:shadow-none`}
     >
       <Suspense fallback={null}>
         <SearchFilterWatcher onChange={handleSearchFilterChange} />

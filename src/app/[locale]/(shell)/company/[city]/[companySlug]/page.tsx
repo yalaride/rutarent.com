@@ -462,9 +462,11 @@ export default async function CompanyPage({
       <SearchToolbar
         country={market.country}
         city={market.city}
+        cityName={cityName}
         query={query}
         makes={makes}
         models={models}
+        resultCount={totalCars}
         basePath={companyBasePath}
         filterDrawerContent={
           <FilterSidebar
@@ -522,7 +524,7 @@ export default async function CompanyPage({
                 }
               />
             ) : (
-              <div className="grid grid-cols-1 gap-[var(--spacing-space-16)] sm:grid-cols-2 lg:grid-cols-1">
+              <div className="grid grid-cols-1 gap-(--spacing-space-16) sm:grid-cols-2 lg:grid-cols-1">
                 {cardModels.map((card) => (
                   <ListingCard
                     key={card.id}

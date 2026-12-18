@@ -24,7 +24,7 @@ export async function AppDownloadCta({
 
   return (
     <LayoutWrapper className="w-full bg-background-primary">
-      <div className="flex w-full flex-col items-center justify-between gap-[50px] py-[60px] md:h-[335px] md:flex-row md:gap-[var(--spacing-space-20)] md:py-0 lg:h-[448px] lg:gap-[var(--spacing-space-40)]">
+      <div className="flex w-full flex-col items-center justify-between gap-8 py-8 md:h-[335px] md:flex-row md:gap-[var(--spacing-space-20)] md:py-0 lg:h-[448px] lg:gap-[var(--spacing-space-40)]">
         {/* Left Side Content */}
         <div className="flex w-full flex-col items-center gap-[var(--spacing-space-20)] text-center md:max-w-[401px] md:items-start md:py-[60px] md:text-start lg:max-w-[683px] lg:gap-[var(--spacing-space-40)] lg:py-[120px]">
           <div className="flex w-full flex-col items-center gap-[var(--spacing-space-8)] md:items-start">
