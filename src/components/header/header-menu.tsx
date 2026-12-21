@@ -31,8 +31,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+import { InputField } from "@/components/ui/input";
 
 export function HeaderMenu({
   locale,
@@ -154,16 +153,16 @@ export function HeaderMenu({
         <Button
           variant="ghost"
           size="sm"
-          className="h-6 gap-1.5 border-none bg-transparent px-0 text-body font-medium leading-[1.5] text-text-inverse hover:bg-white/10 hover:text-text-inverse group-data-[transparent=false]:text-text-primary group-data-[transparent=false]:hover:bg-primary/10 group-data-[transparent=false]:hover:text-primary in-data-[mega-menu-open=true]:text-text-primary in-data-[mega-menu-open=true]:hover:bg-primary/10 in-data-[mega-menu-open=true]:hover:text-primary lg:h-9 lg:gap-2 lg:px-2"
+          className="h-6 gap-1.5 border-none bg-transparent px-0 text-body font-medium text-text-inverse hover:bg-white/10 hover:text-text-inverse group-data-[transparent=false]:text-text-primary group-data-[transparent=false]:hover:bg-primary/10 group-data-[transparent=false]:hover:text-primary in-data-[mega-menu-open=true]:text-text-primary in-data-[mega-menu-open=true]:hover:bg-primary/10 in-data-[mega-menu-open=true]:hover:text-primary lg:h-9 lg:gap-2 lg:px-2"
           aria-label={`${currency} - ${active?.placeName ?? t("menu")}`}
         >
-          <span className="text-body font-medium leading-[1.5] tracking-wide">
+          <span className="text-body font-medium leading-normal tracking-wide">
             {currency}
           </span>
-          <span className="text-body leading-[1.5] opacity-80">•</span>
+          <span className="text-body leading-normal opacity-80">•</span>
           {FlagIcon ? (
             <FlagIcon
-              className="h-[18px]! w-[27px]! shrink-0 rounded-[2px] shadow-xs"
+              className="h-4.5! w-6.75! shrink-0 rounded-xs shadow-xs"
               title={draftRegion.placeName}
             />
           ) : (
@@ -178,15 +177,25 @@ export function HeaderMenu({
             {t("displaySettings")}
           </DialogTitle>
           <DialogDescription className="sr-only">
-            {t("displaySettings")}
+            {t("settingsIntroBody")}
           </DialogDescription>
         </DialogHeader>
+
+        <div className="flex flex-col gap-2">
+          <h2 className="text-lg font-semibold leading-[1.3] text-text-primary">
+            {t("settingsIntroTitle")}
+          </h2>
+          <p className="text-body-small leading-normal text-text-secondary">
+            {t("settingsIntroBody")}
+          </p>
+        </div>
 
         <div className="flex flex-col gap-4 pt-1">
           {/* 1. Region */}
           <div className="relative">
-            <Input
+            <InputField
               id={regionInputId}
+              label={t("region")}
               type="text"
               readOnly
               role="combobox"
@@ -199,24 +208,18 @@ export function HeaderMenu({
                   setRegionOpen((open) => !open);
                 }
               }}
-              className={`h-auto cursor-pointer bg-white p-3 pe-9 text-sm font-medium text-text-primary focus-visible:border-primary focus-visible:ring-1 focus-visible:ring-primary dark:bg-background-primary ${
+              className={`cursor-pointer ${
                 regionOpen
                   ? "relative z-30 border-primary ring-1 ring-primary"
-                  : "relative z-10 border-border-default hover:border-primary"
+                  : "relative z-10"
               }`}
-            />
-
-            <Label
-              htmlFor={regionInputId}
-              className="pointer-events-none absolute -top-2.5 start-3 z-30 bg-white px-1.5 text-xs font-medium text-text-secondary dark:bg-background-primary"
-            >
-              {t("region")}
-            </Label>
-
-            <ChevronDownIcon
-              className={`pointer-events-none absolute end-3 top-1/2 z-30 size-4 -translate-y-1/2 text-text-secondary transition-transform duration-200 ${
-                regionOpen ? "rotate-180 text-primary" : ""
-              }`}
+              endAdornment={
+                <ChevronDownIcon
+                  className={`pointer-events-none size-4 text-text-secondary transition-transform duration-200 ${
+                    regionOpen ? "rotate-180 text-primary" : ""
+                  }`}
+                />
+              }
             />
 
             {/* Floating List */}
@@ -229,7 +232,7 @@ export function HeaderMenu({
 
                 <div
                   onClick={(e) => e.stopPropagation()}
-                  className="absolute start-0 top-[calc(100%+6px)] z-50 max-h-56 w-full overflow-y-auto rounded-xl border border-border-default bg-white p-2 shadow-2xl dark:bg-background-primary"
+                  className="absolute inset-s-0 top-[calc(100%+6px)] z-50 max-h-56 w-full overflow-y-auto rounded-xl border border-border-default bg-white p-2 shadow-2xl dark:bg-background-primary"
                 >
                   {groups.map((country) => (
                     <section key={country.code} className="mb-2 last:mb-0">

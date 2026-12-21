@@ -15,8 +15,18 @@ export type { FaqItem } from "./Landing-Section-faqs-client";
 
 export default async function LandingFaqSection({
   items,
+  title,
+  subtitle,
+  align,
+  titleClassName,
+  sectionClassName,
 }: {
   items?: FaqItem[];
+  title?: string;
+  subtitle?: string | null;
+  align?: "center" | "start";
+  titleClassName?: string;
+  sectionClassName?: string;
 }) {
   const [locale, t] = await Promise.all([getLocale(), getTranslations("Faq")]);
   const faqs: FaqItem[] =
@@ -33,8 +43,11 @@ export default async function LandingFaqSection({
       <JsonLd data={faqJsonLd(faqs, isLocale(locale) ? locale : undefined)} />
       <LandingFaqAccordion
         items={faqs}
-        title={t("title")}
-        subtitle={t("subtitle")}
+        title={title ?? t("title")}
+        subtitle={subtitle === null ? undefined : (subtitle ?? t("subtitle"))}
+        align={align}
+        titleClassName={titleClassName}
+        sectionClassName={sectionClassName}
       />
     </>
   );

@@ -31,10 +31,13 @@
     "welcomeGuest": "Welcome Guest",
     "forDealer": "For a Dealer",
     "listYourCar": "List Your Car",
+    "aboutUs": "About Us",
     "myProfile": "My Profile",
     "displaySettings": "Display Settings",
     "region": "Region",
     "save": "Save",
+    "settingsIntroTitle": "Everything you need to know",
+    "settingsIntroBody": "Choose the region, language and currency you want to browse RutaRent in. You can change them again any time from the menu.",
     "nav": {
       "categories": "Categories",
       "bodyTypes": "Body Types",
@@ -607,8 +610,8 @@
     "termsConditions": "Terms & Conditions",
     "cookiePolicy": "Cookie Policy",
     "supportTitle": "Support",
-    "contactEmail": "info@rizitech.com",
-    "contactPhone": "+1 407 590 6100",
+    "contactEmail": "contact@RutaRent.com",
+    "contactPhone": "+92 339 0500 659",
     "socialLabel": "Social media links",
     "socialFacebook": "Facebook",
     "socialLinkedin": "LinkedIn",
@@ -625,9 +628,9 @@
     "body": "Rental companies keep their own prices and talk to drivers directly. Dealer onboarding will connect to the NestJS platform. The dealer tools live in a separate application."
   },
   "Errors": {
-    "notFoundTitle": "This page is not available",
-    "notFoundBody": "That city or car is not in the catalog.",
-    "home": "Browse cars in Dubai",
+    "notFoundTitle": "Whoops!! Something went wrong",
+    "notFoundBody": "The page that you're looking for doesn't exist or has been moved",
+    "home": "Back to Home",
     "unexpectedTitle": "Something went wrong",
     "unexpectedBody": "Reload this page. If it continues, the catalog service may be unavailable.",
     "retry": "Try again"
@@ -1039,22 +1042,127 @@
   },
 
   "Contact": {
+    "metaTitle": "Contact Us",
     "title": "We're just a conversation away",
-    "body": "Questions about a rental, a listing, or your account? Send a message and we will reply to the email you enter.",
-    "name": "Full name",
+    "body": "Whether you have questions about bookings, need help choosing the right car, or want to know more about our services, we're always happy to help. Reach out to us, and let's make your next journey a smooth one.",
+    "formTitle": "Send us a message",
+    "name": "Full Name",
     "email": "Email",
-    "phone": "Phone",
+    "phone": "Phone No",
     "message": "Message",
     "submit": "Send message",
     "success": "Message received. We will reply to the email you entered.",
     "emailLabel": "Email",
     "phoneLabel": "Phone",
+    "faqTitle": "Everything You Need to know",
+    "dealerPlans": "View Dealer Plans",
     "nameShort": "Enter your full name.",
     "emailInvalid": "Enter a valid email address.",
     "messageShort": "Write a short message.",
-    "namePlaceholder": "Enter your name",
-    "emailPlaceholder": "Enter your email",
-    "phonePlaceholder": "Enter your phone number",
-    "messagePlaceholder": "Write your message..."
+    "namePlaceholder": "Anas Ansari",
+    "emailPlaceholder": "anas@rutarent.com",
+    "phonePlaceholder": "+92 339 0500 659",
+    "messagePlaceholder": "What can I do for you?"
+  },
+
+  "AboutUs": {
+    "metaTitle": "About Us",
+    "heroTitle": "Car rentals, made easier.",
+    "heroBody": "RutaRent makes it easier to discover rental cars in one place, explore options from rental partners, and compare the details that matter to your trip.",
+    "browseRentals": "Browse rentals",
+    "listYourFleet": "List your fleet",
+    "marketplaceTitle": "A rental marketplace built around choice and connection.",
+    "marketplaceBody": "RutaRent is built to make the car-rental journey clearer and more convenient. We bring renters and rental businesses together on one platform, giving people a place to discover vehicles, explore rental options and compare the information shared by providers. From everyday drives to special trips, renters can browse listings that match their needs and reach out to the business behind a vehicle when they are ready to learn more. For rental partners, RutaRent offers a way to present their fleet to people actively looking for a car. The platform helps start the connection; the rental provider remains responsible for confirming availability, final pricing, rental conditions and the booking itself.",
+    "stepsTitle": "A simpler way to find your next rental.",
+    "stepsBody": "RutaRent brings rental options and rental businesses together, making it easier to discover cars and connect with providers.",
+    "steps": {
+      "explore": {
+        "title": "Explore rental cars",
+        "body": "Explore rental cars listed by different rental partners and discover options that suit your plans."
+      },
+      "compare": {
+        "title": "Compare your options",
+        "body": "Review vehicle information, rental prices and the details shared by each provider to understand."
+      },
+      "contact": {
+        "title": "Contact the provider",
+        "body": "Have questions or found a car that works for you? Contact the rental business."
+      },
+      "confirm": {
+        "title": "Move forward with confidence",
+        "body": "Once you have found an option, confirm availability, final pricing, rental terms."
+      }
+    },
+    "audienceTitle": "A better rental journey for both sides.",
+    "renters": {
+      "badge": "For Renters",
+      "title": "Find a rental that fits your journey.",
+      "points": {
+        "one": "Explore rental cars from multiple providers",
+        "two": "Compare vehicle details and rental prices",
+        "three": "Contact rental partners directly"
+      }
+    },
+    "dealers": {
+      "badge": "For Dealers",
+      "title": "Put your rental fleet in front of more customers.",
+      "points": {
+        "one": "Showcase your available rental vehicles",
+        "two": "Receive direct customer inquiries",
+        "three": "Manage your rental business presence"
+      }
+    },
+    "viewDealerPlans": "View Dealer Plans",
+    "heroImageAlt": "Person looking out from the back seat of a car at sunset",
+    "marketplaceImageAlt": "Aerial view of a rental campus with parked cars"
+  },
+
+  "Profile": {
+    "metaTitle": "My Profile",
+    "breadcrumb": "Breadcrumb",
+    "breadcrumbHome": "Home",
+    "breadcrumbAccount": "My Account",
+    "breadcrumbProfile": "My Profile",
+    "title": "My Profile",
+    "subtitle": "Manage your personal information and account details.",
+    "navProfile": "My Profile",
+    "navWishlist": "Wishlist",
+    "personalTitle": "Personal information",
+    "personalBody": "Keep your contact details up to date so rental providers can reach you.",
+    "emptyName": "Your name",
+    "photoHint": "JPG or PNG, up to 5 MB",
+    "noPhoto": "No photo yet. JPG or PNG, up to 5 MB",
+    "uploadPhoto": "Upload photo",
+    "changePhoto": "Change photo",
+    "remove": "Remove",
+    "photoInvalid": "Use a JPG or PNG image up to 5 MB.",
+    "firstName": "First name",
+    "lastName": "Last name",
+    "email": "Email address",
+    "phone": "Phone number",
+    "saveChanges": "Save changes",
+    "profileSaved": "Your profile details are ready on this page.",
+    "securityTitle": "Account security",
+    "securityBody": "Your password is private. Update it whenever you need to.",
+    "currentPassword": "Current password",
+    "newPassword": "New password",
+    "confirmPassword": "Confirm new password",
+    "passwordHint": "Use at least 8 characters with a mix of letters and numbers.",
+    "passwordMismatch": "New password and confirmation do not match.",
+    "passwordUpdated": "Your password details are ready on this page.",
+    "updatePassword": "Update password",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password"
+  },
+
+  "Wishlist": {
+    "metaTitle": "My Wishlist",
+    "breadcrumbWishlist": "Wishlist",
+    "title": "My Wishlist",
+    "subtitle": "Your saved cars, all in one place. Compare your favourites and contact rental providers when you're ready.",
+    "savedCount": "{count, plural, one {# saved car} other {# saved cars}}",
+    "emptyTitle": "No saved cars yet",
+    "emptyBody": "Tap the heart on a car to keep it here.",
+    "browseCars": "Browse cars"
   }
 }

@@ -31,10 +31,13 @@
     "welcomeGuest": "Bem-vindo, convidado",
     "forDealer": "Para parceiros",
     "listYourCar": "Anuncie o seu carro",
+    "aboutUs": "Sobre nós",
     "myProfile": "O meu perfil",
     "displaySettings": "Configurações de exibição",
     "region": "Região",
     "save": "Salvar",
+    "settingsIntroTitle": "Tudo o que você precisa saber",
+    "settingsIntroBody": "Escolha a região, o idioma e a moeda em que deseja navegar no RutaRent. Você pode alterá-los novamente a qualquer momento pelo menu.",
     "nav": {
       "categories": "Categorias",
       "bodyTypes": "Carroçarias",
@@ -652,9 +655,9 @@
     "body": "As empresas de aluguer mantêm os seus preços e falam diretamente com os condutores. O registo de parceiros vai ligar-se à plataforma NestJS. As ferramentas do parceiro são uma aplicação separada."
   },
   "Errors": {
-    "notFoundTitle": "Esta página não está disponível",
-    "notFoundBody": "Essa cidade ou esse carro não está no catálogo.",
-    "home": "Ver carros no Dubai",
+    "notFoundTitle": "Ops!! Algo deu errado",
+    "notFoundBody": "A página que você procura não existe ou foi movida",
+    "home": "Voltar ao início",
     "unexpectedTitle": "Ocorreu um problema",
     "unexpectedBody": "Recarregue a página. Se continuar, o serviço de catálogo pode estar indisponível.",
     "retry": "Tentar novamente"
@@ -1039,22 +1042,127 @@
   },
 
   "Contact": {
-    "title": "Contacte-nos",
-    "body": "Dúvidas sobre um aluguer, um anúncio ou a sua conta? Envie uma mensagem e responderemos ao e-mail indicado.",
+    "metaTitle": "Contacte-nos",
+    "title": "Estamos a uma conversa de distância",
+    "body": "Se tiver dúvidas sobre reservas, precisar de ajuda para escolher o carro certo ou quiser saber mais sobre os nossos serviços, teremos todo o gosto em ajudar. Fale connosco e torne a sua próxima viagem mais simples.",
+    "formTitle": "Envie-nos uma mensagem",
     "name": "Nome completo",
     "email": "E-mail",
-    "phone": "Telefone",
+    "phone": "N.º de telefone",
     "message": "Mensagem",
     "submit": "Enviar mensagem",
     "success": "Mensagem recebida. Responderemos ao e-mail que indicou.",
     "emailLabel": "E-mail",
     "phoneLabel": "Telefone",
+    "faqTitle": "Tudo o que precisa de saber",
+    "dealerPlans": "Ver planos para concessionários",
     "nameShort": "Introduza o seu nome completo.",
     "emailInvalid": "Introduza um e-mail válido.",
     "messageShort": "Escreva uma mensagem curta.",
-    "namePlaceholder": "Digite seu nome",
-    "emailPlaceholder": "Digite seu e-mail",
-    "phonePlaceholder": "Digite seu número de telefone",
-    "messagePlaceholder": "Escreva sua mensagem..."
+    "namePlaceholder": "Anas Ansari",
+    "emailPlaceholder": "anas@rutarent.com",
+    "phonePlaceholder": "+92 339 0500 659",
+    "messagePlaceholder": "Em que posso ajudar?"
+  },
+
+  "AboutUs": {
+    "metaTitle": "Sobre nós",
+    "heroTitle": "Aluguer de carros, mais fácil.",
+    "heroBody": "A RutaRent facilita descobrir carros de aluguer num só lugar, explorar opções de parceiros e comparar os detalhes que importam para a sua viagem.",
+    "browseRentals": "Ver alugueres",
+    "listYourFleet": "Anuncie a sua frota",
+    "marketplaceTitle": "Um marketplace de aluguer feito para escolher e ligar.",
+    "marketplaceBody": "A RutaRent torna a jornada de aluguer mais clara e conveniente. Juntamos quem aluga e as empresas de aluguer numa só plataforma, para descobrir veículos, explorar opções e comparar a informação partilhada pelos fornecedores. Em deslocações do dia a dia ou viagens especiais, é possível ver anúncios adequados e contactar o negócio por detrás do veículo. Para os parceiros, a RutaRent permite mostrar a frota a quem procura um carro. A plataforma inicia a ligação; o fornecedor confirma disponibilidade, preço final, condições e a reserva.",
+    "stepsTitle": "Uma forma mais simples de encontrar o próximo aluguer.",
+    "stepsBody": "A RutaRent junta opções de aluguer e empresas de aluguer para descobrir carros e contactar fornecedores.",
+    "steps": {
+      "explore": {
+        "title": "Explore carros de aluguer",
+        "body": "Explore carros anunciados por diferentes parceiros e descubra opções adequadas aos seus planos."
+      },
+      "compare": {
+        "title": "Compare as suas opções",
+        "body": "Reveja a informação do veículo, os preços de aluguer e os detalhes partilhados por cada fornecedor."
+      },
+      "contact": {
+        "title": "Contacte o fornecedor",
+        "body": "Tem perguntas ou encontrou um carro que serve? Contacte a empresa de aluguer."
+      },
+      "confirm": {
+        "title": "Avance com confiança",
+        "body": "Quando encontrar uma opção, confirme disponibilidade, preço final e condições de aluguer."
+      }
+    },
+    "audienceTitle": "Uma melhor jornada de aluguer para os dois lados.",
+    "renters": {
+      "badge": "Para quem aluga",
+      "title": "Encontre um aluguer que combine com a sua viagem.",
+      "points": {
+        "one": "Explore carros de vários fornecedores",
+        "two": "Compare detalhes do veículo e preços",
+        "three": "Contacte diretamente os parceiros de aluguer"
+      }
+    },
+    "dealers": {
+      "badge": "Para parceiros",
+      "title": "Coloque a sua frota à frente de mais clientes.",
+      "points": {
+        "one": "Mostre os veículos de aluguer disponíveis",
+        "two": "Receba pedidos diretos de clientes",
+        "three": "Faça a gestão da presença do seu negócio de aluguer"
+      }
+    },
+    "viewDealerPlans": "Ver planos para parceiros",
+    "heroImageAlt": "Pessoa a olhar para o pôr do sol a partir do banco de trás de um carro",
+    "marketplaceImageAlt": "Vista aérea de um campus de aluguer com carros estacionados"
+  },
+
+  "Profile": {
+    "metaTitle": "O meu perfil",
+    "breadcrumb": "Navegação",
+    "breadcrumbHome": "Início",
+    "breadcrumbAccount": "A minha conta",
+    "breadcrumbProfile": "O meu perfil",
+    "title": "O meu perfil",
+    "subtitle": "Faça a gestão das suas informações pessoais e dos dados da conta.",
+    "navProfile": "O meu perfil",
+    "navWishlist": "Favoritos",
+    "personalTitle": "Informações pessoais",
+    "personalBody": "Mantenha os seus contactos atualizados para que os fornecedores de aluguer o possam contactar.",
+    "emptyName": "O seu nome",
+    "photoHint": "JPG ou PNG, até 5 MB",
+    "noPhoto": "Ainda sem foto. JPG ou PNG, até 5 MB",
+    "uploadPhoto": "Carregar foto",
+    "changePhoto": "Alterar foto",
+    "remove": "Remover",
+    "photoInvalid": "Use uma imagem JPG ou PNG até 5 MB.",
+    "firstName": "Nome",
+    "lastName": "Apelido",
+    "email": "Endereço de e-mail",
+    "phone": "Número de telefone",
+    "saveChanges": "Guardar alterações",
+    "profileSaved": "Os dados do seu perfil estão prontos nesta página.",
+    "securityTitle": "Segurança da conta",
+    "securityBody": "A sua palavra-passe é privada. Atualize-a quando precisar.",
+    "currentPassword": "Palavra-passe atual",
+    "newPassword": "Nova palavra-passe",
+    "confirmPassword": "Confirmar nova palavra-passe",
+    "passwordHint": "Use pelo menos 8 caracteres com letras e números.",
+    "passwordMismatch": "A nova palavra-passe e a confirmação não coincidem.",
+    "passwordUpdated": "Os dados da palavra-passe estão prontos nesta página.",
+    "updatePassword": "Atualizar palavra-passe",
+    "showPassword": "Mostrar palavra-passe",
+    "hidePassword": "Ocultar palavra-passe"
+  },
+
+  "Wishlist": {
+    "metaTitle": "Os meus favoritos",
+    "breadcrumbWishlist": "Favoritos",
+    "title": "Os meus favoritos",
+    "subtitle": "Os seus carros guardados, todos num só lugar. Compare os favoritos e contacte os fornecedores quando estiver pronto.",
+    "savedCount": "{count, plural, one {# carro guardado} other {# carros guardados}}",
+    "emptyTitle": "Ainda não há carros guardados",
+    "emptyBody": "Toque no coração de um carro para o guardar aqui.",
+    "browseCars": "Ver carros"
   }
 }

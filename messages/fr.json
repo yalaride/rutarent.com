@@ -32,10 +32,13 @@
     "welcomeGuest": "Bienvenue, invité",
     "forDealer": "Pour les loueurs",
     "listYourCar": "Proposez votre voiture",
+    "aboutUs": "À propos",
     "myProfile": "Mon profil",
     "displaySettings": "Paramètres d'affichage",
     "region": "Région",
     "save": "Sauvegarder",
+    "settingsIntroTitle": "Tout ce que vous devez savoir",
+    "settingsIntroBody": "Choisissez la région, la langue et la devise dans lesquelles vous souhaitez parcourir RutaRent. Vous pourrez les modifier à tout moment depuis le menu.",
     "nav": {
       "categories": "Catégories",
       "bodyTypes": "Carrosseries",
@@ -651,9 +654,9 @@
     "body": "Les loueurs gardent leurs prix et parlent directement aux conducteurs. L’inscription des partenaires sera reliée à la plateforme NestJS. Les outils loueur sont une application séparée."
   },
   "Errors": {
-    "notFoundTitle": "Cette page n’est pas disponible",
-    "notFoundBody": "Cette ville ou cette voiture n’est pas dans le catalogue.",
-    "home": "Voir les voitures à Dubaï",
+    "notFoundTitle": "Oups !! Un problème est survenu",
+    "notFoundBody": "La page que vous recherchez n’existe pas ou a été déplacée",
+    "home": "Retour à l’accueil",
     "unexpectedTitle": "Un problème est survenu",
     "unexpectedBody": "Rechargez la page. Si cela continue, le service de catalogue est peut-être indisponible.",
     "retry": "Réessayer"
@@ -1037,22 +1040,127 @@
   },
 
   "Contact": {
-    "title": "Nous contacter",
-    "body": "Une question sur une location, une annonce ou votre compte ? Envoyez un message, nous répondrons à l'e-mail indiqué.",
+    "metaTitle": "Nous contacter",
+    "title": "Nous sommes à une conversation de vous",
+    "body": "Si vous avez des questions sur les réservations, besoin d'aide pour choisir la bonne voiture ou souhaitez en savoir plus sur nos services, nous sommes là pour vous aider. Écrivez-nous et faisons de votre prochain trajet un moment simple.",
+    "formTitle": "Envoyez-nous un message",
     "name": "Nom complet",
     "email": "E-mail",
-    "phone": "Téléphone",
+    "phone": "N° de téléphone",
     "message": "Message",
-    "submit": "Envoyer",
+    "submit": "Envoyer le message",
     "success": "Message reçu. Nous répondrons à l'e-mail que vous avez indiqué.",
     "emailLabel": "E-mail",
     "phoneLabel": "Téléphone",
+    "faqTitle": "Tout ce que vous devez savoir",
+    "dealerPlans": "Voir les offres concessionnaires",
     "nameShort": "Entrez votre nom complet.",
     "emailInvalid": "Entrez une adresse e-mail valide.",
     "messageShort": "Écrivez un court message.",
-    "namePlaceholder": "Entrez votre nom",
-    "emailPlaceholder": "Entrez votre adresse e-mail",
-    "phonePlaceholder": "Entrez votre numéro de téléphone",
-    "messagePlaceholder": "Écrivez votre message..."
+    "namePlaceholder": "Anas Ansari",
+    "emailPlaceholder": "anas@rutarent.com",
+    "phonePlaceholder": "+92 339 0500 659",
+    "messagePlaceholder": "Comment puis-je vous aider ?"
+  },
+
+  "AboutUs": {
+    "metaTitle": "À propos",
+    "heroTitle": "La location de voitures, en plus simple.",
+    "heroBody": "RutaRent facilite la découverte de voitures de location au même endroit, l'exploration des offres des partenaires et la comparaison des détails utiles pour votre trajet.",
+    "browseRentals": "Voir les locations",
+    "listYourFleet": "Publiez votre flotte",
+    "marketplaceTitle": "Une marketplace de location pensée pour le choix et la mise en relation.",
+    "marketplaceBody": "RutaRent rend le parcours de location plus clair et plus pratique. Nous réunissons locataires et entreprises de location sur une même plateforme pour découvrir des véhicules, explorer les options et comparer les informations des prestataires. Pour un trajet du quotidien ou un voyage, il est possible de parcourir les annonces adaptées et de contacter l'entreprise derrière le véhicule. Pour les partenaires, RutaRent permet de présenter leur flotte aux personnes qui cherchent une voiture. La plateforme lance la mise en relation ; le prestataire confirme la disponibilité, le prix final, les conditions et la réservation.",
+    "stepsTitle": "Une façon plus simple de trouver votre prochaine location.",
+    "stepsBody": "RutaRent réunit les offres de location et les entreprises de location pour découvrir des voitures et contacter les prestataires.",
+    "steps": {
+      "explore": {
+        "title": "Explorez les voitures de location",
+        "body": "Parcourez les voitures proposées par différents partenaires et trouvez des options adaptées à vos projets."
+      },
+      "compare": {
+        "title": "Comparez vos options",
+        "body": "Consultez les informations du véhicule, les prix de location et les détails partagés par chaque prestataire."
+      },
+      "contact": {
+        "title": "Contactez le prestataire",
+        "body": "Vous avez des questions ou avez trouvé une voiture qui vous convient ? Contactez l'entreprise de location."
+      },
+      "confirm": {
+        "title": "Avancez en confiance",
+        "body": "Une fois une option trouvée, confirmez la disponibilité, le prix final et les conditions de location."
+      }
+    },
+    "audienceTitle": "Un meilleur parcours de location pour les deux parties.",
+    "renters": {
+      "badge": "Pour les locataires",
+      "title": "Trouvez une location adaptée à votre trajet.",
+      "points": {
+        "one": "Explorez des voitures de plusieurs prestataires",
+        "two": "Comparez les détails du véhicule et les prix",
+        "three": "Contactez directement les partenaires de location"
+      }
+    },
+    "dealers": {
+      "badge": "Pour les loueurs",
+      "title": "Présentez votre flotte à davantage de clients.",
+      "points": {
+        "one": "Mettez en avant vos véhicules disponibles",
+        "two": "Recevez des demandes clients directes",
+        "three": "Gérez la présence de votre activité de location"
+      }
+    },
+    "viewDealerPlans": "Voir les offres loueurs",
+    "heroImageAlt": "Personne regardant le coucher du soleil depuis la banquette arrière d'une voiture",
+    "marketplaceImageAlt": "Vue aérienne d'un campus de location avec des voitures garées"
+  },
+
+  "Profile": {
+    "metaTitle": "Mon profil",
+    "breadcrumb": "Fil d'Ariane",
+    "breadcrumbHome": "Accueil",
+    "breadcrumbAccount": "Mon compte",
+    "breadcrumbProfile": "Mon profil",
+    "title": "Mon profil",
+    "subtitle": "Gérez vos informations personnelles et les détails de votre compte.",
+    "navProfile": "Mon profil",
+    "navWishlist": "Favoris",
+    "personalTitle": "Informations personnelles",
+    "personalBody": "Gardez vos coordonnées à jour pour que les loueurs puissent vous joindre.",
+    "emptyName": "Votre nom",
+    "photoHint": "JPG ou PNG, jusqu'à 5 Mo",
+    "noPhoto": "Pas encore de photo. JPG ou PNG, jusqu'à 5 Mo",
+    "uploadPhoto": "Téléverser une photo",
+    "changePhoto": "Changer la photo",
+    "remove": "Supprimer",
+    "photoInvalid": "Utilisez une image JPG ou PNG de 5 Mo maximum.",
+    "firstName": "Prénom",
+    "lastName": "Nom",
+    "email": "Adresse e-mail",
+    "phone": "Numéro de téléphone",
+    "saveChanges": "Enregistrer",
+    "profileSaved": "Les informations de votre profil sont prêtes sur cette page.",
+    "securityTitle": "Sécurité du compte",
+    "securityBody": "Votre mot de passe est privé. Mettez-le à jour quand vous en avez besoin.",
+    "currentPassword": "Mot de passe actuel",
+    "newPassword": "Nouveau mot de passe",
+    "confirmPassword": "Confirmer le nouveau mot de passe",
+    "passwordHint": "Utilisez au moins 8 caractères avec des lettres et des chiffres.",
+    "passwordMismatch": "Le nouveau mot de passe et la confirmation ne correspondent pas.",
+    "passwordUpdated": "Les informations de mot de passe sont prêtes sur cette page.",
+    "updatePassword": "Mettre à jour le mot de passe",
+    "showPassword": "Afficher le mot de passe",
+    "hidePassword": "Masquer le mot de passe"
+  },
+
+  "Wishlist": {
+    "metaTitle": "Mes favoris",
+    "breadcrumbWishlist": "Favoris",
+    "title": "Mes favoris",
+    "subtitle": "Vos voitures enregistrées, au même endroit. Comparez vos favoris et contactez les loueurs quand vous êtes prêt.",
+    "savedCount": "{count, plural, one {# voiture enregistrée} other {# voitures enregistrées}}",
+    "emptyTitle": "Aucune voiture enregistrée",
+    "emptyBody": "Touchez le cœur d'une voiture pour la garder ici.",
+    "browseCars": "Parcourir les voitures"
   }
 }

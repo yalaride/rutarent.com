@@ -100,7 +100,7 @@ export function MobileMenu({
               onClick={() => setPanel("brands")}
             />
             <DrawerLink href="/list-your-rental" label={nav.dealersLabel} />
-            <DrawerLink href="/auth/signin" label={profileLabel} />
+            <DrawerLink href="/profile" label={profileLabel} />
           </div>
 
           {panel ? (

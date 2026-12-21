@@ -19,6 +19,11 @@ import {
   ListingContactModal,
   type ContactModalMode,
 } from "@/components/contact-button/ListingContactActions";
+import {
+  isWishlisted,
+  subscribeWishlist,
+  toggleWishlistId,
+} from "@/features/wishlist/wishlist-store";
 
 export type ListingBadgeType = "premium" | "featured" | "none";
 
@@ -95,6 +100,12 @@ export function ListingCard({
   const t = useTranslations("Listings");
   const [currentImageIndex, setCurrentImageIndex] = React.useState(0);
   const [isLiked, setIsLiked] = React.useState(false);
+
+  React.useEffect(() => {
+    const sync = () => setIsLiked(isWishlisted(listing.id));
+    sync();
+    return subscribeWishlist(sync);
+  }, [listing.id]);
   const [contactModal, setContactModal] =
     React.useState<ContactModalMode>(null);
 
@@ -119,7 +130,7 @@ export function ListingCard({
   const handleLike = (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
-    setIsLiked((prev) => !prev);
+    setIsLiked(toggleWishlistId(listing.id));
   };
 
   const dailyUnit = formatUnit(listing.perDayLabel, "day");
@@ -141,12 +152,12 @@ export function ListingCard({
   const verticalCard = (
     <div
       data-slot="listing-card"
-      className={`group relative flex w-full flex-col gap-[10px] overflow-hidden rounded-[16px] border border-border-default bg-background-primary p-0 pb-[20px] shadow-small transition-shadow duration-200 hover:shadow-medium ${
-        hideFooter ? "" : "min-h-[454px]"
+      className={`group relative flex w-full flex-col gap-2.5 overflow-hidden rounded-[16px] border border-border-default bg-background-primary p-0 pb-5 shadow-small transition-shadow duration-200 hover:shadow-medium ${
+        hideFooter ? "" : "min-h-113.5"
       } ${variant === "responsive" ? "lg:hidden" : ""}`}
     >
       {/* 1. IMAGE CONTAINER */}
-      <div className="group/image relative h-[200px] w-full shrink-0 overflow-hidden bg-background-secondary">
+      <div className="group/image relative h-50 w-full shrink-0 overflow-hidden bg-background-secondary">
         <Link href={listing.href} className="relative block size-full">
           <Image
             src={images[currentImageIndex]}
@@ -169,7 +180,7 @@ export function ListingCard({
         {badgeType === "premium" && listing.premiumLabel ? (
           <Badge
             variant="premium"
-            className="absolute start-2.5 top-2.5 z-20 max-w-[calc(100%-64px)]"
+            className="absolute inset-s-2.5 top-2.5 z-20 max-w-[calc(100%-64px)]"
           >
             <Crown className="shrink-0" />
             <span className="truncate">{listing.premiumLabel}</span>
@@ -177,7 +188,7 @@ export function ListingCard({
         ) : badgeType === "featured" && listing.featuredLabel ? (
           <Badge
             variant="featured"
-            className="absolute start-2.5 top-2.5 z-20 max-w-[calc(100%-64px)]"
+            className="absolute inset-s-2.5 top-2.5 z-20 max-w-[calc(100%-64px)]"
           >
             <Star className="size-3.5 shrink-0" />
             <span className="truncate">{listing.featuredLabel}</span>
@@ -189,7 +200,7 @@ export function ListingCard({
           type="button"
           onClick={handleLike}
           aria-label={isLiked ? listing.likedLabel : listing.likeLabel}
-          className="absolute end-2.5 top-2.5 z-20 flex size-8 items-center justify-center rounded-full border border-border-subtle bg-background-primary/80 backdrop-blur-xs"
+          className="absolute inset-e-2.5 top-2.5 z-20 flex size-8 items-center justify-center rounded-full border border-border-subtle bg-background-primary/80 backdrop-blur-xs"
         >
           <HeartIcon
             className={`size-4 transition-colors ${
@@ -205,7 +216,7 @@ export function ListingCard({
               type="button"
               onClick={handlePrev}
               aria-label={listing.prevImageLabel ?? "Previous"}
-              className="absolute start-2 top-1/2 z-20 flex size-8 -translate-y-1/2 items-center justify-center rounded-full bg-background-primary/80 text-text-primary opacity-0 shadow-xs backdrop-blur-xs transition group-hover/image:opacity-100 hover:bg-background-primary rtl:rotate-180"
+              className="absolute inset-s-2 top-1/2 z-20 flex size-8 -translate-y-1/2 items-center justify-center rounded-full bg-background-primary/80 text-text-primary opacity-0 shadow-xs backdrop-blur-xs transition group-hover/image:opacity-100 hover:bg-background-primary rtl:rotate-180"
             >
               <ChevronLeftIcon className="size-4" />
             </button>
@@ -213,12 +224,12 @@ export function ListingCard({
               type="button"
               onClick={handleNext}
               aria-label={listing.nextImageLabel ?? "Next"}
-              className="absolute end-2 top-1/2 z-20 flex size-8 -translate-y-1/2 items-center justify-center rounded-full bg-background-primary/80 text-text-primary opacity-0 shadow-xs backdrop-blur-xs transition group-hover/image:opacity-100 hover:bg-background-primary rtl:rotate-180"
+              className="absolute inset-e-2 top-1/2 z-20 flex size-8 -translate-y-1/2 items-center justify-center rounded-full bg-background-primary/80 text-text-primary opacity-0 shadow-xs backdrop-blur-xs transition group-hover/image:opacity-100 hover:bg-background-primary rtl:rotate-180"
             >
               <ChevronRightIcon className="size-4" />
             </button>
 
-            <div className="absolute bottom-2 left-1/2 z-20 flex h-[12px] -translate-x-1/2 items-center justify-center gap-[3px] rounded-full bg-black/45 px-2 py-1 backdrop-blur-xs">
+            <div className="absolute bottom-2 left-1/2 z-20 flex h-3 -translate-x-1/2 items-center justify-center gap-0.75 rounded-full bg-black/45 px-2 py-1 backdrop-blur-xs">
               {images.slice(0, 5).map((_, idx) => (
                 <span
                   key={idx}
@@ -246,7 +257,7 @@ export function ListingCard({
           <div className="flex min-w-0 flex-1 flex-col justify-between gap-1">
             <div className="flex flex-wrap items-center gap-1.5">
               {listing.dailyDiscount ? (
-                <span className="inline-flex h-5 min-w-9 shrink-0 items-center justify-center rounded-[var(--radius-4)] bg-text-primary px-[var(--spacing-space-10)] font-sans text-xs font-normal leading-[1.1] text-text-inverse">
+                <span className="inline-flex h-5 min-w-9 shrink-0 items-center justify-center rounded-(--radius-4) bg-text-primary px-(--spacing-space-10) font-sans text-xs font-normal leading-[1.1] text-text-inverse">
                   {listing.dailyDiscount}
                 </span>
               ) : null}
@@ -280,7 +291,7 @@ export function ListingCard({
               <div className="flex min-w-0 flex-1 flex-col justify-between gap-1">
                 <div className="flex flex-wrap items-center gap-1.5">
                   {listing.monthlyDiscount ? (
-                    <span className="inline-flex h-5 min-w-9 shrink-0 items-center justify-center rounded-[var(--radius-4)] bg-text-primary px-[var(--spacing-space-10)] font-sans text-xs font-normal leading-[1.1] text-text-inverse">
+                    <span className="inline-flex h-5 min-w-9 shrink-0 items-center justify-center rounded-(--radius-4) bg-text-primary px-(--spacing-space-10) font-sans text-xs font-normal leading-[1.1] text-text-inverse">
                       {listing.monthlyDiscount}
                     </span>
                   ) : null}
@@ -371,7 +382,7 @@ export function ListingCard({
                   href={listing.dealerHref}
                   aria-label={listing.dealerName}
                   title={listing.dealerName}
-                  className="group/dealer flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-[var(--radius-999)] border border-border-default bg-background-primary p-1 text-text-secondary no-underline transition-colors hover:border-primary hover:bg-primary/10 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30"
+                  className="group/dealer flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-(--radius-999) border border-border-default bg-background-primary p-1 text-text-secondary no-underline transition-colors hover:border-primary hover:bg-primary/10 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30"
                 >
                   {listing.dealerLogoUrl ? (
                     <Image
@@ -390,7 +401,7 @@ export function ListingCard({
               ) : (
                 <div
                   title={listing.dealerName}
-                  className="flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-[var(--radius-999)] border border-border-default bg-background-primary p-1 transition-colors hover:border-primary hover:bg-primary/10"
+                  className="flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-(--radius-999) border border-border-default bg-background-primary p-1 transition-colors hover:border-primary hover:bg-primary/10"
                 >
                   {listing.dealerLogoUrl ? (
                     <Image
@@ -440,9 +451,9 @@ export function ListingCard({
     <>
       {verticalCard}
 
-      <article className="group hidden min-h-[242px] flex-row items-stretch gap-4 rounded-[var(--radius-24)] border border-border-default bg-background-primary p-[var(--spacing-space-16)] shadow-[var(--shadow-small)] transition-shadow duration-200 hover:shadow-[var(--shadow-medium)] lg:flex xl:gap-[var(--spacing-space-20)]">
+      <article className="@container group hidden min-h-60.5 flex-row items-stretch gap-4 rounded-(--radius-24) border border-border-default bg-background-primary p-(--spacing-space-16) shadow-small transition-shadow duration-200 hover:shadow-medium lg:flex xl:gap-(--spacing-space-20)">
         {/* Left Image Carousel */}
-        <div className="group/image relative min-h-[208px] w-[228px] shrink-0 overflow-hidden rounded-[var(--radius-16)] bg-background-secondary xl:w-[268px] 2xl:w-[324px]">
+        <div className="group/image relative min-h-52 w-57 shrink-0 overflow-hidden rounded-(--radius-16) bg-background-secondary xl:w-67 2xl:w-81">
           <Link href={listing.href} className="relative block size-full">
             <Image
               src={images[currentImageIndex]}
@@ -466,7 +477,7 @@ export function ListingCard({
             onClick={handleLike}
             aria-label={isLiked ? listing.likedLabel : listing.likeLabel}
             aria-pressed={isLiked}
-            className="absolute end-3 top-3 z-20 flex size-8 cursor-pointer items-center justify-center gap-[var(--spacing-space-6)] rounded-[var(--radius-999)] bg-background-primary shadow-[var(--shadow-small)]"
+            className="absolute inset-e-3 top-3 z-20 flex size-8 cursor-pointer items-center justify-center gap-(--spacing-space-6) rounded-(--radius-999) bg-background-primary shadow-small"
           >
             <HeartIcon
               className={`size-4 stroke-[1.5] transition-colors ${
@@ -482,7 +493,7 @@ export function ListingCard({
                 type="button"
                 onClick={handlePrev}
                 aria-label={listing.prevImageLabel ?? "Previous image"}
-                className="absolute start-2.5 top-1/2 z-20 flex size-7 -translate-y-1/2 cursor-pointer items-center justify-center rounded-[var(--radius-999)] bg-black/55 text-text-inverse transition-colors hover:bg-black/75 rtl:rotate-180"
+                className="absolute inset-s-2.5 top-1/2 z-20 flex size-7 -translate-y-1/2 cursor-pointer items-center justify-center rounded-(--radius-999) bg-black/55 text-text-inverse transition-colors hover:bg-black/75 rtl:rotate-180"
               >
                 <ChevronLeftIcon className="size-3.5 stroke-[1.5]" />
               </button>
@@ -490,12 +501,12 @@ export function ListingCard({
                 type="button"
                 onClick={handleNext}
                 aria-label={listing.nextImageLabel ?? "Next image"}
-                className="absolute end-2.5 top-1/2 z-20 flex size-7 -translate-y-1/2 cursor-pointer items-center justify-center rounded-[var(--radius-999)] bg-black/55 text-text-inverse transition-colors hover:bg-black/75 rtl:rotate-180"
+                className="absolute inset-e-2.5 top-1/2 z-20 flex size-7 -translate-y-1/2 cursor-pointer items-center justify-center rounded-(--radius-999) bg-black/55 text-text-inverse transition-colors hover:bg-black/75 rtl:rotate-180"
               >
                 <ChevronRightIcon className="size-3.5 stroke-[1.5]" />
               </button>
 
-              <div className="absolute bottom-2.5 left-1/2 z-20 flex h-3 -translate-x-1/2 items-center gap-[3px] rounded-[var(--radius-999)] bg-black/50 px-[5px] py-[3px] backdrop-blur-xs">
+              <div className="absolute bottom-2.5 left-1/2 z-20 flex h-3 -translate-x-1/2 items-center gap-0.75 rounded-(--radius-999) bg-black/50 px-1.25 py-0.75 backdrop-blur-xs">
                 {Array.from({ length: visibleHorizontalDots }).map((_, idx) => (
                   <button
                     key={idx}
@@ -506,7 +517,7 @@ export function ListingCard({
                       setCurrentImageIndex(idx);
                     }}
                     aria-label={`Image ${idx + 1}`}
-                    className={`h-1.5 cursor-pointer rounded-[var(--radius-999)] transition-all ${
+                    className={`h-1.5 cursor-pointer rounded-(--radius-999) transition-all ${
                       currentImageIndex % visibleHorizontalDots === idx
                         ? "w-5 bg-background-primary"
                         : "w-1.5 bg-background-primary/60"
@@ -519,7 +530,7 @@ export function ListingCard({
         </div>
 
         {/* Right Detailed Section */}
-        <div className="flex min-h-[208px] min-w-0 flex-1 flex-col justify-between gap-4 2xl:gap-[var(--spacing-space-20)]">
+        <div className="flex min-h-52 min-w-0 flex-1 flex-col justify-between gap-4 2xl:gap-(--spacing-space-20)">
           {/* Row 1: Name + Specs + Badge (Premium / Featured / None) */}
           <div className="flex min-h-12 items-start justify-between gap-3">
             <div className="min-w-0 flex-1">
@@ -550,15 +561,25 @@ export function ListingCard({
           </div>
 
           {/* Row 2: Price Section + Checklist */}
-          <div className="flex flex-col items-start gap-3 xl:flex-row xl:items-center xl:justify-between xl:gap-4">
+          <div
+            className={`grid w-full grid-cols-1 items-stretch gap-3 @min-[680px]:items-center @min-[680px]:gap-x-4 @min-[680px]:gap-y-0 ${
+              featuresList.length > 0 && listing.monthlyPrice
+                ? "@min-[680px]:grid-cols-[minmax(min-content,1fr)_auto_minmax(min-content,1fr)_minmax(148px,1fr)] @min-[820px]:grid-cols-[minmax(min-content,1fr)_auto_minmax(min-content,1fr)_minmax(156px,1fr)] @min-[1000px]:grid-cols-[minmax(min-content,1fr)_auto_minmax(min-content,1fr)_minmax(178px,1fr)]"
+                : featuresList.length > 0
+                  ? "@min-[680px]:grid-cols-[minmax(min-content,1fr)_minmax(148px,1fr)] @min-[820px]:grid-cols-[minmax(min-content,1fr)_minmax(156px,1fr)] @min-[1000px]:grid-cols-[minmax(min-content,1fr)_minmax(178px,1fr)]"
+                  : listing.monthlyPrice
+                    ? "@min-[680px]:grid-cols-[minmax(min-content,1fr)_auto_minmax(min-content,1fr)]"
+                    : "@min-[680px]:grid-cols-1"
+            }`}
+          >
             {/* Pricing Columns */}
-            <div className="flex min-w-0 flex-nowrap items-center gap-3 xl:gap-5 2xl:gap-7">
+            <div className="flex w-full min-w-0 flex-nowrap items-stretch gap-3 @min-[680px]:contents xl:gap-5 2xl:gap-7">
               {/* Daily Price */}
-              <div className="flex shrink-0 flex-col justify-center gap-1">
+              <div className="flex min-w-fit flex-1 flex-col justify-center gap-1">
                 {listing.dailyDiscount || listing.dailyOriginalPrice ? (
-                  <div className="flex items-center gap-1.5 2xl:gap-[var(--spacing-space-8)]">
+                  <div className="flex items-center gap-1.5 2xl:gap-(--spacing-space-8)">
                     {listing.dailyDiscount ? (
-                      <span className="inline-flex h-5 min-w-9 shrink-0 items-center justify-center rounded-[var(--radius-4)] bg-text-primary px-[var(--spacing-space-10)] font-sans text-xs font-normal leading-[1.1] text-text-inverse">
+                      <span className="inline-flex h-5 min-w-9 shrink-0 items-center justify-center rounded-(--radius-4) bg-text-primary px-(--spacing-space-10) font-sans text-xs font-normal leading-[1.1] text-text-inverse">
                         {listing.dailyDiscount}
                       </span>
                     ) : null}
@@ -570,7 +591,7 @@ export function ListingCard({
                   </div>
                 ) : null}
                 <div className="flex items-baseline gap-1 whitespace-nowrap">
-                  <span className="whitespace-nowrap text-lg font-bold leading-tight tracking-[-0.02em] text-text-primary xl:text-[20px] 2xl:text-2xl 2xl:leading-[30px]">
+                  <span className="whitespace-nowrap text-lg font-bold leading-tight tracking-[-0.02em] text-text-primary xl:text-[20px] 2xl:text-2xl 2xl:leading-7.5">
                     {listing.dailyPrice}
                   </span>
                   <span className="shrink-0 text-xs text-text-secondary 2xl:text-sm">
@@ -586,17 +607,17 @@ export function ListingCard({
               {listing.monthlyPrice ? (
                 <div
                   aria-hidden="true"
-                  className="h-[60px] w-[0.5px] shrink-0 bg-border-default 2xl:h-[73px]"
+                  className="h-15 w-[0.5px] shrink-0 bg-border-default 2xl:h-18.25"
                 />
               ) : null}
 
               {/* Monthly Price */}
               {listing.monthlyPrice ? (
-                <div className="flex shrink-0 flex-col justify-center gap-1">
+                <div className="flex min-w-fit flex-1 flex-col justify-center gap-1">
                   {listing.monthlyDiscount || listing.monthlyOriginalPrice ? (
-                    <div className="flex items-center gap-1.5 2xl:gap-[var(--spacing-space-8)]">
+                    <div className="flex items-center gap-1.5 2xl:gap-(--spacing-space-8)">
                       {listing.monthlyDiscount ? (
-                        <span className="inline-flex h-5 min-w-9 shrink-0 items-center justify-center rounded-[var(--radius-4)] bg-text-primary px-[var(--spacing-space-10)] font-sans text-xs font-normal leading-[1.1] text-text-inverse">
+                        <span className="inline-flex h-5 min-w-9 shrink-0 items-center justify-center rounded-(--radius-4) bg-text-primary px-(--spacing-space-10) font-sans text-xs font-normal leading-[1.1] text-text-inverse">
                           {listing.monthlyDiscount}
                         </span>
                       ) : null}
@@ -608,7 +629,7 @@ export function ListingCard({
                     </div>
                   ) : null}
                   <div className="flex items-baseline gap-1 whitespace-nowrap">
-                    <span className="whitespace-nowrap text-lg font-bold leading-tight tracking-[-0.02em] text-text-primary xl:text-[20px] 2xl:text-2xl 2xl:leading-[30px]">
+                    <span className="whitespace-nowrap text-lg font-bold leading-tight tracking-[-0.02em] text-text-primary xl:text-[20px] 2xl:text-2xl 2xl:leading-7.5">
                       {listing.monthlyPrice}
                     </span>
                     <span className="shrink-0 text-xs text-text-secondary 2xl:text-sm">
@@ -624,7 +645,7 @@ export function ListingCard({
 
             {/* Right End Column: Features Checklist */}
             {featuresList.length > 0 ? (
-              <ul className="grid w-full grid-cols-2 gap-x-3 gap-y-1 xl:w-[156px] xl:shrink-0 xl:grid-cols-1 xl:gap-y-0.5 2xl:w-[178px]">
+              <ul className="grid w-full grid-cols-2 gap-x-3 gap-y-1 @min-[680px]:w-full @min-[680px]:grid-cols-1 @min-[680px]:justify-items-start @min-[680px]:gap-y-0.5">
                 {featuresList.map((feature, index) => (
                   <li
                     key={index}
@@ -639,12 +660,12 @@ export function ListingCard({
           </div>
 
           {/* Row 3: Call + WhatsApp + Dealer Avatar + Location */}
-          <div className="flex items-center gap-[var(--spacing-space-6)]">
+          <div className="flex items-center gap-(--spacing-space-6)">
             <Button
               type="button"
               variant="outline-brand"
               size="icon-text-sm"
-              className="h-10 min-w-0 flex-1 gap-[var(--spacing-space-8)] rounded-[var(--radius-999)] border px-3 py-[var(--spacing-space-10)] 2xl:pe-[var(--spacing-space-24)] 2xl:ps-[var(--spacing-space-20)]"
+              className="h-10 min-w-0 flex-1 gap-(--spacing-space-8) rounded-(--radius-999) border px-3 py-(--spacing-space-10) 2xl:pe-(--spacing-space-24) 2xl:ps-(--spacing-space-20)"
               onClick={() => setContactModal("call")}
             >
               <Image
@@ -663,7 +684,7 @@ export function ListingCard({
               type="button"
               variant="whatsapp-outline"
               size="icon-text-sm"
-              className="h-10 min-w-0 flex-1 gap-[var(--spacing-space-8)] rounded-[var(--radius-999)] border px-3 py-[var(--spacing-space-10)] 2xl:pe-[var(--spacing-space-24)] 2xl:ps-[var(--spacing-space-20)]"
+              className="h-10 min-w-0 flex-1 gap-(--spacing-space-8) rounded-(--radius-999) border px-3 py-(--spacing-space-10) 2xl:pe-(--spacing-space-24) 2xl:ps-(--spacing-space-20)"
               onClick={() => setContactModal("whatsapp")}
             >
               <Image
@@ -679,13 +700,13 @@ export function ListingCard({
             </Button>
 
             {/* Dealer Avatar (40 x 40) + Location */}
-            <div className="flex shrink-0 items-center gap-[var(--spacing-space-6)]">
+            <div className="flex shrink-0 items-center gap-(--spacing-space-6)">
               {listing.dealerHref ? (
                 <Link
                   href={listing.dealerHref}
                   aria-label={listing.dealerName}
                   title={listing.dealerName}
-                  className="group/dealer flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-[var(--radius-999)] border border-border-default bg-background-primary p-1 transition-colors hover:border-primary hover:bg-primary/10 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30"
+                  className="group/dealer flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-(--radius-999) border border-border-default bg-background-primary p-1 transition-colors hover:border-primary hover:bg-primary/10 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30"
                 >
                   {listing.dealerLogoUrl ? (
                     <Image
@@ -704,7 +725,7 @@ export function ListingCard({
               ) : (
                 <div
                   title={listing.dealerName}
-                  className="flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-[var(--radius-999)] border border-border-default bg-background-primary p-1 transition-colors hover:border-primary hover:bg-primary/10"
+                  className="flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-(--radius-999) border border-border-default bg-background-primary p-1 transition-colors hover:border-primary hover:bg-primary/10"
                 >
                   {listing.dealerLogoUrl ? (
                     <Image
@@ -723,7 +744,7 @@ export function ListingCard({
               )}
 
               {listing.locationLabel ? (
-                <span className="inline-flex h-5 max-w-[96px] min-w-0 items-center gap-1 text-[13px] font-medium leading-[1.1] text-text-secondary 2xl:max-w-[116px]">
+                <span className="inline-flex h-5 max-w-24 min-w-0 items-center gap-1 text-[13px] font-medium leading-[1.1] text-text-secondary 2xl:max-w-29">
                   <MapPin className="size-4 shrink-0 text-text-secondary" />
                   <span className="min-w-0 truncate">
                     {listing.locationLabel}

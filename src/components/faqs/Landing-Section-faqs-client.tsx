@@ -75,12 +75,18 @@ export function LandingFaqAccordion({
   title,
   subtitle,
   embedded = false,
+  align = "center",
+  titleClassName,
+  sectionClassName,
 }: {
   items: FaqItem[];
   title: string;
   subtitle?: string;
   /** Skip outer section padding + LayoutWrapper when nested in another block. */
   embedded?: boolean;
+  align?: "center" | "start";
+  titleClassName?: string;
+  sectionClassName?: string;
 }) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
   const baseId = useId();
@@ -93,13 +99,16 @@ export function LandingFaqAccordion({
 
   const header = (
     <div
-      className={`mx-auto mb-6 max-w-3xl text-center sm:mb-10 ${
-        embedded ? "lg:mb-10" : "lg:mb-12"
-      }`}
+      className={`${
+        align === "start" ? "mb-6 text-start sm:mb-8" : "mx-auto mb-6 max-w-3xl text-center sm:mb-10"
+      } ${embedded ? "lg:mb-10" : align === "start" ? "lg:mb-8" : "lg:mb-12"}`}
     >
       <h2
         id={`${baseId}-title`}
-        className="text-3xl font-semibold leading-[1.2] tracking-[-0.02em] text-text-primary sm:text-[40px]"
+        className={
+          titleClassName ??
+          "text-3xl font-semibold leading-[1.2] tracking-[-0.02em] text-text-primary sm:text-[40px]"
+        }
       >
         {title}
       </h2>
@@ -149,7 +158,10 @@ export function LandingFaqAccordion({
 
   return (
     <section
-      className="bg-background-primary py-8 sm:py-16 lg:py-(--spacing-space-80)"
+      className={
+        sectionClassName ??
+        "bg-background-primary py-8 sm:py-16 lg:py-(--spacing-space-80)"
+      }
       aria-labelledby={`${baseId}-title`}
     >
       <LayoutWrapper>

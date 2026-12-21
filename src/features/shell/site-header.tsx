@@ -73,6 +73,7 @@ async function Preferences({
       <MobileAccountSheet
         locale={locale}
         currency={currency}
+        groups={groups}
         active={
           active
             ? {
@@ -90,7 +91,7 @@ async function Preferences({
         size="sm"
         className={`hidden border-none bg-transparent lg:inline-flex lg:h-9 lg:gap-2 lg:px-2 ${HEADER_FG} ${HEADER_FG_HOVER}`}
       >
-        <Link href="/" className="flex items-center justify-center gap-2">
+        <Link href="/profile" className="flex items-center justify-center gap-2">
           <UserRoundIcon className="size-6 shrink-0" aria-hidden />
           <span className="whitespace-nowrap">{t("signIn")}</span>
         </Link>

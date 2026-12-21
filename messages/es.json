@@ -31,10 +31,13 @@
     "welcomeGuest": "Bienvenido, invitado",
     "forDealer": "Para distribuidores",
     "listYourCar": "Publica tu coche",
+    "aboutUs": "Sobre nosotros",
     "myProfile": "Mi perfil",
     "displaySettings": "Configuración de pantalla",
     "region": "Región",
     "save": "Guardar",
+    "settingsIntroTitle": "Todo lo que necesitas saber",
+    "settingsIntroBody": "Elige la región, el idioma y la moneda con los que quieres explorar RutaRent. Puedes cambiarlos de nuevo en cualquier momento desde el menú.",
     "nav": {
       "categories": "Categorías",
       "bodyTypes": "Carrocerías",
@@ -652,9 +655,9 @@
     "body": "Las empresas de alquiler mantienen sus precios y hablan directo con los conductores. El alta de proveedores se conectará a la plataforma NestJS. Las herramientas del proveedor viven en una aplicación aparte."
   },
   "Errors": {
-    "notFoundTitle": "Esta página no está disponible",
-    "notFoundBody": "Esa ciudad o ese coche no está en el catálogo.",
-    "home": "Ver coches en Dubái",
+    "notFoundTitle": "¡¡Vaya!! Algo salió mal",
+    "notFoundBody": "La página que buscas no existe o se ha movido",
+    "home": "Volver al inicio",
     "unexpectedTitle": "Algo ha fallado",
     "unexpectedBody": "Vuelve a cargar la página. Si continúa, el servicio de catálogo puede no estar disponible.",
     "retry": "Reintentar"
@@ -1039,22 +1042,127 @@
     "MAD": "Dírham marroquí"
   },
   "Contact": {
-    "title": "Contáctanos",
-    "body": "¿Preguntas sobre un alquiler, un anuncio o tu cuenta? Envía un mensaje y responderemos al correo que indiques.",
+    "metaTitle": "Contáctanos",
+    "title": "Estamos a una conversación de distancia",
+    "body": "Si tienes preguntas sobre reservas, necesitas ayuda para elegir el coche adecuado o quieres saber más sobre nuestros servicios, estaremos encantados de ayudarte. Escríbenos y hagamos que tu próximo viaje sea sencillo.",
+    "formTitle": "Envíanos un mensaje",
     "name": "Nombre completo",
     "email": "Correo",
-    "phone": "Teléfono",
+    "phone": "N.º de teléfono",
     "message": "Mensaje",
     "submit": "Enviar mensaje",
     "success": "Mensaje recibido. Responderemos al correo que indicaste.",
     "emailLabel": "Correo",
     "phoneLabel": "Teléfono",
+    "faqTitle": "Todo lo que necesitas saber",
+    "dealerPlans": "Ver planes para empresas",
     "nameShort": "Introduce tu nombre completo.",
     "emailInvalid": "Introduce un correo válido.",
     "messageShort": "Escribe un mensaje breve.",
-    "namePlaceholder": "Introduce tu nombre",
-    "emailPlaceholder": "Introduce tu correo electrónico",
-    "phonePlaceholder": "Introduce tu número de teléfono",
-    "messagePlaceholder": "Escribe tu mensaje..."
+    "namePlaceholder": "Anas Ansari",
+    "emailPlaceholder": "anas@rutarent.com",
+    "phonePlaceholder": "+92 339 0500 659",
+    "messagePlaceholder": "¿En qué puedo ayudarte?"
+  },
+
+  "AboutUs": {
+    "metaTitle": "Sobre nosotros",
+    "heroTitle": "Alquiler de coches, más fácil.",
+    "heroBody": "RutaRent facilita descubrir coches de alquiler en un solo lugar, explorar opciones de socios de alquiler y comparar los detalles que importan para tu viaje.",
+    "browseRentals": "Ver alquileres",
+    "listYourFleet": "Publica tu flota",
+    "marketplaceTitle": "Un marketplace de alquiler pensado para elegir y conectar.",
+    "marketplaceBody": "RutaRent está hecho para que el proceso de alquiler sea más claro y cómodo. Reunimos a quienes alquilan y a las empresas de alquiler en una sola plataforma, para descubrir vehículos, explorar opciones y comparar la información de cada proveedor. En trayectos diarios o viajes especiales, se pueden revisar anuncios que encajan y contactar con el negocio detrás del vehículo. Para los socios, RutaRent permite mostrar su flota a personas que buscan un coche. La plataforma inicia la conexión; el proveedor confirma disponibilidad, precio final, condiciones y la reserva.",
+    "stepsTitle": "Una forma más sencilla de encontrar tu próximo alquiler.",
+    "stepsBody": "RutaRent reúne opciones de alquiler y empresas de alquiler para descubrir coches y conectar con proveedores.",
+    "steps": {
+      "explore": {
+        "title": "Explora coches de alquiler",
+        "body": "Explora coches publicados por distintos socios de alquiler y descubre opciones que se adapten a tus planes."
+      },
+      "compare": {
+        "title": "Compara tus opciones",
+        "body": "Revisa la información del vehículo, los precios de alquiler y los detalles de cada proveedor."
+      },
+      "contact": {
+        "title": "Contacta al proveedor",
+        "body": "¿Tienes preguntas o encontraste un coche que te sirve? Contacta a la empresa de alquiler."
+      },
+      "confirm": {
+        "title": "Avanza con confianza",
+        "body": "Cuando encuentres una opción, confirma disponibilidad, precio final y condiciones de alquiler."
+      }
+    },
+    "audienceTitle": "Un mejor viaje de alquiler para ambos lados.",
+    "renters": {
+      "badge": "Para quienes alquilan",
+      "title": "Encuentra un alquiler que encaje con tu viaje.",
+      "points": {
+        "one": "Explora coches de varios proveedores",
+        "two": "Compara detalles del vehículo y precios",
+        "three": "Contacta directamente a los socios de alquiler"
+      }
+    },
+    "dealers": {
+      "badge": "Para distribuidores",
+      "title": "Pon tu flota de alquiler frente a más clientes.",
+      "points": {
+        "one": "Muestra tus vehículos de alquiler disponibles",
+        "two": "Recibe consultas directas de clientes",
+        "three": "Gestiona la presencia de tu negocio de alquiler"
+      }
+    },
+    "viewDealerPlans": "Ver planes para distribuidores",
+    "heroImageAlt": "Persona mirando al atardecer desde el asiento trasero de un coche",
+    "marketplaceImageAlt": "Vista aérea de un campus de alquiler con coches aparcados"
+  },
+
+  "Profile": {
+    "metaTitle": "Mi perfil",
+    "breadcrumb": "Miga de pan",
+    "breadcrumbHome": "Inicio",
+    "breadcrumbAccount": "Mi cuenta",
+    "breadcrumbProfile": "Mi perfil",
+    "title": "Mi perfil",
+    "subtitle": "Gestiona tu información personal y los datos de tu cuenta.",
+    "navProfile": "Mi perfil",
+    "navWishlist": "Favoritos",
+    "personalTitle": "Información personal",
+    "personalBody": "Mantén tus datos de contacto al día para que los proveedores de alquiler puedan localizarte.",
+    "emptyName": "Tu nombre",
+    "photoHint": "JPG o PNG, hasta 5 MB",
+    "noPhoto": "Aún no hay foto. JPG o PNG, hasta 5 MB",
+    "uploadPhoto": "Subir foto",
+    "changePhoto": "Cambiar foto",
+    "remove": "Eliminar",
+    "photoInvalid": "Usa una imagen JPG o PNG de hasta 5 MB.",
+    "firstName": "Nombre",
+    "lastName": "Apellido",
+    "email": "Correo electrónico",
+    "phone": "Teléfono",
+    "saveChanges": "Guardar cambios",
+    "profileSaved": "Los datos de tu perfil están listos en esta página.",
+    "securityTitle": "Seguridad de la cuenta",
+    "securityBody": "Tu contraseña es privada. Actualízala cuando lo necesites.",
+    "currentPassword": "Contraseña actual",
+    "newPassword": "Nueva contraseña",
+    "confirmPassword": "Confirmar nueva contraseña",
+    "passwordHint": "Usa al menos 8 caracteres con letras y números.",
+    "passwordMismatch": "La nueva contraseña y la confirmación no coinciden.",
+    "passwordUpdated": "Los datos de tu contraseña están listos en esta página.",
+    "updatePassword": "Actualizar contraseña",
+    "showPassword": "Mostrar contraseña",
+    "hidePassword": "Ocultar contraseña"
+  },
+
+  "Wishlist": {
+    "metaTitle": "Mis favoritos",
+    "breadcrumbWishlist": "Favoritos",
+    "title": "Mis favoritos",
+    "subtitle": "Tus coches guardados, todos en un solo lugar. Compara tus favoritos y contacta con los proveedores cuando estés listo.",
+    "savedCount": "{count, plural, one {# coche guardado} other {# coches guardados}}",
+    "emptyTitle": "Aún no hay coches guardados",
+    "emptyBody": "Toca el corazón de un coche para guardarlo aquí.",
+    "browseCars": "Ver coches"
   }
 }

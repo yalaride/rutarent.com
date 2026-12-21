@@ -20,16 +20,13 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
-import { Input } from "@/components/ui/input";
+import { InputField } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import {
   parseBusinessSignup,
   type BusinessSignupField,
   type BusinessSignupRequest,
 } from "@/components/dealer-plans/business-signup";
-
-const fieldClass =
-  "h-[52px] border-border-default bg-background-primary px-3 py-[13px] text-body font-medium text-text-primary shadow-none placeholder:text-body placeholder:font-normal placeholder:text-text-disabled hover:border-primary focus-visible:border-primary focus-visible:ring-1 focus-visible:ring-primary dark:bg-background-primary";
 
 export function BusinessSignupDialog() {
   const t = useTranslations("DealerPlans.hero.signup");
@@ -132,56 +129,38 @@ export function BusinessSignupDialog() {
             noValidate
           >
             <div className="grid gap-5 sm:grid-cols-2">
-              <Field
+              <InputField
                 id={`${formId}-firstName`}
                 label={t("firstName")}
+                name="firstName"
+                autoComplete="given-name"
                 required
-                invalid={errorField === "firstName"}
-              >
-                <Input
-                  id={`${formId}-firstName`}
-                  name="firstName"
-                  autoComplete="given-name"
-                  required
-                  aria-required
-                  placeholder={t("firstName")}
-                  aria-invalid={errorField === "firstName"}
-                  className={fieldClass}
-                />
-              </Field>
-              <Field
+                requiredMark
+                aria-required
+                placeholder={t("firstName")}
+                aria-invalid={errorField === "firstName"}
+              />
+              <InputField
                 id={`${formId}-lastName`}
                 label={t("lastName")}
+                name="lastName"
+                autoComplete="family-name"
                 required
-                invalid={errorField === "lastName"}
-              >
-                <Input
-                  id={`${formId}-lastName`}
-                  name="lastName"
-                  autoComplete="family-name"
-                  required
-                  aria-required
-                  placeholder={t("lastName")}
-                  aria-invalid={errorField === "lastName"}
-                  className={fieldClass}
-                />
-              </Field>
+                requiredMark
+                aria-required
+                placeholder={t("lastName")}
+                aria-invalid={errorField === "lastName"}
+              />
             </div>
 
-            <Field
+            <InputField
               id={`${formId}-companyName`}
               label={t("companyName")}
-              invalid={errorField === "companyName"}
-            >
-              <Input
-                id={`${formId}-companyName`}
-                name="companyName"
-                autoComplete="organization"
-                placeholder={t("companyName")}
-                aria-invalid={errorField === "companyName"}
-                className={fieldClass}
-              />
-            </Field>
+              name="companyName"
+              autoComplete="organization"
+              placeholder={t("companyName")}
+              aria-invalid={errorField === "companyName"}
+            />
 
             <Field
               id={`${formId}-whatsappPhone`}
@@ -199,7 +178,7 @@ export function BusinessSignupDialog() {
                 onChange={(value) => setWhatsappPhone(value ?? "")}
                 placeholder={t("whatsappPlaceholder")}
                 aria-invalid={errorField === "whatsappPhone"}
-                className={`h-[52px] rounded-lg border bg-background-primary px-3 focus-within:border-primary focus-within:ring-1 focus-within:ring-primary [&_.PhoneInputCountry]:me-2 [&_.PhoneInputCountry]:mr-0 [&_.PhoneInputInput]:h-full [&_.PhoneInputInput]:min-w-0 [&_.PhoneInputInput]:border-0 [&_.PhoneInputInput]:bg-transparent [&_.PhoneInputInput]:text-body [&_.PhoneInputInput]:font-medium [&_.PhoneInputInput]:text-text-primary [&_.PhoneInputInput]:outline-none [&_.PhoneInputInput]:placeholder:font-normal [&_.PhoneInputInput]:placeholder:text-text-disabled ${
+                className={`h-13 rounded-lg border bg-background-primary px-3 focus-within:border-primary focus-within:ring-1 focus-within:ring-primary [&_.PhoneInputCountry]:me-2 [&_.PhoneInputCountry]:mr-0 [&_.PhoneInputInput]:h-full [&_.PhoneInputInput]:min-w-0 [&_.PhoneInputInput]:border-0 [&_.PhoneInputInput]:bg-transparent [&_.PhoneInputInput]:text-body [&_.PhoneInputInput]:font-medium [&_.PhoneInputInput]:text-text-primary [&_.PhoneInputInput]:outline-none [&_.PhoneInputInput]:placeholder:font-normal [&_.PhoneInputInput]:placeholder:text-text-disabled ${
                   errorField === "whatsappPhone"
                     ? "border-danger"
                     : "border-border-default hover:border-primary"
@@ -220,24 +199,18 @@ export function BusinessSignupDialog() {
               />
             </Field>
 
-            <Field
+            <InputField
               id={`${formId}-email`}
               label={t("email")}
+              name="email"
+              type="email"
+              autoComplete="email"
               required
-              invalid={errorField === "email"}
-            >
-              <Input
-                id={`${formId}-email`}
-                name="email"
-                type="email"
-                autoComplete="email"
-                required
-                aria-required
-                placeholder={t("emailPlaceholder")}
-                aria-invalid={errorField === "email"}
-                className={fieldClass}
-              />
-            </Field>
+              requiredMark
+              aria-required
+              placeholder={t("emailPlaceholder")}
+              aria-invalid={errorField === "email"}
+            />
 
             <div className="flex items-start gap-3">
               <input
@@ -320,7 +293,7 @@ function Field({
       {children}
       <Label
         htmlFor={id}
-        className={`pointer-events-none absolute -top-2.5 start-3 z-10 bg-background-primary px-1.5 text-caption font-medium ${
+        className={`pointer-events-none absolute -top-2.5 inset-s-3 z-10 bg-background-primary px-1.5 text-caption font-medium ${
           invalid ? "text-danger" : "text-text-secondary"
         }`}
       >

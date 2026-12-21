@@ -2,6 +2,15 @@ export const CURRENCY_CODES = ["AED", "USD", "EUR", "GBP", "SAR", "MAD"] as cons
 
 export type CurrencyCode = (typeof CURRENCY_CODES)[number];
 
+export const CURRENCY_SYMBOLS: Record<CurrencyCode, string> = {
+  AED: "د.إ",
+  USD: "$",
+  EUR: "€",
+  GBP: "£",
+  SAR: "﷼",
+  MAD: "د.م.",
+};
+
 /**
  * Fixture mid-market rates expressed as units of currency per 1 USD.
  * Replace with the NestJS FX endpoint when it exists. Do not treat these
