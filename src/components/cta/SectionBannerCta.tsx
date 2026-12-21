@@ -5,8 +5,8 @@ import LayoutWrapper from "@/components/layout/LayoutWrapper";
 interface SectionBannerCtaProps {
   title: string;
   description: string;
-  buttonLabel: string;
-  href: string;
+  buttonLabel?: string;
+  href?: string;
   titleClassName?: string;
 }
 
@@ -35,12 +35,14 @@ export function SectionBannerCta({
             </p>
           </div>
 
-          <Link
-            href={href}
-            className="inline-flex h-(--spacing-dim-48) w-fit shrink-0 items-center justify-center gap-(--spacing-space-10) rounded-(--radius-999) bg-primary px-(--spacing-space-24) py-(--spacing-space-10) text-(length:--text-body) leading-(--text-body--line-height) font-medium whitespace-nowrap text-primary-foreground transition-colors hover:bg-primary/90"
-          >
-            {buttonLabel}
-          </Link>
+          {buttonLabel && href ? (
+            <Link
+              href={href}
+              className="inline-flex h-(--spacing-dim-48) w-fit shrink-0 items-center justify-center gap-(--spacing-space-10) rounded-(--radius-999) bg-primary px-(--spacing-space-24) py-(--spacing-space-10) text-(length:--text-body) leading-(--text-body--line-height) font-medium whitespace-nowrap text-primary-foreground transition-colors hover:bg-primary/90"
+            >
+              {buttonLabel}
+            </Link>
+          ) : null}
         </div>
       </LayoutWrapper>
     </section>

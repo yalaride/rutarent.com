@@ -49,8 +49,8 @@ async function ContactContent({ params }: PageProps) {
       <SectionBannerCta
         title={dealerCta("title")}
         description={dealerCta("description")}
-        buttonLabel={t("dealerPlans")}
-        href={`/${locale}/list-your-rental`}
+        // buttonLabel={t("dealerPlans")}
+        // href={`/${locale}/list-your-rental`}
         titleClassName="text-[24px] leading-[1.26] font-semibold tracking-[-0.02em] text-text-inverse"
       />
     </>

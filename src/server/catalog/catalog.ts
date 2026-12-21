@@ -85,6 +85,44 @@ export async function listMakes(country: string, city: string) {
   return listRemoteMakes(country, city);
 }
 
+const MAKE_COUNT_PAGE_SIZE = 48;
+const MAKE_COUNT_PAGE_CAP = 100;
+
+export async function countListingsByMake(
+  country: string,
+  city: string,
+  locale: VehicleSearchQuery["locale"],
+) {
+  const counts = new Map<string, number>();
+  let page = 1;
+
+  while (page <= MAKE_COUNT_PAGE_CAP) {
+    const result = await searchCatalog({
+      country,
+      city,
+      locale,
+      sort: "recommended",
+      page,
+      limit: MAKE_COUNT_PAGE_SIZE,
+    });
+
+    for (const listing of result.items) {
+      counts.set(listing.makeSlug, (counts.get(listing.makeSlug) ?? 0) + 1);
+    }
+
+    if (
+      result.items.length === 0 ||
+      page * result.limit >= result.total
+    ) {
+      break;
+    }
+
+    page += 1;
+  }
+
+  return counts;
+}
+
 export async function listModels(country: string, city: string) {
   if (!isRemoteCatalog) return modelOptions(country, city);
   return listRemoteModels(country, city);

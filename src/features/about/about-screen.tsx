@@ -140,9 +140,11 @@ export async function AboutScreen() {
                     </li>
                   ))}
                 </ul>
+                {/*
                 <Button asChild className="mt-8 h-12 w-full">
                   <Link href="/list-your-rental">{t("viewDealerPlans")}</Link>
                 </Button>
+                */}
               </article>
 
               <article className="flex flex-col rounded-3xl bg-primary p-6 text-white sm:p-8">
@@ -166,6 +168,7 @@ export async function AboutScreen() {
                     </li>
                   ))}
                 </ul>
+                {/*
                 <Button
                   asChild
                   variant="outline"
@@ -173,6 +176,7 @@ export async function AboutScreen() {
                 >
                   <Link href="/list-your-rental">{t("viewDealerPlans")}</Link>
                 </Button>
+                */}
               </article>
             </div>
           </div>

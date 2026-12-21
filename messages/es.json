@@ -17,9 +17,7 @@
   },
   "Header": {
     "skip": "Saltar al contenido",
-    "openMenu": "Abrir menú",
     "closeMenu": "Cerrar menú",
-    "back": "Volver",
     "menu": "Menú",
     "dealers": "Publica tu alquiler",
     "rentCar": "Alquilar un coche",
@@ -488,8 +486,8 @@
     "colWeekly": "Semanal",
     "colMonthly": "Mensual",
     "articleTitle": "Alquila un coche en {city}: ofertas diarias, semanales y mensuales asequibles",
-    "intro": "¿Buscas un coche de alquiler en {city}? VoyRent te conecta directamente con empresas locales de confianza para comparar precios, ver qué incluye cada oferta y reservar sin pagar comisiones a intermediarios. Ya necesites un coche económico unos días o un SUV todo el mes, lo encuentras en un solo lugar.",
-    "whyHeading": "¿Por qué alquilar con VoyRent?",
+    "intro": "¿Buscas un coche de alquiler en {city}? RutaRent te conecta directamente con empresas locales de confianza para comparar precios, ver qué incluye cada oferta y reservar sin pagar comisiones a intermediarios. Ya necesites un coche económico unos días o un SUV todo el mes, lo encuentras en un solo lugar.",
+    "whyHeading": "¿Por qué alquilar con RutaRent?",
     "whyBody": "Cada anuncio muestra de antemano la tarifa diaria, semanal y mensual, junto con el límite de kilómetros, el depósito y el seguro. Puedes llamar o escribir por WhatsApp al concesionario desde el anuncio, preguntar por entrega gratuita y confirmar la reserva en minutos.",
     "budgetHeading": "Coches para cada presupuesto y viaje",
     "budgetBody": "Elige sedanes económicos, SUV familiares, coches de lujo y deportivos de concesionarios verificados en {city}. Usa los filtros por marca, precio, plazas, combustible y depósito, y ordena por mejores ofertas para ver primero los precios más bajos.",
@@ -498,7 +496,7 @@
     "faqTitle": "Todo lo que necesitas saber",
     "faq": {
       "q1": {
-        "question": "¿Cómo verifica VoyRent los anuncios?",
+        "question": "¿Cómo verifica RutaRent los anuncios?",
         "answer": "Revisamos los anuncios para reducir publicaciones duplicadas, incompletas o engañosas. Aunque cuidamos la calidad, recomendamos inspeccionar el vehículo y verificar los detalles antes de confirmar la reserva."
       },
       "q2": {
@@ -518,8 +516,8 @@
         "answer": "Los socios suben las fotos de cada vehículo. Animamos a galerías completas, aunque el número de fotos varía según el vendedor."
       },
       "q6": {
-        "question": "¿VoyRent es un concesionario?",
-        "answer": "No. VoyRent es un marketplace que conecta a los arrendatarios directamente con socios de alquiler verificados. No somos dueños de los vehículos publicados."
+        "question": "¿RutaRent es un concesionario?",
+        "answer": "No. RutaRent es un marketplace que conecta a los arrendatarios directamente con socios de alquiler verificados. No somos dueños de los vehículos publicados."
       }
     },
     "locationsTitle": "Ubicaciones populares",

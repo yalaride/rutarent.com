@@ -8,12 +8,10 @@ import { usePathname } from "next/navigation";
 import LayoutWrapper from "@/components/layout/LayoutWrapper";
 
 import { Link } from "@/i18n/navigation";
-import { BRAND_LOGOS, formatBrandName } from "@/domain/catalog/brand-logos";
+import { formatBrandName } from "@/domain/catalog/brand-logos";
 import { cn } from "cn";
 
-export { BRAND_LOGOS };
-
-export type NavLinkBadgeVariant = "hot" | "discount" | "save" | "new";
+type NavLinkBadgeVariant = "hot" | "discount" | "save" | "new";
 
 export type NavLinkItem = {
   label: string;
@@ -35,49 +33,14 @@ export type HeaderNavModel = {
   brandsTitle: string;
   searchPlaceholder: string;
   emptyBrands: string;
-  brands: { name: string; href: string; countLabel?: string; logo?: string }[];
-  viewAllRentLabel?: string;
-  viewAllRentHref?: string;
-  brandsCountUnit?: string;
-  brandsFooterText?: string;
-  viewAllBrandsLabel?: string;
-  viewAllBrandsHref?: string;
+  brands: {
+    slug: string;
+    name: string;
+    href: string;
+    countLabel?: string;
+    logo?: string;
+  }[];
 };
-
-export function extractBrandSlug(brand: {
-  name: string;
-  href: string;
-}): string {
-  const makeMatch = brand.href.match(/[?&]make=([^&]+)/i);
-  if (makeMatch?.[1]) {
-    return decodeURIComponent(makeMatch[1]).toLowerCase();
-  }
-  return brand.name
-    .trim()
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "");
-}
-
-export function buildBrandHref(
-  slug: string,
-  sampleHref: string | undefined,
-  fallbackBaseHref: string,
-): string {
-  if (sampleHref) {
-    if (/[?&]make=[^&]*/i.test(sampleHref)) {
-      return sampleHref.replace(
-        /([?&]make=)[^&]*/i,
-        `$1${encodeURIComponent(slug)}`,
-      );
-    }
-    const cleanSample = sampleHref.split("?")[0] ?? "/";
-    return `${cleanSample}?make=${encodeURIComponent(slug)}`;
-  }
-
-  const cleanBase = fallbackBaseHref.split("?")[0] || "/";
-  return `${cleanBase}?make=${encodeURIComponent(slug)}`;
-}
 
 const triggerClass =
   "flex h-full items-center gap-1 text-body font-medium leading-[1.5] text-text-inverse/85 transition-colors hover:text-text-inverse group-data-[transparent=false]:text-text-primary group-data-[transparent=false]:hover:text-link in-data-[mega-menu-open=true]:text-text-primary in-data-[mega-menu-open=true]:hover:text-link";
@@ -178,19 +141,7 @@ export function DesktopMenus({ nav }: { nav: HeaderNavModel }) {
     };
   }, [open]);
 
-  const baseRentHref =
-    nav.viewAllRentHref ?? nav.columns[0]?.links[0]?.href?.split("?")[0] ?? "/";
-
   const allBrands = useMemo(() => {
-    const seen = new Set<string>();
-    const result: {
-      slug: string;
-      name: string;
-      href: string;
-      countLabel?: string;
-      logo?: string;
-    }[] = [];
-
     const getBrandName = (slug: string, fallback?: string) => {
       const key = slug.toLowerCase();
       if (tBrands.has(key as never)) {
@@ -199,35 +150,14 @@ export function DesktopMenus({ nav }: { nav: HeaderNavModel }) {
       return fallback || formatBrandName(key);
     };
 
-    const sampleHref = nav.brands[0]?.href;
-
-    for (const brand of nav.brands) {
-      const slug = extractBrandSlug(brand);
-      if (seen.has(slug)) continue;
-      seen.add(slug);
-      result.push({
-        slug,
-        name: getBrandName(slug, brand.name),
-        href: brand.href,
-        countLabel: brand.countLabel,
-        logo: brand.logo ?? BRAND_LOGOS[slug],
-      });
-    }
-
-    for (const [slug, logo] of Object.entries(BRAND_LOGOS)) {
-      const normalized = slug.toLowerCase();
-      if (seen.has(normalized)) continue;
-      seen.add(normalized);
-      result.push({
-        slug: normalized,
-        name: getBrandName(normalized),
-        href: buildBrandHref(normalized, sampleHref, baseRentHref),
-        logo,
-      });
-    }
-
-    return result;
-  }, [nav.brands, baseRentHref, tBrands]);
+    return nav.brands.map((brand) => ({
+      slug: brand.slug,
+      name: getBrandName(brand.slug, brand.name),
+      href: brand.href,
+      countLabel: brand.countLabel,
+      logo: brand.logo,
+    }));
+  }, [nav.brands, tBrands]);
 
   const needle = query.trim().toLowerCase();
   const brands = needle
@@ -258,7 +188,7 @@ export function DesktopMenus({ nav }: { nav: HeaderNavModel }) {
         ]
       : nav.columns;
 
-  const brandsCountUnit = nav.brandsCountUnit ?? tHeaderNav("brandsCountUnit");
+  const brandsCountUnit = tHeaderNav("brandsCountUnit");
 
   return (
     <div
@@ -443,7 +373,7 @@ export function DesktopMenus({ nav }: { nav: HeaderNavModel }) {
         >
           <LayoutWrapper className="flex max-h-[calc(100dvh-6rem)] flex-col overflow-x-hidden py-6">
             <div className="flex shrink-0 flex-col items-stretch justify-between gap-3 pb-5 sm:flex-row sm:items-center sm:gap-4">
-              <label className="relative flex h-11 w-full items-center gap-2 rounded-full border border-border-default bg-background-primary px-4 py-2 transition-colors focus-within:border-primary sm:max-w-[380px]">
+              <label className="relative flex h-11 w-full items-center gap-2 rounded-full border border-border-default bg-background-primary px-4 py-2 transition-colors focus-within:border-primary sm:max-w-95">
                 <SearchIcon
                   className="size-4 shrink-0 text-text-secondary"
                   aria-hidden="true"
@@ -462,18 +392,18 @@ export function DesktopMenus({ nav }: { nav: HeaderNavModel }) {
             </div>
 
             {brands.length === 0 ? (
-              <p className="flex h-[200px] items-center justify-center px-6 text-body-small text-text-secondary sm:h-[260px]">
+              <p className="flex h-50 items-center justify-center px-6 text-body-small text-text-secondary sm:h-65">
                 {nav.emptyBrands}
               </p>
             ) : (
-              <ul className="filter-scrollbar grid min-h-[180px] max-h-[260px] flex-1 content-start grid-cols-1 gap-x-4 gap-y-1.5 overflow-x-hidden overflow-y-auto pe-2 min-[420px]:grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+              <ul className="filter-scrollbar grid min-h-45 max-h-65 flex-1 content-start grid-cols-1 gap-x-4 gap-y-1.5 overflow-x-hidden overflow-y-auto pe-2 min-[420px]:grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
                 {brands.map((brand) => (
                   <li key={`${brand.slug}-${brand.href}`} className="min-w-0">
                     <Link
                       href={brand.href}
                       prefetch={false}
                       onClick={() => show(null)}
-                      className="group/brand flex min-h-[38px] items-center gap-2.5 rounded-[8px] px-2.5 py-1.5 text-body-small font-normal text-text-primary transition-colors hover:bg-primary/10 hover:text-primary"
+                      className="group/brand flex min-h-9.5 items-center gap-2.5 rounded-[8px] px-2.5 py-1.5 text-body-small font-normal text-text-primary transition-colors hover:bg-primary/10 hover:text-primary"
                     >
                       <span className="relative flex size-7 shrink-0 items-center justify-center rounded-full border border-border-subtle bg-background-primary p-1.5">
                         {brand.logo ? (
@@ -544,7 +474,7 @@ function MenuLink({
       href={item.href}
       prefetch={false}
       onClick={onSelect}
-      className="flex min-h-[36px] w-full min-w-0 items-center justify-between gap-3 rounded-[8px] px-3 py-1.5 text-body-small font-normal leading-[1.4] text-text-primary transition-colors hover:bg-primary/10 hover:text-primary sm:text-[15px]"
+      className="flex min-h-9 w-full min-w-0 items-center justify-between gap-3 rounded-[8px] px-3 py-1.5 text-body-small font-normal leading-[1.4] text-text-primary transition-colors hover:bg-primary/10 hover:text-primary sm:text-[15px]"
     >
       <span className="truncate">{item.label}</span>
       {item.badge ? (

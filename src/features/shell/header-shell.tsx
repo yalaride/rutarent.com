@@ -1,32 +1,9 @@
 "use client";
 
-import {
-  Suspense,
-  useCallback,
-  useEffect,
-  useState,
-  useSyncExternalStore,
-} from "react";
 import { useParams, usePathname, useSearchParams } from "next/navigation";
 
 import LayoutWrapper from "@/components/layout/LayoutWrapper";
-
-const SEARCH_FILTER_KEYS = [
-  "q",
-  "make",
-  "model",
-  "bodyType",
-  "body",
-  "deposit",
-  "term",
-  "pickup",
-  "seats",
-  "keyword",
-  "order",
-  "sort",
-  "page",
-  "limit",
-] as const;
+import { hasHeaderSearchParams } from "@/features/shell/header-search";
 
 const NON_LANDING_FILTER_TOKENS = [
   "sedan",
@@ -51,39 +28,6 @@ const NON_LANDING_FILTER_TOKENS = [
   "seats",
 ];
 
-const emptySubscribe = () => () => {};
-
-function subscribeToScroll(onStoreChange: () => void) {
-  window.addEventListener("scroll", onStoreChange, { passive: true });
-  return () => window.removeEventListener("scroll", onStoreChange);
-}
-
-function getScrollSnapshot() {
-  return window.scrollY > 20;
-}
-
-function getServerSnapshot() {
-  return false;
-}
-
-function SearchFilterWatcher({
-  onChange,
-}: {
-  onChange: (hasFilters: boolean) => void;
-}) {
-  const searchParams = useSearchParams();
-  const hasFilters = SEARCH_FILTER_KEYS.some((key) => {
-    const value = searchParams.get(key);
-    return value !== null && value !== "";
-  });
-
-  useEffect(() => {
-    onChange(hasFilters);
-  }, [hasFilters, onChange]);
-
-  return null;
-}
-
 function normalizePath(pathname: string, locale: string) {
   if (
     locale &&
@@ -96,22 +40,16 @@ function normalizePath(pathname: string, locale: string) {
 
 export function HeaderShell({
   children,
-  sticky = false,
   regionSlugs,
+  hasSearchFilters = false,
 }: {
   children: React.ReactNode;
-  sticky?: boolean;
   regionSlugs?: string[];
+  hasSearchFilters?: boolean;
 }) {
   const pathname = usePathname() ?? "/";
   const params = useParams();
   const locale = typeof params?.locale === "string" ? params.locale : "";
-  const [hasSearchFilters, setHasSearchFilters] = useState(false);
-
-  const handleSearchFilterChange = useCallback((hasFilters: boolean) => {
-    setHasSearchFilters(hasFilters);
-  }, []);
-
   const path = normalizePath(pathname, locale);
 
   const isLandingPage =
@@ -137,35 +75,38 @@ export function HeaderShell({
     (isLandingPage || isRegionLandingPage || isDealerPlansPage) &&
     !hasSearchFilters;
 
-  const shouldWatchScroll = isTransparentPage && sticky;
-  const isScrolled = useSyncExternalStore(
-    shouldWatchScroll ? subscribeToScroll : emptySubscribe,
-    shouldWatchScroll ? getScrollSnapshot : getServerSnapshot,
-    getServerSnapshot,
-  );
-
-  const isTransparent = isTransparentPage && !isScrolled;
-  const positionClass = isTransparentPage
-    ? sticky
-      ? "fixed"
-      : "absolute"
-    : sticky
-      ? "sticky"
-      : "relative";
-
   return (
     <header
-      data-transparent={isTransparent ? "true" : "false"}
-      className={`group inset-x-0 top-0 z-50 w-full pt-3 md:pt-0 ${positionClass} ${
-        isTransparent
+      data-transparent={isTransparentPage ? "true" : "false"}
+      data-hero-tone={isTransparentPage && isDealerPlansPage ? "dark" : "default"}
+      className={`group inset-x-0 top-0 z-50 w-full pt-3 md:pt-0 ${
+        isTransparentPage ? "absolute" : "relative"
+      } ${
+        isTransparentPage
           ? "bg-transparent text-white"
           : "bg-background-primary text-text-primary shadow-xs"
       } in-data-[mega-menu-open=true]:bg-background-primary in-data-[mega-menu-open=true]:text-text-primary in-data-[mega-menu-open=true]:shadow-none`}
     >
-      <Suspense fallback={null}>
-        <SearchFilterWatcher onChange={handleSearchFilterChange} />
-      </Suspense>
       <LayoutWrapper>{children}</LayoutWrapper>
     </header>
+  );
+}
+
+export function HeaderShellFromUrl({
+  children,
+  regionSlugs,
+}: {
+  children: React.ReactNode;
+  regionSlugs?: string[];
+}) {
+  const searchParams = useSearchParams();
+
+  return (
+    <HeaderShell
+      regionSlugs={regionSlugs}
+      hasSearchFilters={hasHeaderSearchParams(searchParams)}
+    >
+      {children}
+    </HeaderShell>
   );
 }

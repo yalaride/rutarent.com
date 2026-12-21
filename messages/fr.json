@@ -18,9 +18,7 @@
   },
   "Header": {
     "skip": "Aller au contenu",
-    "openMenu": "Ouvrir le menu",
     "closeMenu": "Fermer le menu",
-    "back": "Retour",
     "menu": "Menu",
     "chooseCity": "Choisir une ville ou un pays",
     "language": "Langue",
@@ -506,8 +504,8 @@
     "colWeekly": "Hebdomadaire",
     "colMonthly": "Mensuel",
     "articleTitle": "Louer une voiture à {city} : offres quotidiennes, hebdomadaires et mensuelles abordables",
-    "intro": "Vous cherchez une voiture de location à {city} ? VoyRent vous met en relation directe avec des loueurs locaux de confiance pour comparer les prix, vérifier ce qui est inclus et réserver sans commission d'intermédiaire. Que vous ayez besoin d'une citadine pour quelques jours ou d'un SUV pour un mois, vous trouvez tout au même endroit.",
-    "whyHeading": "Pourquoi louer avec VoyRent ?",
+    "intro": "Vous cherchez une voiture de location à {city} ? RutaRent vous met en relation directe avec des loueurs locaux de confiance pour comparer les prix, vérifier ce qui est inclus et réserver sans commission d'intermédiaire. Que vous ayez besoin d'une citadine pour quelques jours ou d'un SUV pour un mois, vous trouvez tout au même endroit.",
+    "whyHeading": "Pourquoi louer avec RutaRent ?",
     "whyBody": "Chaque annonce affiche d'emblée le tarif journalier, hebdomadaire et mensuel, ainsi que la limite kilométrique, la caution et l'assurance. Vous pouvez appeler ou écrire au loueur via WhatsApp depuis l'annonce, demander une livraison gratuite et confirmer la réservation en quelques minutes.",
     "budgetHeading": "Des voitures pour tous les budgets et trajets",
     "budgetBody": "Choisissez berlines économiques, SUV familiaux, voitures de luxe et sportives auprès de loueurs vérifiés à {city}. Affinez la recherche par marque, prix, places, carburant et caution, puis triez par meilleures offres pour voir d'abord les prix les plus bas.",
@@ -516,7 +514,7 @@
     "faqTitle": "Tout ce que vous devez savoir",
     "faq": {
       "q1": {
-        "question": "Comment VoyRent vérifie-t-elle les annonces ?",
+        "question": "Comment RutaRent vérifie-t-elle les annonces ?",
         "answer": "Nous examinons les annonces pour limiter les publications en double, incomplètes ou trompeuses. Nous recommandons aux locataires d'inspecter le véhicule et de vérifier les détails avant de confirmer une réservation."
       },
       "q2": {
@@ -536,8 +534,8 @@
         "answer": "Les partenaires téléchargent les photos de chaque véhicule. Nous encourageons des galeries complètes, mais le nombre de photos varie selon le vendeur."
       },
       "q6": {
-        "question": "VoyRent est-elle un concessionnaire ?",
-        "answer": "Non. VoyRent est une place de marché qui met les locataires en relation directe avec des partenaires de location vérifiés. Nous ne possédons pas les véhicules listés."
+        "question": "RutaRent est-elle un concessionnaire ?",
+        "answer": "Non. RutaRent est une place de marché qui met les locataires en relation directe avec des partenaires de location vérifiés. Nous ne possédons pas les véhicules listés."
       }
     },
     "locationsTitle": "Lieux populaires",

@@ -1,15 +1,15 @@
 "use client";
 
-import { useId, useTransition } from "react";
-import { useTranslations } from "next-intl";
 import { ChevronDownIcon } from "lucide-react";
+import { useTranslations } from "next-intl";
+import { useId } from "react";
 
 import {
   CURRENCY_CODES,
   CURRENCY_SYMBOLS,
+  isCurrencyCode,
   type CurrencyCode,
 } from "@/domain/currency/currencies";
-import { setDisplayCurrency } from "@/features/preferences/set-currency";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -20,6 +20,10 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 
+function formatCurrencyOption(code: CurrencyCode) {
+  return `${code} ${CURRENCY_SYMBOLS[code]}`;
+}
+
 export function CurrencySwitcher({
   value,
   label,
@@ -27,11 +31,11 @@ export function CurrencySwitcher({
 }: {
   value: CurrencyCode;
   label: string;
-  onChange?: (currency: CurrencyCode) => void;
+  onChange: (currency: CurrencyCode) => void;
 }) {
   const t = useTranslations("Currencies");
-  const [pending, startTransition] = useTransition();
   const inputId = useId();
+  const displayValue = formatCurrencyOption(value);
 
   return (
     <DropdownMenu>
@@ -42,8 +46,7 @@ export function CurrencySwitcher({
             type="text"
             readOnly
             aria-label={label}
-            disabled={pending}
-            value={`${value} ${CURRENCY_SYMBOLS[value]}`}
+            value={displayValue}
             className="peer cursor-pointer pe-9 text-transparent caret-transparent select-none data-[state=open]:border-primary"
           />
         </DropdownMenuTrigger>
@@ -55,13 +58,11 @@ export function CurrencySwitcher({
           {label}
         </Label>
 
-        <div className="pointer-events-none absolute inset-y-0 inset-s-3 inset-e-9 flex items-center gap-2 truncate text-sm text-text-primary peer-disabled:opacity-50">
-          <span className="font-medium">
-            {value} {CURRENCY_SYMBOLS[value]}
-          </span>
+        <div className="pointer-events-none absolute inset-y-0 inset-s-3 inset-e-9 flex items-center truncate text-sm font-medium text-text-disabled">
+          {displayValue}
         </div>
 
-        <ChevronDownIcon className="pointer-events-none absolute inset-e-3 top-1/2 size-4 -translate-y-1/2 text-text-secondary transition-transform duration-200 group-hover:text-primary peer-data-[state=open]:rotate-180 peer-data-[state=open]:text-primary" />
+        <ChevronDownIcon className="pointer-events-none absolute inset-e-3 top-1/2 size-4 -translate-y-1/2 text-text-disabled transition-transform duration-200 group-hover:text-primary peer-data-[state=open]:rotate-180 peer-data-[state=open]:text-primary" />
       </div>
 
       <DropdownMenuContent
@@ -71,13 +72,8 @@ export function CurrencySwitcher({
         <DropdownMenuRadioGroup
           value={value}
           onValueChange={(next) => {
-            const chosen = next as CurrencyCode;
-            if (onChange) {
-              onChange(chosen);
-            } else {
-              startTransition(() => {
-                void setDisplayCurrency(chosen);
-              });
+            if (isCurrencyCode(next)) {
+              onChange(next);
             }
           }}
         >
@@ -94,7 +90,7 @@ export function CurrencySwitcher({
                     : "text-text-primary"
                 }`}
               >
-                <span className="font-medium">{code}</span>
+                <span className="font-medium">{formatCurrencyOption(code)}</span>
                 <span
                   className={`text-xs ${selected ? "text-primary" : "text-text-secondary"}`}
                 >

@@ -17,6 +17,7 @@ import {
 import { ListingDetail } from "@/features/catalog/listing-detail";
 import { MarketHome } from "@/features/home/market-home";
 import { SearchScreen } from "@/features/search/search-screen";
+import { hasHeaderSearchFilters } from "@/features/shell/header-search";
 import { AppShell } from "@/features/shell/app-shell";
 import { redirect } from "@/i18n/navigation";
 import { getListingForPath } from "@/server/catalog/catalog";
@@ -161,7 +162,7 @@ async function RentRouteContent({
       locale={locale}
       market={view.market}
       scope={view.kind === "country" ? "country" : "city"}
-      stickyHeader={false}
+      hasSearchFilters={hasHeaderSearchFilters(raw)}
     >
       {showHome ? (
         <MarketHome

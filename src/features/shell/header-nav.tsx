@@ -1,16 +1,15 @@
 import { getTranslations } from "next-intl/server";
 
-import { BRAND_LOGOS } from "@/features/catalog/brand-slider";
-import { listingsForMarket } from "@/domain/catalog/fleet";
+import { BRAND_LOGOS, formatBrandName } from "@/domain/catalog/brand-logos";
 import type { AppLocale } from "@/domain/geo/locales";
 import { getMarket, localize, type Market } from "@/domain/geo/markets";
 import { landingSegment, makeRentPath } from "@/domain/routing/rent-paths";
 import { DesktopMenus, type HeaderNavModel } from "@/features/shell/mega-menus";
 import { site } from "@/lib/config/site";
-import { listMakes } from "@/server/catalog/catalog";
+import { countListingsByMake, listMakes } from "@/server/catalog/catalog";
 import { readStoredMarket } from "@/server/preferences/market";
 
-export async function loadHeaderNav(
+async function loadHeaderNav(
   locale: AppLocale,
   pageMarket?: Market,
 ): Promise<HeaderNavModel> {
@@ -21,14 +20,12 @@ export async function loadHeaderNav(
   const city = market?.city ?? site.defaultCity;
   const country = market?.country ?? site.defaultCountry;
   const cityName = market ? localize(market.cityNames, locale) : city;
-  const makes = market ? await listMakes(country, city) : [];
-  const counts = new Map<string, number>();
-
-  if (market) {
-    for (const listing of listingsForMarket(country, city)) {
-      counts.set(listing.makeSlug, (counts.get(listing.makeSlug) ?? 0) + 1);
-    }
-  }
+  const [makes, counts] = market
+    ? await Promise.all([
+        listMakes(country, city),
+        countListingsByMake(country, city, locale),
+      ])
+    : [[], new Map<string, number>()];
 
   const labels = {
     viewAll: t("nav.viewAll"),
@@ -48,6 +45,37 @@ export async function loadHeaderNav(
     label: labels[id],
     href,
   });
+
+  const brands = new Map<
+    string,
+    HeaderNavModel["brands"][number]
+  >();
+
+  for (const make of makes) {
+    const count = counts.get(make.slug) ?? 0;
+    brands.set(make.slug, {
+      slug: make.slug,
+      name: make.name,
+      href: makeRentPath(make.slug, city),
+      countLabel:
+        count === 1
+          ? t("nav.oneCar")
+          : count > 1
+            ? t("nav.manyCars", { count })
+            : undefined,
+      logo: BRAND_LOGOS[make.slug],
+    });
+  }
+
+  for (const [slug, logo] of Object.entries(BRAND_LOGOS)) {
+    if (brands.has(slug)) continue;
+    brands.set(slug, {
+      slug,
+      name: formatBrandName(slug),
+      href: makeRentPath(slug, city),
+      logo,
+    });
+  }
 
   return {
     rentLabel: t("rentCar"),
@@ -89,16 +117,7 @@ export async function loadHeaderNav(
     brandsTitle: t("nav.rentalBrands"),
     searchPlaceholder: t("nav.searchBrand"),
     emptyBrands: t("nav.noBrands"),
-    brands: makes.map((make) => {
-      const count = counts.get(make.slug) ?? 0;
-      return {
-        name: make.name,
-        href: makeRentPath(make.slug, city),
-        countLabel:
-          count === 1 ? t("nav.oneCar") : count > 1 ? t("nav.manyCars", { count }) : undefined,
-        logo: BRAND_LOGOS[make.slug],
-      };
-    }),
+    brands: [...brands.values()],
   };
 }
 

@@ -17,9 +17,7 @@
   },
   "Header": {
     "skip": "Skip to content",
-    "openMenu": "Open menu",
     "closeMenu": "Close menu",
-    "back": "Back",
     "menu": "Menu",
     "chooseCity": "Choose a city or country",
     "language": "Language",
@@ -478,8 +476,8 @@
     "colWeekly": "Weekly",
     "colMonthly": "Monthly",
     "articleTitle": "Rent a Car in {city}: Affordable Daily, Weekly and Monthly Deals",
-    "intro": "Looking for a rental car in {city}? VoyRent connects you directly with trusted local rental companies, so you can compare prices, check what is included and book without paying extra to a middleman. Whether you need a small economy car for a few days or an SUV for the whole month, you can find it in one place.",
-    "whyHeading": "Why rent a car with VoyRent?",
+    "intro": "Looking for a rental car in {city}? RutaRent connects you directly with trusted local rental companies, so you can compare prices, check what is included and book without paying extra to a middleman. Whether you need a small economy car for a few days or an SUV for the whole month, you can find it in one place.",
+    "whyHeading": "Why rent a car with RutaRent?",
     "whyBody": "Every listing shows the daily, weekly and monthly rate up front, along with the kilometre limit, deposit terms and insurance details. You can call or WhatsApp the dealer straight from the listing, ask about free delivery and confirm your booking in minutes.",
     "budgetHeading": "Cars for every budget and trip",
     "budgetBody": "Choose economy sedans, family SUVs, luxury cars and sports cars from verified dealers across {city}. Use the filters to narrow your search by brand, price range, seats, fuel type and deposit options, then sort by best deals to see the lowest prices first.",
@@ -488,7 +486,7 @@
     "faqTitle": "Everything You Need to Know",
     "faq": {
       "q1": {
-        "question": "How does VoyRent verify listings?",
+        "question": "How does RutaRent verify listings?",
         "answer": "We review listings to help reduce duplicate, incomplete, or misleading posts. While we aim to maintain listing quality, we recommend that renters inspect the vehicle and verify all details before confirming a booking."
       },
       "q2": {
@@ -508,8 +506,8 @@
         "answer": "Business users and partners upload photos directly for each vehicle. We encourage complete multi-angle galleries, though photo counts vary depending on the seller."
       },
       "q6": {
-        "question": "Is VoyRent a dealership?",
-        "answer": "No. VoyRent is a marketplace that connects renters directly with verified rental partners. We do not own the vehicles listed on the platform."
+        "question": "Is RutaRent a dealership?",
+        "answer": "No. RutaRent is a marketplace that connects renters directly with verified rental partners. We do not own the vehicles listed on the platform."
       }
     },
     "locationsTitle": "Popular Locations",

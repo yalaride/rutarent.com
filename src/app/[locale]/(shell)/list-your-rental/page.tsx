@@ -7,7 +7,8 @@ import { isLocale } from "@/domain/geo/locales";
 import { PlansHeroSection } from "@/components/dealer-plans/plans-hero-section";
 import { FleetBenefitsSection } from "@/components/dealer-plans/fleet-benefits-section";
 import LandingFaqSection from "@/components/faqs/Landing-Section-faqs";
-import { PricingPlansSection } from "@/components/dealer-plans/pricing-plans-section";
+// import { PricingPlansSection } from "@/components/dealer-plans/pricing-plans-section";
+
 type PageProps = {
   params: Promise<{ locale: string }>;
 };
@@ -42,7 +43,7 @@ async function DealerPlansContent({ params }: PageProps) {
       <FleetBenefitsSection />
       {/* Add your pricing/plans sections below */}
 
-      <PricingPlansSection />
+      {/* <PricingPlansSection /> */}
       <LandingFaqSection />
     </>
   );

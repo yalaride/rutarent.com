@@ -11,13 +11,13 @@ export async function AppShell({
   locale,
   market,
   scope = "city",
-  stickyHeader = false,
+  hasSearchFilters = false,
   children,
 }: {
   locale: AppLocale;
   market?: Market;
   scope?: "city" | "country";
-  stickyHeader?: boolean;
+  hasSearchFilters?: boolean;
   children: React.ReactNode;
 }) {
   const t = await getTranslations("Header");
@@ -26,11 +26,16 @@ export async function AppShell({
     <div className="flex min-h-dvh flex-col">
       <a
         href="#content"
-        className="sr-only focus:not-sr-only focus:absolute focus:start-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-background-primary focus:px-3 focus:py-2 focus:text-text-primary"
+        className="sr-only focus:not-sr-only focus:absolute focus:inset-s-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-background-primary focus:px-3 focus:py-2 focus:text-text-primary"
       >
         {t("skip")}
       </a>
-      <SiteHeader locale={locale} market={market} scope={scope} sticky={stickyHeader} />
+      <SiteHeader
+        locale={locale}
+        market={market}
+        scope={scope}
+        hasSearchFilters={hasSearchFilters}
+      />
       <main id="content" className="flex-1">
         <Suspense
           fallback={

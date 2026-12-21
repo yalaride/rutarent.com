@@ -55,8 +55,8 @@ async function CarMarketplaceContent({ params }: PageProps) {
       <SectionBannerCta
         title={tDealerCta("title")}
         description={tDealerCta("description")}
-        buttonLabel={tDealerCta("buttonLabel")}
-        href={`/${locale}/list-your-rental`}
+        // buttonLabel={tDealerCta("buttonLabel")}
+        // href={`/${locale}/list-your-rental`}
       />
       <LandingFaqSection />
     </>
@@ -106,26 +106,26 @@ async function MarketplaceBenefitsSection() {
   ];
 
   return (
-    <section className="w-full bg-background-primary pt-[var(--spacing-space-40)] pb-[var(--spacing-space-40)] lg:pb-[var(--spacing-space-80)]">
+    <section className="w-full bg-background-primary pt-(--spacing-space-40) pb-(--spacing-space-40) lg:pb-(--spacing-space-80)">
       <LayoutWrapper>
-        <div className="flex w-full flex-col items-center gap-[var(--spacing-space-40)] lg:gap-[60px]">
-          <h2 className="mx-auto w-full max-w-[1280px] text-center text-[length:var(--text-h1)] leading-[1.16] font-semibold tracking-[-0.02em] text-text-primary md:text-[length:var(--text-title)] lg:text-[3rem]">
+        <div className="flex w-full flex-col items-center gap-(--spacing-space-40) lg:gap-15">
+          <h2 className="mx-auto w-full max-w-7xl text-center text-(length:--text-h1) leading-[1.16] font-semibold tracking-[-0.02em] text-text-primary md:text-(length:--text-title) lg:text-[3rem]">
             {t("title")}
           </h2>
 
-          <div className="mx-auto grid w-full max-w-[1158px] grid-cols-1 gap-[var(--spacing-space-40)] md:grid-cols-2 lg:grid-cols-3">
+          <div className="mx-auto grid w-full max-w-289.5 grid-cols-1 gap-(--spacing-space-40) md:grid-cols-2 lg:grid-cols-3">
             {features.map(({ id, Icon, title, description }) => (
               <article
                 key={id}
-                className="flex w-full flex-col items-start gap-[var(--spacing-space-20)]"
+                className="flex w-full flex-col items-start gap-(--spacing-space-20)"
               >
-                <Icon className="h-[52px] w-[52px] shrink-0 text-primary" />
+                <Icon className="h-13 w-13 shrink-0 text-primary" />
 
-                <div className="flex w-full flex-col items-start gap-[var(--spacing-space-8)] text-start">
-                  <h3 className="w-full text-[length:var(--text-h5)] leading-[1.26] font-semibold tracking-[-0.02em] text-text-primary">
+                <div className="flex w-full flex-col items-start gap-(--spacing-space-8) text-start">
+                  <h3 className="w-full text-(length:--text-h5) leading-[1.26] font-semibold tracking-[-0.02em] text-text-primary">
                     {title}
                   </h3>
-                  <p className="w-full text-[length:var(--text-body)] leading-[var(--text-body--line-height)] font-normal text-text-secondary">
+                  <p className="w-full text-(length:--text-body) leading-(--text-body--line-height) font-normal text-text-secondary">
                     {description}
                   </p>
                 </div>

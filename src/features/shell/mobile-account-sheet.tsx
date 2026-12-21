@@ -18,7 +18,8 @@ import { getCountry } from "@/domain/geo/markets";
 import { cityRentPath } from "@/domain/routing/rent-paths";
 import LayoutWrapper from "@/components/layout/LayoutWrapper";
 import { Button } from "@/components/ui/button";
-import { InputField } from "@/components/ui/input";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import {
   Sheet,
   SheetClose,
@@ -30,7 +31,8 @@ import { setDisplayCurrency } from "@/features/preferences/set-currency";
 import { setPreferredMarket } from "@/features/preferences/set-market";
 import { CurrencySwitcher } from "@/features/shell/currency-switcher";
 import { LocaleSwitcher } from "@/features/shell/locale-switcher";
-import type { MarketGroup } from "@/features/shell/market-switcher";
+import type { MarketGroup } from "@/features/shell/market-group";
+import { SiteLogo } from "@/features/shell/site-logo";
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
 
 type ActiveMarket = {
@@ -48,8 +50,8 @@ const OVERLAY_CLASS =
 const ROW_CLASS =
   "flex min-h-[57px] w-full items-center justify-between border-b border-border-subtle text-start text-body-large font-medium leading-[1.4] text-text-primary transition-colors hover:bg-primary/10 hover:text-primary";
 
-const BRAND_CLASS =
-  "flex items-center text-[length:clamp(28px,3.5vw+14px,36px)] font-semibold leading-[1.2] tracking-[-0.02em] text-text-primary no-underline";
+const SIGN_IN_ICON_CLASS =
+  "size-9 brightness-0 md:group-data-[transparent=true]:invert md:group-data-[transparent=true]:in-data-[mega-menu-open=true]:invert-0 group-data-[hero-tone=dark]:invert group-data-[hero-tone=dark]:in-data-[mega-menu-open=true]:invert-0";
 
 function capitalOf(country: MarketGroup) {
   const slug = getCountry(country.code)?.capital;
@@ -74,12 +76,11 @@ export function MobileAccountSheet({
   const [open, setOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [regionOpen, setRegionOpen] = useState(false);
-  const [draftLocale, setDraftLocale] = useState(locale);
-  const [draftCurrency, setDraftCurrency] = useState(currency);
+  const [draftLocale, setDraftLocale] = useState<AppLocale>(locale);
+  const [draftCurrency, setDraftCurrency] = useState<CurrencyCode>(currency);
   const [draftRegion, setDraftRegion] = useState({
     country: active?.country ?? "",
     city: active?.city ?? "",
-    placeName: active?.placeName ?? t("chooseCity"),
   });
   const [pending, startTransition] = useTransition();
 
@@ -96,7 +97,7 @@ export function MobileAccountSheet({
       : null;
   const regionLabel =
     groups.find((country) => country.code === draftRegion.country)?.name ??
-    draftRegion.placeName;
+    t("chooseCity");
 
   useEffect(() => {
     if (!regionOpen) {
@@ -113,7 +114,6 @@ export function MobileAccountSheet({
     setDraftRegion({
       country: active?.country ?? "",
       city: active?.city ?? "",
-      placeName: active?.placeName ?? t("chooseCity"),
     });
     setRegionOpen(false);
     setSettingsOpen(true);
@@ -122,6 +122,11 @@ export function MobileAccountSheet({
   function closeSheet() {
     setOpen(false);
     setSettingsOpen(false);
+    setRegionOpen(false);
+  }
+
+  function chooseRegion(country: string, city: string) {
+    setDraftRegion({ country, city });
     setRegionOpen(false);
   }
 
@@ -181,7 +186,7 @@ export function MobileAccountSheet({
             alt=""
             width={36}
             height={36}
-            className="size-9 md:brightness-0 md:invert group-data-[transparent=false]:md:brightness-100 group-data-[transparent=false]:md:invert-0"
+            className={SIGN_IN_ICON_CLASS}
           />
         </Button>
       </SheetTrigger>
@@ -204,11 +209,11 @@ export function MobileAccountSheet({
                   href="/"
                   prefetch={false}
                   dir="ltr"
-                  className={BRAND_CLASS}
+                  aria-label="RutaRent"
+                  className="flex items-center"
                   onClick={closeSheet}
                 >
-                  <span>Ruta</span>
-                  <span className="text-primary">Rent</span>
+                  <SiteLogo variant="light" />
                 </Link>
                 <SheetClose asChild>
                   <button
@@ -345,33 +350,37 @@ export function MobileAccountSheet({
                 <LayoutWrapper className="mt-auto shrink-0 pt-4 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
                   <div className="flex flex-col gap-4">
                     <div className="relative">
-                      <InputField
+                      <Input
                         id={regionInputId}
-                        label={t("region")}
                         type="text"
                         readOnly
                         role="combobox"
                         aria-expanded={regionOpen}
+                        aria-label={t("region")}
                         value={regionLabel}
-                        onClick={() => setRegionOpen((open) => !open)}
+                        onClick={() => setRegionOpen((current) => !current)}
                         onKeyDown={(event) => {
                           if (event.key === "Enter" || event.key === " ") {
                             event.preventDefault();
-                            setRegionOpen((open) => !open);
+                            setRegionOpen((current) => !current);
                           }
                         }}
-                        className={`cursor-pointer ${
+                        className={`cursor-pointer pe-9 pt-3.75 pb-2.75 text-sm ${
                           regionOpen
                             ? "relative z-30 border-primary ring-1 ring-primary"
                             : "relative z-10"
                         }`}
-                        endAdornment={
-                          <ChevronDownIcon
-                            className={`pointer-events-none size-4 text-text-secondary transition-transform duration-200 ${
-                              regionOpen ? "rotate-180 text-primary" : ""
-                            }`}
-                          />
-                        }
+                      />
+                      <Label
+                        htmlFor={regionInputId}
+                        className="pointer-events-none absolute -top-2.5 inset-s-3 z-30 bg-background-primary px-1.5 text-xs font-medium text-text-secondary"
+                      >
+                        {t("region")}
+                      </Label>
+                      <ChevronDownIcon
+                        className={`pointer-events-none absolute inset-e-3 top-[calc(50%+2px)] z-30 size-4 -translate-y-1/2 text-text-secondary transition-transform duration-200 ${
+                          regionOpen ? "rotate-180 text-primary" : ""
+                        }`}
                       />
                       {regionOpen ? (
                         <>
@@ -379,10 +388,7 @@ export function MobileAccountSheet({
                             className="fixed inset-0 z-40"
                             onClick={() => setRegionOpen(false)}
                           />
-                          <div
-                            onClick={(event) => event.stopPropagation()}
-                            className="absolute inset-s-0 bottom-[calc(100%+14px)] z-50 max-h-56 w-full overflow-y-auto rounded-xl border border-border-default bg-white p-2 shadow-2xl dark:bg-background-primary"
-                          >
+                          <div className="absolute inset-s-0 bottom-[calc(100%+14px)] z-50 max-h-56 w-full overflow-y-auto rounded-xl border border-border-default bg-white p-2 shadow-2xl dark:bg-background-primary">
                             {groups.map((country) => (
                               <section
                                 key={country.code}
@@ -391,18 +397,12 @@ export function MobileAccountSheet({
                                 <button
                                   type="button"
                                   className="flex w-full cursor-pointer rounded-md px-2 py-1.5 text-start text-sm font-semibold text-text-primary transition-colors hover:bg-primary/10 hover:text-primary"
-                                  onClick={(event) => {
-                                    event.stopPropagation();
+                                  onClick={() => {
                                     const capital = capitalOf(country);
                                     if (!capital) {
                                       return;
                                     }
-                                    setDraftRegion({
-                                      country: country.code,
-                                      city: capital.slug,
-                                      placeName: country.name,
-                                    });
-                                    setRegionOpen(false);
+                                    chooseRegion(country.code, capital.slug);
                                   }}
                                 >
                                   {country.name}
@@ -430,14 +430,8 @@ export function MobileAccountSheet({
                                             ? "bg-primary/10 font-semibold text-primary"
                                             : "text-text-secondary"
                                         }`}
-                                        onClick={(event) => {
-                                          event.stopPropagation();
-                                          setDraftRegion({
-                                            country: country.code,
-                                            city: city.slug,
-                                            placeName: country.name,
-                                          });
-                                          setRegionOpen(false);
+                                        onClick={() => {
+                                          chooseRegion(country.code, city.slug);
                                         }}
                                       >
                                         {city.name}
