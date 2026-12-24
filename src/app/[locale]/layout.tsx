@@ -7,6 +7,7 @@ import { getMessages, setRequestLocale } from "next-intl/server";
 import { NextIntlClientProvider } from "next-intl";
 
 import { isLocale, textDirection } from "@/domain/geo/locales";
+import { ListingNavLoaderHost } from "@/features/catalog/listing-nav-loader-host";
 import { DocumentLocale } from "@/features/seo/document-locale";
 import { GoogleTagManager } from "@/features/seo/google-tag-manager";
 import { routing } from "@/i18n/routing";
@@ -91,6 +92,7 @@ async function LocaleDocument({
     <NextIntlClientProvider locale={locale} messages={messages}>
       <DocumentLocale locale={locale} direction={direction} />
       <GoogleTagManager id={serverEnv.NEXT_PUBLIC_GTM_ID} />
+      <ListingNavLoaderHost />
       {children}
     </NextIntlClientProvider>
   );

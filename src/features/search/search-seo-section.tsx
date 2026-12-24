@@ -7,10 +7,13 @@ import {
   type FaqItem,
 } from "@/components/faqs/Landing-Section-faqs-client";
 import { JsonLd } from "@/server/seo/JsonLd";
+import type { CurrencyCode } from "@/domain/currency/currencies";
+import { convertMinor, formatMoney } from "@/domain/currency/format";
 import { isLocale } from "@/domain/geo/locales";
 import { getMarket } from "@/domain/geo/markets";
 import { catalogPath, cityRentPath } from "@/domain/routing/rent-paths";
 import { Link } from "@/i18n/navigation";
+import { getDisplayCurrency } from "@/server/preferences/currency";
 import { faqJsonLd } from "@/server/seo/metadata";
 
 const FAQ_KEYS = ["q1", "q2", "q3", "q4", "q5", "q6"] as const;
@@ -59,8 +62,16 @@ const OTHER_EMIRATES = [
   { key: "ummAlQuwain", city: null },
 ] as const;
 
-function formatUsd(amount: number) {
-  return `$${amount.toLocaleString("en-US")}`;
+function formatGuidePrice(
+  amountUsd: number,
+  displayCurrency: CurrencyCode,
+  locale: string,
+) {
+  return formatMoney(
+    convertMinor(Math.round(amountUsd * 100), "USD", displayCurrency),
+    displayCurrency,
+    locale,
+  );
 }
 
 function LinkOrText({
@@ -90,13 +101,16 @@ function LinkOrText({
 export async function SearchSeoSection({
   city,
   cityName,
+  fallbackCurrency,
 }: {
   city: string;
   cityName: string;
+  fallbackCurrency: CurrencyCode;
 }) {
-  const [locale, t] = await Promise.all([
+  const [locale, t, displayCurrency] = await Promise.all([
     getLocale(),
     getTranslations("SearchSeo"),
+    getDisplayCurrency(fallbackCurrency),
   ]);
 
   const faqs: FaqItem[] = FAQ_KEYS.map((key) => ({
@@ -225,13 +239,13 @@ export async function SearchSeoSection({
                       {row.model}
                     </td>
                     <td className="px-4 py-3.5 text-end tabular-nums md:px-5">
-                      {formatUsd(row.daily)}
+                      {formatGuidePrice(row.daily, displayCurrency, locale)}
                     </td>
                     <td className="px-4 py-3.5 text-end tabular-nums md:px-5">
-                      {formatUsd(row.weekly)}
+                      {formatGuidePrice(row.weekly, displayCurrency, locale)}
                     </td>
                     <td className="px-4 py-3.5 text-end tabular-nums md:px-5">
-                      {formatUsd(row.monthly)}
+                      {formatGuidePrice(row.monthly, displayCurrency, locale)}
                     </td>
                   </tr>
                 ))}
@@ -242,18 +256,18 @@ export async function SearchSeoSection({
 
         {/* Editorial — full content width on desktop */}
         <article className="w-full max-w-none text-start">
-          <h2 className="text-[24px] font-semibold leading-[1.25] tracking-[-0.02em] text-text-primary lg:text-[32px] lg:leading-[1.2]">
+          <h2 className="text-[24px] font-semibold leading-tight tracking-[-0.02em] text-text-primary lg:text-[32px] lg:leading-[1.2]">
             {articleTitle}
           </h2>
-          <p className="mt-4 text-sm font-normal leading-[1.5] text-text-secondary lg:mt-5 lg:text-base">
+          <p className="mt-4 text-sm font-normal leading-normal text-text-secondary lg:mt-5 lg:text-base">
             {articleIntro}
           </p>
           {sections.map((section) => (
             <div key={section.heading} className="mt-8 lg:mt-10">
-              <h3 className="text-lg font-semibold leading-[1.3] text-text-primary lg:text-[24px] lg:leading-[1.25]">
+              <h3 className="text-lg font-semibold leading-[1.3] text-text-primary lg:text-[24px] lg:leading-tight">
                 {section.heading}
               </h3>
-              <p className="mt-3 text-sm font-normal leading-[1.5] text-text-secondary lg:mt-4 lg:text-base">
+              <p className="mt-3 text-sm font-normal leading-normal text-text-secondary lg:mt-4 lg:text-base">
                 {section.body}
               </p>
             </div>
@@ -281,7 +295,7 @@ export async function SearchSeoSection({
                   <h3 className="text-base font-semibold text-text-primary">
                     {column.title}
                   </h3>
-                  <ul className="flex flex-col gap-2 text-sm font-medium leading-[1.5] text-text-secondary">
+                  <ul className="flex flex-col gap-2 text-sm font-medium leading-normal text-text-secondary">
                     {column.items.map((item) => (
                       <li key={item.key}>
                         <LinkOrText href={item.href}>{item.label}</LinkOrText>

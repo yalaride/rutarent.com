@@ -56,7 +56,7 @@ export async function SearchScreen({
     <div className="min-h-screen bg-background-primary">
       <JsonLd data={breadcrumbJsonLd(locale, breadcrumbItems)} />
 
-      {/* 1. Full-Bleed Dark Search & Filter Bar — Figma 7100:23310 */}
+      {/* 1. Full-Bleed Dark Search & Filter Bar — Figma 7464:12686 / compact 7443:14055 */}
       <SearchToolbar
         country={market.country}
         city={market.city}
@@ -118,7 +118,11 @@ export async function SearchScreen({
       </LayoutWrapper>
 
       {/* Static SEO + FAQ — Figma 6877:11728 (search page only) */}
-      <SearchSeoSection city={market.city} cityName={cityName} />
+      <SearchSeoSection
+        city={market.city}
+        cityName={cityName}
+        fallbackCurrency={market.currency}
+      />
     </div>
   );
 }

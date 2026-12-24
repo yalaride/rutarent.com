@@ -6,8 +6,9 @@ import { MapPin, Star, Crown } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Badge } from "@/components/ui/badge";
 
-import { Link } from "@/i18n/navigation";
 import { Button } from "@/components/ui/button";
+import { showListingNavLoader } from "@/features/catalog/listing-nav-loader";
+import { Link, useRouter } from "@/i18n/navigation";
 import {
   HeartIcon,
   ChevronLeftIcon,
@@ -98,6 +99,7 @@ export function ListingCard({
   hideFooter?: boolean;
 }) {
   const t = useTranslations("Listings");
+  const router = useRouter();
   const [currentImageIndex, setCurrentImageIndex] = React.useState(0);
   const [isLiked, setIsLiked] = React.useState(false);
 
@@ -133,6 +135,18 @@ export function ListingCard({
     setIsLiked(toggleWishlistId(listing.id));
   };
 
+  const handleOpenListing = (event: React.MouseEvent<HTMLAnchorElement>) => {
+    if (event.defaultPrevented || event.button !== 0) return;
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    // Paint the global skeleton immediately — before the listing route mounts.
+    showListingNavLoader();
+    const href = listing.href;
+    requestAnimationFrame(() => {
+      router.push(href);
+    });
+  };
+
   const dailyUnit = formatUnit(listing.perDayLabel, "day");
   const monthlyUnit = formatUnit(listing.perMonthLabel, "mon");
   const viewOfferLabel = listing.viewOfferLabel || "View Offer";
@@ -158,7 +172,11 @@ export function ListingCard({
     >
       {/* 1. IMAGE CONTAINER */}
       <div className="group/image relative h-50 w-full shrink-0 overflow-hidden bg-background-secondary">
-        <Link href={listing.href} className="relative block size-full">
+        <Link
+          href={listing.href}
+          onClick={handleOpenListing}
+          className="relative block size-full"
+        >
           <Image
             src={images[currentImageIndex]}
             alt={listing.title}
@@ -245,7 +263,11 @@ export function ListingCard({
 
       {/* 2. CONTENT CONTAINER */}
       <div className="flex flex-1 flex-col justify-between gap-2.5 px-4 py-0">
-        <Link href={listing.href} className="group/title block w-full">
+        <Link
+          href={listing.href}
+          onClick={handleOpenListing}
+          className="group/title block w-full"
+        >
           <h3 className="truncate font-sans text-[18px] font-medium leading-[140%] tracking-normal text-text-primary transition-colors group-hover/title:text-primary">
             {listing.title}
           </h3>
@@ -454,7 +476,11 @@ export function ListingCard({
       <article className="@container group hidden min-h-60.5 flex-row items-stretch gap-4 rounded-(--radius-24) border border-border-default bg-background-primary p-(--spacing-space-16) shadow-small transition-shadow duration-200 hover:shadow-medium lg:flex xl:gap-(--spacing-space-20)">
         {/* Left Image Carousel */}
         <div className="group/image relative min-h-52 w-57 shrink-0 overflow-hidden rounded-(--radius-16) bg-background-secondary xl:w-67 2xl:w-81">
-          <Link href={listing.href} className="relative block size-full">
+          <Link
+            href={listing.href}
+            onClick={handleOpenListing}
+            className="relative block size-full"
+          >
             <Image
               src={images[currentImageIndex]}
               alt={listing.title}
@@ -536,6 +562,7 @@ export function ListingCard({
             <div className="min-w-0 flex-1">
               <Link
                 href={listing.href}
+                onClick={handleOpenListing}
                 className="block truncate text-xl font-semibold leading-[1.26] tracking-[-0.02em] text-text-primary transition-colors hover:text-primary 2xl:text-2xl"
               >
                 {listing.title}

@@ -6,6 +6,7 @@ import type { AppLocale } from "@/domain/geo/locales";
 import { getCountry, localize, type Market } from "@/domain/geo/markets";
 import { countryHubPath } from "@/domain/routing/country-paths";
 import { cityRentPath } from "@/domain/routing/rent-paths";
+import LayoutWrapper from "@/components/layout/LayoutWrapper";
 import { MarketHomeHero } from "@/components/landing-hero/market-home-hero";
 import { ListingSection } from "@/features/catalog/listing-section";
 import { ListingSkeleton } from "@/features/catalog/listing-skeleton";
@@ -91,7 +92,13 @@ export async function MarketHome({
         <BrowseCarsSection city={market.city} />
       </section>
 
-      <Suspense fallback={<ListingSkeleton />}>
+      <Suspense
+        fallback={
+          <LayoutWrapper className="mt-6 md:mt-10">
+            <ListingSkeleton />
+          </LayoutWrapper>
+        }
+      >
         <ListingSection
           includeSchema
           market={market}

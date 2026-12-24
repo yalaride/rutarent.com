@@ -39,6 +39,14 @@ const VARIANT_STYLES = {
     input:
       "h-full min-w-0 flex-1 bg-transparent font-sans text-[16px] font-medium leading-[1.5] tracking-normal text-text-inverse placeholder:text-text-inverse/55 focus:outline-none",
   },
+  compact: {
+    form: "w-full shrink-0",
+    container:
+      "relative flex h-10 w-full items-center gap-[var(--spacing-space-10)] rounded-[var(--radius-999)] border border-text-inverse/40 bg-transparent py-[var(--spacing-space-8)] pe-[var(--spacing-space-16)] ps-[var(--spacing-space-16)] transition-colors focus-within:border-text-inverse focus-within:bg-text-inverse/10",
+    icon: "pointer-events-none size-4 shrink-0 text-text-inverse/70",
+    input:
+      "h-full min-w-0 flex-1 bg-transparent font-sans text-[14px] font-medium leading-[1.5] tracking-normal text-text-inverse placeholder:text-text-inverse/55 focus:outline-none",
+  },
 } as const;
 
 function buildBasePathUrl(
@@ -76,7 +84,7 @@ export function SearchPanel({
   country: string;
   city: string;
   initialQuery?: string;
-  variant?: "hero" | "toolbar";
+  variant?: "hero" | "toolbar" | "compact";
   placeholder?: string;
   currentQuery?: Partial<VehicleSearchQuery>;
   basePath?: string;
@@ -96,7 +104,7 @@ export function SearchPanel({
 
   const trimmed = query.trim();
   const showingPopular = trimmed.length < 2;
-  const isToolbar = variant === "toolbar";
+  const isToolbar = variant === "toolbar" || variant === "compact";
   const styles = VARIANT_STYLES[variant];
 
   const resolvedPlaceholder =

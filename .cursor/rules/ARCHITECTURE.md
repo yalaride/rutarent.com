@@ -4,7 +4,7 @@ RutaRent web is the public marketplace frontend. NestJS is a separate service an
 
 ## Stack
 
-- Next.js App Router (Cache Components / Partial Prefetching)
+- Next.js App Router
 - React Server Components by default
 - next-intl for locale routing and messages
 - Zod contracts at the I/O boundary
@@ -29,7 +29,8 @@ Do not import the fixture fleet into a Client Component. Prices, search, and sug
 ## Rendering
 
 - Market pages prerender from `generateStaticParams`.
-- Display currency is a cookie → prices render inside `<Suspense>`; the rest can stay static.
+- Display currency is a cookie → prices render inside `<Suspense>`.
+- Cache Components and Partial Prefetching are off, so client navigation unmounts the previous page.
 - Search query strings are request data → render inside `<Suspense>` on the search page.
 
 ## Out of scope for this app

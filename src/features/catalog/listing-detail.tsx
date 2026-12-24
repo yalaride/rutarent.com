@@ -5,9 +5,10 @@ import { getTranslations } from "next-intl/server";
 
 import { DealerOpeningHours } from "@/components/car-detail/dealer-opening-hours";
 import { ListingContactActions } from "@/components/contact-button/ListingContactActions";
-import { ListingDealerDrawer } from "@/components/car-detail/ListingDealerDrawer";
 import { ListingDesktopGallery } from "@/components/car-detail/ListingDesktopGallery";
 import { ListingDocumentsCard } from "@/components/car-detail/ListingDocumentsCard";
+import { ListingPaymentMethodsCard } from "@/components/car-detail/ListingPaymentMethodsCard";
+import { ListingRentalProviderCard } from "@/components/car-detail/ListingRentalProviderCard";
 import {
   ListingFeaturesCard,
   type FeatureCategoryData,
@@ -37,8 +38,12 @@ import { convertMinor, formatMoney } from "@/domain/currency/format";
 import type { AppLocale } from "@/domain/geo/locales";
 import { localize, type Market } from "@/domain/geo/markets";
 import { catalogPath, listingPath } from "@/domain/routing/rent-paths";
+import { HideListingNavLoader } from "@/features/catalog/hide-listing-nav-loader";
+import {
+  ListingFaqSkeleton,
+  ListingRecommendedSkeleton,
+} from "@/features/catalog/listing-detail-skeleton";
 import { ListingSection } from "@/features/catalog/listing-section";
-import { ListingSkeleton } from "@/features/catalog/listing-skeleton";
 import { Link } from "@/i18n/navigation";
 import { slugify } from "@/lib/slugify";
 import { getDisplayCurrency } from "@/server/preferences/currency";
@@ -124,11 +129,10 @@ export async function ListingDetail({
   locale: AppLocale;
   listing: VehicleListing;
 }) {
-  const [t, body, currency, pm] = await Promise.all([
+  const [t, body, currency] = await Promise.all([
     getTranslations("Listings"),
     getTranslations("BodyTypes"),
     getDisplayCurrency(market.currency),
-    getTranslations("paymentModes"),
   ]);
 
   const tf = (key: string, fallback: string) =>
@@ -156,6 +160,7 @@ export async function ListingDetail({
   const kmUnit = tf("kmUnit", "km");
 
   const cityName = localize(market.cityNames, locale);
+  const countryName = localize(market.countryNames, locale);
   const fullTitle = [listing.make, listing.model, details.year, details.trim]
     .filter(Boolean)
     .join(" ");
@@ -517,11 +522,14 @@ export async function ListingDetail({
 
   const dealerLocationLabel = details.locationLabel?.trim() || cityName;
 
-  const compactDrawerLocation =
+  const providerLocation =
     details.locationLabel?.trim() ||
-    (t.has("fallbackDealerCityCountry")
-      ? t("fallbackDealerCityCountry", { city: cityName })
-      : `${cityName}, Pakistan`);
+    (t.has("rentalProviderLocationValue")
+      ? t("rentalProviderLocationValue", {
+          city: cityName,
+          country: countryName,
+        })
+      : `${cityName}, ${countryName}`);
 
   const carFleetFallback =
     details.carFleet && details.carFleet.length > 0
@@ -535,10 +543,15 @@ export async function ListingDetail({
           tf("fallbackFleetSupercar", "Supercar"),
         ];
 
-  const listedInFallback =
+  const listedInValue =
     details.listedIn && details.listedIn.length > 0
-      ? details.listedIn
-      : [tf("fallbackListedIn1", "Sports Car Rentals in Model Town")];
+      ? details.listedIn.join(", ")
+      : t.has("rentalProviderListedInValue")
+        ? t("rentalProviderListedInValue", {
+            company: listing.supplier,
+            city: cityName,
+          })
+        : `${listing.supplier} in ${cityName}`;
 
   const paymentModesFallback =
     details.paymentModes && details.paymentModes.length > 0
@@ -609,6 +622,7 @@ export async function ListingDetail({
 
   return (
     <article className="w-full">
+      <HideListingNavLoader key={listing.id} />
       <JsonLd
         data={breadcrumbJsonLd(locale, [
           { name: homeLabel, path: "/" },
@@ -631,9 +645,9 @@ export async function ListingDetail({
 
       {/* Breadcrumb Bar */}
       <div className="w-full bg-background-primary">
-        <LayoutWrapper className="flex min-h-12 items-center py-3 md:min-h-16 md:py-[var(--spacing-space-20)]">
+        <LayoutWrapper className="flex min-h-12 items-center py-3 md:min-h-16 md:py-(--spacing-space-20)">
           <nav aria-label={breadcrumbLabel} className="w-full">
-            <ol className="flex flex-nowrap items-center gap-[var(--spacing-space-6)] overflow-x-auto whitespace-nowrap [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:flex-wrap">
+            <ol className="flex flex-nowrap items-center gap-(--spacing-space-6) overflow-x-auto whitespace-nowrap scrollbar-none [&::-webkit-scrollbar]:hidden md:flex-wrap">
               <li className="inline-flex shrink-0 items-center">
                 <Link href="/" className={breadcrumbLinkClass}>
                   {homeLabel}
@@ -682,7 +696,7 @@ export async function ListingDetail({
               <li className="inline-flex shrink-0 items-center">
                 <span
                   aria-current="page"
-                  className="inline-flex items-center text-[14px] font-medium leading-[1.5] tracking-normal text-text-primary no-underline md:text-[16px]"
+                  className="inline-flex items-center text-[14px] font-medium leading-normal tracking-normal text-text-primary no-underline md:text-[16px]"
                 >
                   {fullTitle}
                 </span>
@@ -692,7 +706,7 @@ export async function ListingDetail({
         </LayoutWrapper>
       </div>
 
-      <LayoutWrapper className="pb-24 sm:pb-[var(--spacing-space-20)]">
+      <LayoutWrapper className="pb-24 sm:pb-(--spacing-space-20)">
         {/* Mobile & Tablet Gallery (< lg) */}
         <ListingMobileGallery
           images={galleryImages}
@@ -717,15 +731,15 @@ export async function ListingDetail({
         {/* Main Responsive Layout */}
         <div className="mt-6 grid grid-cols-1 gap-6 lg:mt-8 lg:grid-cols-[minmax(0,1fr)_360px] xl:grid-cols-[minmax(0,1fr)_411px]">
           {/* Left Column Group */}
-          <div className="contents lg:flex lg:flex-col lg:gap-[var(--spacing-space-20)]">
+          <div className="contents lg:flex lg:flex-col lg:gap-(--spacing-space-20)">
             {/* 1. Title + Location + Last Updated + Action Buttons */}
-            <header className="order-1 flex flex-col gap-[var(--spacing-space-12)] sm:gap-[var(--spacing-space-16)]">
+            <header className="order-1 flex flex-col gap-(--spacing-space-12) sm:gap-(--spacing-space-16)">
               <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
                 <h1 className="text-[20px] font-medium leading-[1.3] tracking-tight text-text-primary sm:text-[24px] lg:text-[32px] lg:leading-[1.35]">
                   {headingTitle}
                 </h1>
 
-                <div className="flex shrink-0 items-center gap-[var(--spacing-space-8)]">
+                <div className="flex shrink-0 items-center gap-(--spacing-space-8)">
                   <Button variant="outline" size="icon" aria-label={shareLabel}>
                     <ShareIcon />
                   </Button>
@@ -741,12 +755,12 @@ export async function ListingDetail({
                 </div>
               </div>
 
-              <div className="flex flex-col gap-[var(--spacing-space-4)] text-[14px] font-normal leading-[1.5] tracking-normal text-text-secondary sm:text-[16px]">
-                <p className="flex items-center gap-[var(--spacing-space-6)]">
+              <div className="flex flex-col gap-(--spacing-space-4) text-[14px] font-normal leading-normal tracking-normal text-text-secondary sm:text-[16px]">
+                <p className="flex items-center gap-(--spacing-space-6)">
                   <MapPin className="size-4 shrink-0" />
                   <span>{dealerLocationLabel}</span>
                 </p>
-                <p className="flex items-center gap-[var(--spacing-space-6)]">
+                <p className="flex items-center gap-(--spacing-space-6)">
                   <Clock className="size-4 shrink-0" />
                   <span>
                     {details.updatedAtLabel ??
@@ -784,7 +798,7 @@ export async function ListingDetail({
             </div>
 
             {/* 3. Overview Card */}
-            <section className="order-4 flex flex-col gap-[var(--spacing-space-16)] rounded-[var(--radius-24)] border border-border-default bg-background-primary p-4 sm:gap-[var(--spacing-space-20)] sm:p-8">
+            <section className="order-4 flex flex-col gap-(--spacing-space-16) rounded-(--radius-24) border border-border-default bg-background-primary p-4 sm:gap-(--spacing-space-20) sm:p-8">
               <h2 className="text-[20px] font-semibold leading-[1.26] tracking-[-0.02em] text-text-primary sm:text-[24px]">
                 {overviewTitle}
               </h2>
@@ -793,12 +807,12 @@ export async function ListingDetail({
                 {overviewRows.map((row) => (
                   <div
                     key={row.label}
-                    className="flex min-h-[52px] items-center justify-between gap-[var(--spacing-space-6)] border-b border-border-subtle py-[var(--spacing-space-12)] last:border-b-0 sm:min-h-[56px] sm:py-[var(--spacing-space-16)] lg:[&:nth-last-child(-n+2)]:border-b-0"
+                    className="flex min-h-13 items-center justify-between gap-(--spacing-space-6) border-b border-border-subtle py-(--spacing-space-12) last:border-b-0 sm:min-h-14 sm:py-(--spacing-space-16) lg:nth-last-[-n+2]:border-b-0"
                   >
-                    <dt className="text-[14px] font-normal leading-[1.5] text-text-secondary sm:text-[15px]">
+                    <dt className="text-[14px] font-normal leading-normal text-text-secondary sm:text-[15px]">
                       {row.label}
                     </dt>
-                    <dd className="text-end text-[14px] font-medium leading-[1.5] text-text-primary sm:text-[15px]">
+                    <dd className="text-end text-[14px] font-medium leading-normal text-text-primary sm:text-[15px]">
                       {row.value}
                     </dd>
                   </div>
@@ -872,24 +886,107 @@ export async function ListingDetail({
                 )}
               />
             </div>
+
+            {/* 6. Rental Provider */}
+            <div className="order-7">
+              <ListingRentalProviderCard
+                title={tf("rentalProviderTitle", "Rental Provider")}
+                subtitle={tf(
+                  "rentalProviderSubtitle",
+                  "Get to know the company offering this vehicle.",
+                )}
+                viewAllCarsLabel={tf(
+                  "rentalProviderViewAllCars",
+                  "View All Cars by this Dealer",
+                )}
+                viewMoreDetailLabel={tf("viewMoreDetail", "View more detail")}
+                locationLabel={tf("rentalProviderLocation", "Location")}
+                listedInLabel={tf("rentalProviderListedIn", "Listed in")}
+                fleetCategoriesLabel={tf("fleetCategories", "Fleet categories")}
+                locationValue={providerLocation}
+                listedInValue={listedInValue}
+                fleetCategories={carFleetFallback}
+                dealerHref={dealerHref}
+                mapsSearchUrl={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+                  `${listing.supplier} ${providerLocation}`,
+                )}`}
+                mapPreviewImage={details.mapPreviewImage}
+              />
+            </div>
+
+            {/* 7. Payment Methods */}
+            <div className="order-8">
+              <ListingPaymentMethodsCard
+                title={tf("paymentMethodsTitle", "Payment Methods")}
+                subtitle={tf(
+                  "paymentMethodsSubtitle",
+                  "Available options may vary by rental provider. Confirm before you book.",
+                )}
+                paymentModes={paymentModesFallback}
+                methods={{
+                  credit: {
+                    title: tf("paymentMethodsCreditTitle", "Credit Card"),
+                    description: tf(
+                      "paymentMethodsCreditDescription",
+                      "Apple Pay and Samsung Pay may also be available.",
+                    ),
+                  },
+                  debit: {
+                    title: tf("paymentMethodsDebitTitle", "Debit Card"),
+                    description: tf(
+                      "paymentMethodsDebitDescription",
+                      "Apple Pay and Samsung Pay may also be available.",
+                    ),
+                  },
+                  cash: {
+                    title: tf("paymentMethodsCashTitle", "Cash"),
+                    description: tf(
+                      "paymentMethodsCashDescription",
+                      "Paid directly at pickup or delivery.",
+                    ),
+                  },
+                  crypto: {
+                    title: tf("paymentMethodsCryptoTitle", "Crypto"),
+                    description: tf(
+                      "paymentMethodsCryptoDescription",
+                      "Supported cryptocurrencies only.",
+                    ),
+                  },
+                }}
+                depositsTitle={tf(
+                  "paymentDepositsTitle",
+                  "Deposits and refunds",
+                )}
+                depositsPreferred={tf(
+                  "paymentDepositsPreferred",
+                  "Credit card pre-authorization is preferred for deposits. It releases automatically and may offer bank protection in case of disputes.",
+                )}
+                depositsRefunds={tf(
+                  "paymentDepositsRefunds",
+                  "Refunds to a debit card, cash or bank transfer take longer, require manual processing and may incur transfer and currency conversion fees. Check with your provider in advance.",
+                )}
+              />
+            </div>
           </div>
 
           {/* Dealer Info & Contact Card */}
-          <aside className="order-3 flex h-fit w-full flex-col gap-[var(--spacing-space-16)] rounded-[var(--radius-24)] border border-border-default bg-background-primary p-4 sm:gap-[var(--spacing-space-20)] sm:p-[var(--spacing-space-24)] lg:sticky lg:top-28 lg:col-start-2 lg:row-start-1 lg:order-none">
+          <aside className="order-3 flex h-fit w-full flex-col rounded-(--radius-24) border border-border-default bg-background-primary p-4 sm:p-(--spacing-space-24) lg:sticky lg:top-6 lg:col-start-2 lg:row-start-1 lg:order-0">
             {/* Dealer Header */}
-            <div className="flex items-center gap-[var(--spacing-space-12)]">
-              <div className="relative flex size-[52px] shrink-0 items-center justify-center overflow-hidden rounded-full border border-border-default bg-background-secondary text-sm font-semibold text-text-primary">
-                {details.supplierLogo ? (
-                  <Image
-                    src={details.supplierLogo}
-                    alt={listing.supplier}
-                    fill
-                    sizes="52px"
-                    className="object-cover"
-                  />
-                ) : (
-                  <span>{listing.supplier.slice(0, 2).toUpperCase()}</span>
-                )}
+            <div className="flex items-center gap-(--spacing-space-12)">
+              <div className="flex size-12 shrink-0 items-center justify-center rounded-full border border-border-default bg-background-primary p-1">
+                <div className="relative flex size-full items-center justify-center overflow-hidden rounded-full bg-background-secondary text-sm font-semibold text-text-primary">
+                  {details.supplierLogo ? (
+                    <Image
+                      src={details.supplierLogo}
+                      alt={listing.supplier}
+                      fill
+                      sizes="40px"
+                      className="object-cover"
+                    />
+                  ) : (
+                    <span>{listing.supplier.slice(0, 2).toUpperCase()}</span>
+                  )}
+                </div>
               </div>
 
               <div className="flex min-w-0 flex-1 flex-col">
@@ -900,79 +997,22 @@ export async function ListingDetail({
               </div>
             </div>
 
-            <hr className="border-t border-border-subtle" />
+            <hr className="mt-(--spacing-space-24) border-t border-border-subtle" />
 
-            {/* Other Details */}
-            <div className="flex flex-col gap-[var(--spacing-space-12)]">
-              <DealerOpeningHours
-                openStatusLabel={openStatusLabel}
-                closesAtLabel={closesAtLabel}
-                schedule={schedule}
-              />
+            <DealerOpeningHours
+              openStatusLabel={openStatusLabel}
+              closesAtLabel={closesAtLabel}
+              schedule={schedule}
+              className="mt-(--spacing-space-24)"
+            />
 
-              <hr className="border-t border-border-subtle" />
+            <hr className="mt-(--spacing-space-24) border-t border-border-subtle" />
 
-              {/* Rental Terms with hover/focus tooltips */}
-              <ListingRentalTerms
-                title={tf("rentalTerms", "Rental Terms")}
-                items={rentalTermItems}
-              />
-
-              <hr className="border-t border-border-subtle" />
-
-              {/* Dealer's Info & Location */}
-              <div className="py-[var(--spacing-space-4)] sm:py-[var(--spacing-space-12)]">
-                <ListingDealerDrawer
-                  labels={{
-                    triggerLabel: tf(
-                      "dealerInfoLocation",
-                      "Dealer's Info & Location",
-                    ),
-                    drawerTitle: tf("dealerInfoTitle", "Dealer Information"),
-                    viewMoreDetail: tf("viewMoreDetail", "View more detail"),
-                    viewAllCarsByDealer: tf(
-                      "viewAllCarsByDealer",
-                      "View All Cars by this Dealer",
-                    ),
-                    carFleetTitle: tf("carFleet", "Car Fleet"),
-                    listedInTitle: tf("listedIn", "Listed In"),
-                    paymentModesLabel: tf("paymentModes", "Payment Modes"),
-                    closeLabel: tf("close", "Close"),
-                    paymentModes: {
-                      title: pm("title"),
-                      closeLabel: tf("close", "Close"),
-                      crypto: {
-                        title: pm("crypto.title"),
-                        description: pm("crypto.description"),
-                      },
-                      cash: {
-                        title: pm("cash.title"),
-                        description: pm("cash.description"),
-                      },
-                      credit: {
-                        title: pm("credit.title"),
-                        description: pm("credit.description"),
-                      },
-                      debit: {
-                        title: pm("debit.title"),
-                        description: pm("debit.description"),
-                      },
-                      tipPrefix: pm("tipPrefix"),
-                      tipBody: pm("tipBody"),
-                      tipSuffix: pm("tipSuffix"),
-                      depositNote: pm("depositNote"),
-                    },
-                  }}
-                  supplierName={listing.supplier}
-                  locationLabel={compactDrawerLocation}
-                  mapPreviewImage={details.mapPreviewImage}
-                  dealerHref={dealerHref}
-                  carFleet={carFleetFallback}
-                  listedIn={listedInFallback}
-                  paymentModes={paymentModesFallback}
-                />
-              </div>
-            </div>
+            <ListingRentalTerms
+              title={tf("rentalTerms", "Rental Terms")}
+              items={rentalTermItems}
+              className="mt-(--spacing-space-16)"
+            />
 
             {/* Action Buttons inside card for Tablet & Desktop (sm+) */}
             <ListingContactActions
@@ -982,13 +1022,13 @@ export async function ListingDetail({
               whatsappHref={whatsappHref}
               hasWhatsappNumber={Boolean(details.supplierWhatsapp)}
               labels={contactLabels}
-              className="hidden grid-cols-2 gap-[var(--spacing-space-12)] sm:grid"
+              className="mt-(--spacing-space-20) hidden grid-cols-2 gap-(--spacing-space-12) sm:grid"
             />
           </aside>
         </div>
       </LayoutWrapper>
 
-      <Suspense fallback={<ListingSkeleton />}>
+      <Suspense fallback={<ListingRecommendedSkeleton />}>
         <ListingSection
           market={market}
           locale={locale}
@@ -1013,9 +1053,11 @@ export async function ListingDetail({
         whatsappHref={whatsappHref}
         hasWhatsappNumber={Boolean(details.supplierWhatsapp)}
         labels={contactLabels}
-        className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 gap-[var(--spacing-space-12)] border-t border-border-default bg-background-primary px-4 py-3 shadow-[var(--shadow-medium)] sm:hidden"
+        className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 gap-(--spacing-space-12) border-t border-border-default bg-background-primary px-4 py-3 shadow-medium sm:hidden"
       />
-      <LandingFaqSection />
+      <Suspense fallback={<ListingFaqSkeleton />}>
+        <LandingFaqSection />
+      </Suspense>
     </article>
   );
 }

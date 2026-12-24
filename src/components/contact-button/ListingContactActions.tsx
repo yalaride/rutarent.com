@@ -107,18 +107,20 @@ export function ListingContactModal({
         {/* Header */}
         <div className="flex items-center justify-between gap-3">
           <div className="flex min-w-0 items-center gap-3">
-            <div className="relative flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-full border border-border-default bg-background-secondary text-sm font-semibold text-text-primary">
-              {supplierLogo ? (
-                <Image
-                  src={supplierLogo}
-                  alt={supplierName}
-                  fill
-                  sizes="48px"
-                  className="object-cover"
-                />
-              ) : (
-                <span>{supplierName.slice(0, 2).toUpperCase()}</span>
-              )}
+            <div className="flex size-12 shrink-0 items-center justify-center rounded-full border border-border-default bg-background-primary p-1">
+              <div className="relative flex size-full items-center justify-center overflow-hidden rounded-full bg-background-secondary text-sm font-semibold text-text-primary">
+                {supplierLogo ? (
+                  <Image
+                    src={supplierLogo}
+                    alt={supplierName}
+                    fill
+                    sizes="40px"
+                    className="object-cover"
+                  />
+                ) : (
+                  <span>{supplierName.slice(0, 2).toUpperCase()}</span>
+                )}
+              </div>
             </div>
 
             <div className="flex min-w-0 items-center gap-1.5">

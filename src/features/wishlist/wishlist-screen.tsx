@@ -5,6 +5,7 @@ import { useLocale, useTranslations } from "next-intl";
 
 import LayoutWrapper from "@/components/layout/LayoutWrapper";
 import { Button } from "@/components/ui/button";
+import type { CurrencyCode } from "@/domain/currency/currencies";
 import { ListingCard, type ListingCardModel } from "@/features/catalog/listing-card";
 import { AccountSidebar, AccountTabs } from "@/features/account/account-nav";
 import {
@@ -13,21 +14,33 @@ import {
 } from "@/features/wishlist/wishlist-store";
 import { Link } from "@/i18n/navigation";
 
-export function WishlistScreen({ browseHref }: { browseHref: string }) {
+export function WishlistScreen({
+  browseHref,
+  currency,
+}: {
+  browseHref: string;
+  currency: CurrencyCode;
+}) {
   const t = useTranslations("Wishlist");
   const profile = useTranslations("Profile");
   const locale = useLocale();
   const [savedIds, setSavedIds] = useState<string[] | null>(null);
   const [catalog, setCatalog] = useState<{
     locale: string;
+    currency: CurrencyCode;
     items: Record<string, ListingCardModel>;
-  }>({ locale, items: {} });
+  }>({ locale, currency, items: {} });
   const [settledRequest, setSettledRequest] = useState<string | null>(null);
 
-  const items = catalog.locale === locale ? catalog.items : {};
+  const items =
+    catalog.locale === locale && catalog.currency === currency
+      ? catalog.items
+      : {};
   const missingKey =
     savedIds?.filter((id) => !items[id]).join(",") ?? "";
-  const requestKey = savedIds ? `${locale}:${savedIds.join(",")}` : null;
+  const requestKey = savedIds
+    ? `${locale}:${currency}:${savedIds.join(",")}`
+    : null;
   const loading =
     savedIds !== null &&
     missingKey.length > 0 &&
@@ -48,10 +61,12 @@ export function WishlistScreen({ browseHref }: { browseHref: string }) {
     const params = new URLSearchParams({
       locale,
       ids: missingKey,
+      currency,
     });
 
     fetch(`/api/v1/catalog/wishlist?${params.toString()}`, {
       signal: controller.signal,
+      cache: "no-store",
     })
       .then(async (response) => {
         if (!response.ok) throw new Error("wishlist");
@@ -59,10 +74,13 @@ export function WishlistScreen({ browseHref }: { browseHref: string }) {
           data?: { items?: ListingCardModel[] };
         };
         setCatalog((current) => {
-          const base = current.locale === locale ? current.items : {};
+          const base =
+            current.locale === locale && current.currency === currency
+              ? current.items
+              : {};
           const next = { ...base };
           for (const item of payload.data?.items ?? []) next[item.id] = item;
-          return { locale, items: next };
+          return { locale, currency, items: next };
         });
         setSettledRequest(requestKey);
       })
@@ -72,7 +90,7 @@ export function WishlistScreen({ browseHref }: { browseHref: string }) {
       });
 
     return () => controller.abort();
-  }, [locale, missingKey, requestKey, savedIds]);
+  }, [currency, locale, missingKey, requestKey, savedIds]);
 
   const saved = savedIds
     ? savedIds.flatMap((id) => (items[id] ? [items[id]] : []))
@@ -84,7 +102,7 @@ export function WishlistScreen({ browseHref }: { browseHref: string }) {
 
   return (
     <div className="w-full flex-1 bg-background-primary font-sans text-text-primary">
-      <LayoutWrapper className="py-8 sm:py-10 lg:py-12">
+      <LayoutWrapper className="pt-3 pb-8 sm:pb-10 lg:pb-12">
         <nav aria-label={profile("breadcrumb")} className="text-body-small text-text-secondary">
           <ol className="flex flex-wrap items-center gap-2">
             <li>

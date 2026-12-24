@@ -79,7 +79,7 @@ export function HeaderShell({
     <header
       data-transparent={isTransparentPage ? "true" : "false"}
       data-hero-tone={isTransparentPage && isDealerPlansPage ? "dark" : "default"}
-      className={`group inset-x-0 top-0 z-50 w-full pt-3 md:pt-0 ${
+      className={`site-header group inset-x-0 top-0 z-50 w-full pt-3 md:pt-0 ${
         isTransparentPage ? "absolute" : "relative"
       } ${
         isTransparentPage

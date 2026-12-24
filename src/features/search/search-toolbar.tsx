@@ -23,6 +23,9 @@ import { catalogPath } from "@/domain/routing/rent-paths";
 import { Link, useRouter } from "@/i18n/navigation";
 import { FilterSidebar } from "@/features/search/filter-sidebar";
 import { SearchPanel } from "@/features/search/search-panel";
+import { useStickyCompactBar } from "@/features/search/use-sticky-compact-bar";
+import { DealerInfoDrawer } from "@/components/company/DealerInfoDrawer";
+import type { DealerDrawerProps } from "@/components/company/dealer-drawer";
 import LayoutWrapper from "@/components/layout/LayoutWrapper";
 
 interface SearchToolbarProps {
@@ -35,6 +38,7 @@ interface SearchToolbarProps {
   resultCount?: number;
   filterDrawerContent?: ReactNode;
   basePath?: string;
+  dealerDrawer?: DealerDrawerProps;
 }
 
 const SORT_OPTIONS: Array<{
@@ -190,12 +194,15 @@ export function SearchToolbar({
   resultCount,
   filterDrawerContent,
   basePath,
+  dealerDrawer,
 }: SearchToolbarProps) {
   const router = useRouter();
   const bodyLabels = useTranslations("BodyTypes");
   const t = useTranslations("SearchToolbar");
 
   const [isFilterDrawerOpen, setIsFilterDrawerOpen] = useState(false);
+  const expandedRef = useRef<HTMLDivElement>(null);
+  const compactVisible = useStickyCompactBar(expandedRef);
 
   useEffect(() => {
     if (!isFilterDrawerOpen) return;
@@ -294,6 +301,15 @@ export function SearchToolbar({
       onRemove: () => pushQuery({ q: undefined }),
     });
   }
+  if (query.term === "monthly") {
+    chips.push({
+      key: "term",
+      label: t("monthly"),
+      onRemove: () => pushQuery({ term: undefined }),
+    });
+  }
+
+  const hasAppliedFilters = chips.length > 0;
 
   const currentSort = query.sort ?? "recommended";
   const selectedSortOption =
@@ -336,54 +352,59 @@ export function SearchToolbar({
     </button>
   ));
 
-  const mobileQuickFilters: Array<{
+  const predefinedFilters: Array<{
     key: string;
     label: string;
-    active: boolean;
-    onToggle: () => void;
+    onSelect: () => void;
   }> = [
     {
       key: "suv",
       label: t("quickSuv"),
-      active: query.bodyType === "suv",
-      onToggle: () =>
-        pushQuery({
-          bodyType: query.bodyType === "suv" ? undefined : "suv",
-        }),
+      onSelect: () => pushQuery({ bodyType: "suv" }),
     },
     {
       key: "sedan",
       label: t("quickSedan"),
-      active: query.bodyType === "sedan",
-      onToggle: () =>
-        pushQuery({
-          bodyType: query.bodyType === "sedan" ? undefined : "sedan",
-        }),
+      onSelect: () => pushQuery({ bodyType: "sedan" }),
     },
     {
       key: "deposit",
       label: t("quickNoDeposit"),
-      active: query.deposit === "none",
-      onToggle: () =>
-        pushQuery({
-          deposit: query.deposit === "none" ? undefined : "none",
-        }),
+      onSelect: () => pushQuery({ deposit: "none" }),
     },
     {
       key: "delivery",
       label: t("quickFreeDelivery"),
-      active: query.pickup === "airport",
-      onToggle: () =>
-        pushQuery({
-          pickup: query.pickup === "airport" ? undefined : "airport",
-        }),
+      onSelect: () => pushQuery({ pickup: "airport" }),
+    },
+    {
+      key: "luxury",
+      label: t("quickLuxury"),
+      onSelect: () => pushQuery({ bodyType: "luxury" }),
     },
   ];
 
-  const searchField = (keyPrefix: string) => (
+  const predefinedFilterChips = (size: "sm" | "md" | "xs") =>
+    predefinedFilters.map((chip) => (
+      <button
+        key={chip.key}
+        type="button"
+        onClick={chip.onSelect}
+        className={`inline-flex shrink-0 cursor-pointer items-center rounded-full border border-text-inverse/35 bg-transparent text-sm font-medium text-text-inverse transition-colors hover:border-text-inverse/60 ${
+          size === "md" ? "h-9 px-3.5" : size === "xs" ? "h-8 px-3" : "h-8 px-3.5"
+        }`}
+      >
+        {chip.label}
+      </button>
+    ));
+
+  const searchField = (
+    keyPrefix: string,
+    variant: "toolbar" | "compact" = "toolbar",
+  ) => (
     <SearchPanel
       key={`${keyPrefix}-${searchQueryKey(query)}`}
-      variant="toolbar"
+      variant={variant}
       country={country}
       city={city}
       initialQuery=""
@@ -411,87 +432,131 @@ export function SearchToolbar({
     </div>
   );
 
+  const compactFilterRow = hasAppliedFilters ? (
+    <>
+      {darkChips}
+      <button
+        type="button"
+        onClick={clearAllFilters}
+        className="shrink-0 cursor-pointer text-sm font-medium text-text-inverse underline underline-offset-4 transition-opacity hover:opacity-80"
+      >
+        {t("clearFilter")}
+      </button>
+    </>
+  ) : (
+    <>
+      <span className="hidden text-sm font-medium text-text-inverse/80 md:inline md:text-[16px]">
+        {t("popularLabel")}
+      </span>
+      {predefinedFilterChips("xs")}
+    </>
+  );
+
   return (
     <>
-      <div className="sticky top-0 z-40 w-full">
-        <div className="w-full bg-background-section text-text-inverse">
-          <LayoutWrapper className="py-5 md:py-6 lg:flex lg:min-h-41.25 lg:flex-col lg:justify-between lg:gap-5">
-            {/* Mobile 7100:23384 + Tablet 7100:23347 */}
-            <div className="flex flex-col gap-4 md:gap-5 lg:hidden">
-              <div className="flex flex-col gap-2">
+      <div
+        ref={expandedRef}
+        className="w-full bg-background-section text-text-inverse"
+      >
+        <LayoutWrapper className="py-5 md:py-6 lg:flex lg:min-h-41.25 lg:flex-col lg:justify-between lg:gap-5">
+            <div className="flex flex-col gap-4 md:gap-5 lg:flex-row lg:items-start lg:justify-between lg:gap-8">
+              <div className="flex min-w-0 flex-col gap-2">
                 {breadcrumbs}
-                <h1 className="text-[24px] font-semibold leading-[1.2] tracking-[-0.02em] text-text-inverse md:text-[32px]">
-                  {t("title", { city: cityName })}
-                </h1>
+                <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                  <h1
+                    className={
+                      dealerDrawer
+                        ? "text-[24px] font-medium leading-[1.2] tracking-[-0.02em] text-text-inverse/80 md:text-[32px]"
+                        : "text-[24px] font-semibold leading-[1.2] tracking-[-0.02em] text-text-inverse md:text-[32px]"
+                    }
+                  >
+                    {dealerDrawer
+                      ? t.rich("dealerTitle", {
+                          name: dealerDrawer.supplierName,
+                          city: cityName,
+                          company: (chunks) => (
+                            <span className="font-semibold text-text-inverse">
+                              {chunks}
+                            </span>
+                          ),
+                        })
+                      : t("title", { city: cityName })}
+                  </h1>
+                  {dealerDrawer ? (
+                    <DealerInfoDrawer {...dealerDrawer} />
+                  ) : null}
+                </div>
               </div>
+              <div className="hidden w-101.5 shrink-0 *:w-full *:max-w-none lg:block">
+                {searchField("desktop")}
+              </div>
+            </div>
 
+            {/* Mobile 7100:23384 + Tablet 7100:23347 */}
+            <div className="mt-4 flex flex-col gap-4 md:mt-5 md:gap-5 lg:hidden">
               <div className="w-full *:w-full *:max-w-none">
                 {searchField("stacked")}
               </div>
 
-              {/* Mobile — quick filter chips */}
+              {/* Mobile — predefined chips when empty, applied chips after a filter */}
               <div className="-mx-1 flex items-center gap-2 overflow-x-auto px-1 pb-0.5 scrollbar-none md:hidden [&::-webkit-scrollbar]:hidden">
                 <FiltersButton
                   label={filterLabel}
                   chipCount={chips.length}
                   onClick={() => setIsFilterDrawerOpen(true)}
                 />
-                {mobileQuickFilters.map((chip) => (
-                  <button
-                    key={chip.key}
-                    type="button"
-                    onClick={chip.onToggle}
-                    aria-pressed={chip.active}
-                    className={`inline-flex h-9 shrink-0 cursor-pointer items-center rounded-full border px-3.5 text-sm font-medium transition-colors ${
-                      chip.active
-                        ? "border-text-inverse bg-text-inverse text-text-primary"
-                        : "border-text-inverse/35 bg-transparent text-text-inverse hover:border-text-inverse/60"
-                    }`}
-                  >
-                    {chip.label}
-                  </button>
-                ))}
+                {hasAppliedFilters ? (
+                  <>
+                    {darkChips}
+                    <button
+                      type="button"
+                      onClick={clearAllFilters}
+                      className="shrink-0 cursor-pointer text-sm font-medium text-text-inverse underline underline-offset-4 transition-opacity hover:opacity-80"
+                    >
+                      {t("clearFilter")}
+                    </button>
+                  </>
+                ) : (
+                  predefinedFilterChips("md")
+                )}
               </div>
 
-              {/* Tablet — applied filter chips */}
+              {/* Tablet — predefined chips when empty, applied chips after a filter */}
               <div className="hidden flex-wrap items-center gap-2.5 md:flex">
                 <FiltersButton
                   label={filterLabel}
                   chipCount={chips.length}
                   onClick={() => setIsFilterDrawerOpen(true)}
                 />
-                {darkChips}
-                {chips.length > 0 ? (
-                  <button
-                    type="button"
-                    onClick={clearAllFilters}
-                    className="cursor-pointer text-sm font-medium text-text-inverse underline underline-offset-4 transition-opacity hover:opacity-80"
-                  >
-                    {t("clearFilter")}
-                  </button>
-                ) : null}
+                {hasAppliedFilters ? (
+                  <>
+                    {darkChips}
+                    <button
+                      type="button"
+                      onClick={clearAllFilters}
+                      className="cursor-pointer text-sm font-medium text-text-inverse underline underline-offset-4 transition-opacity hover:opacity-80"
+                    >
+                      {t("clearFilter")}
+                    </button>
+                  </>
+                ) : (
+                  <>
+                    <span className="text-sm font-medium text-text-inverse/80">
+                      {t("popularLabel")}
+                    </span>
+                    {predefinedFilterChips("md")}
+                  </>
+                )}
               </div>
 
               {resultsSortRow}
             </div>
 
-            {/* Desktop — Figma 7100:23310 */}
-            <div className="hidden lg:flex lg:flex-1 lg:flex-col lg:justify-between lg:gap-5">
-              <div className="flex items-start justify-between gap-8">
-                <div className="flex min-w-0 flex-col gap-2">
-                  {breadcrumbs}
-                  <h1 className="text-[32px] font-semibold leading-[1.2] tracking-[-0.02em] text-text-inverse">
-                    {t("title", { city: cityName })}
-                  </h1>
-                </div>
-                <div className="w-101.5 shrink-0 *:w-full *:max-w-none">
-                  {searchField("desktop")}
-                </div>
-              </div>
-
+            {/* Desktop — Figma 7464:12686 */}
+            <div className="hidden lg:flex lg:flex-1 lg:flex-col lg:justify-end lg:gap-5">
               <div className="flex items-center justify-between gap-6">
                 <div className="flex min-w-0 flex-wrap items-center gap-3">
-                  {chips.length > 0 ? (
+                  {hasAppliedFilters ? (
                     <>
                       <span className="text-[16px] font-medium leading-normal text-text-inverse/80">
                         {t("filtersLabel")}
@@ -505,7 +570,14 @@ export function SearchToolbar({
                         {t("clearFilter")}
                       </button>
                     </>
-                  ) : null}
+                  ) : (
+                    <>
+                      <span className="text-[16px] font-medium leading-normal text-text-inverse/80">
+                        {t("popularLabel")}
+                      </span>
+                      {predefinedFilterChips("sm")}
+                    </>
+                  )}
                 </div>
 
                 <div className="flex shrink-0 items-center gap-6">
@@ -525,7 +597,53 @@ export function SearchToolbar({
               </div>
             </div>
           </LayoutWrapper>
-        </div>
+      </div>
+
+      {/* Compact results header — Figma 7443:14055, sticks after the toolbar scrolls away */}
+      <div
+        className={`fixed inset-x-0 top-0 z-40 w-full bg-background-section text-text-inverse shadow-xs transition-transform duration-300 ease-out motion-reduce:transition-none ${
+          compactVisible
+            ? "translate-y-0"
+            : "pointer-events-none -translate-y-full"
+        }`}
+        aria-hidden={!compactVisible}
+        inert={!compactVisible ? true : undefined}
+      >
+        <LayoutWrapper className="flex flex-col gap-3 py-3 lg:h-18 lg:flex-row lg:items-center lg:gap-3 lg:py-0">
+          <div className="w-full *:w-full *:max-w-none lg:w-80 lg:shrink-0 lg:[&_form]:w-full lg:[&_form]:max-w-none">
+            {searchField("compact", "compact")}
+          </div>
+          <span
+            aria-hidden
+            className="hidden h-8 w-px shrink-0 bg-text-inverse/20 lg:block"
+          />
+
+          <div className="flex min-w-0 flex-1 items-center gap-1.5 overflow-x-auto scrollbar-none lg:flex-nowrap lg:gap-2 [&::-webkit-scrollbar]:hidden">
+            <div className="lg:hidden">
+              <FiltersButton
+                label={filterLabel}
+                chipCount={chips.length}
+                onClick={() => setIsFilterDrawerOpen(true)}
+              />
+            </div>
+            {compactFilterRow}
+          </div>
+
+          <div className="flex shrink-0 items-center justify-between gap-4 lg:justify-end lg:gap-6">
+            {typeof resultCount === "number" ? (
+              <span className="text-[14px] font-medium leading-normal text-text-inverse/70 whitespace-nowrap md:text-[16px]">
+                {t("carsFound", { count: resultCount })}
+              </span>
+            ) : null}
+            <SortControl
+              currentSort={currentSort}
+              onSelect={(value) => pushQuery({ sort: value })}
+              label={t("sortBy")}
+              selectedLabel={t(selectedSortOption.labelKey)}
+              options={sortOptions}
+            />
+          </div>
+        </LayoutWrapper>
       </div>
 
       {isFilterDrawerOpen ? (

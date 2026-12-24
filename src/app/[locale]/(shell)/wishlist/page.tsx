@@ -6,6 +6,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { catalogPath } from "@/domain/routing/rent-paths";
 import { isLocale } from "@/domain/geo/locales";
 import { WishlistScreen } from "@/features/wishlist/wishlist-screen";
+import { getDisplayCurrency } from "@/server/preferences/currency";
 import { getPreferredMarket } from "@/server/preferences/market";
 
 type PageProps = { params: Promise<{ locale: string }> };
@@ -35,5 +36,12 @@ async function WishlistContent({ params }: PageProps) {
   const market = await getPreferredMarket();
   if (!market) notFound();
 
-  return <WishlistScreen browseHref={catalogPath(market.city)} />;
+  const currency = await getDisplayCurrency(market.currency);
+
+  return (
+    <WishlistScreen
+      browseHref={catalogPath(market.city)}
+      currency={currency}
+    />
+  );
 }

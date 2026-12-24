@@ -1,20 +1,24 @@
 ﻿import type { Metadata } from "next";
-import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
 
-import { Skeleton } from "@/components/ui/skeleton";
 import { makeFromToken } from "@/domain/catalog/directory";
 import type { RawSearchParams } from "@/domain/catalog/params";
-import { isLocale, LOCALES } from "@/domain/geo/locales";
+import { isLocale, LOCALES, type AppLocale } from "@/domain/geo/locales";
 import { countryHubPath } from "@/domain/routing/country-paths";
 import {
   catalogPath,
   indexableStaticPaths,
   listingPath,
   queryFromView,
+  type RentView,
 } from "@/domain/routing/rent-paths";
+import {
+  MarketHomeSkeleton,
+  SearchScreenSkeleton,
+} from "@/features/catalog/catalog-route-skeleton";
 import { ListingDetail } from "@/features/catalog/listing-detail";
+import { ListingRouteFallback } from "@/features/catalog/listing-route-fallback";
 import { MarketHome } from "@/features/home/market-home";
 import { SearchScreen } from "@/features/search/search-screen";
 import { hasHeaderSearchFilters } from "@/features/shell/header-search";
@@ -85,25 +89,7 @@ export async function generateMetadata({
   });
 }
 
-export default function RentRoute({
-  params,
-  searchParams,
-}: {
-  params: Promise<PageParams>;
-  searchParams: Promise<RawSearchParams>;
-}) {
-  return (
-    <Suspense
-      fallback={
-        <Skeleton className="mx-auto mt-8 h-80 max-w-6xl rounded-2xl" />
-      }
-    >
-      <RentRouteContent params={params} searchParams={searchParams} />
-    </Suspense>
-  );
-}
-
-async function RentRouteContent({
+export default async function RentRoute({
   params,
   searchParams,
 }: {
@@ -123,7 +109,55 @@ async function RentRouteContent({
   }
 
   const query = searchQueryFor(view, raw, locale);
+  const showHome =
+    (view.kind === "country" || view.kind === "city") &&
+    isIndexable(view, query);
+  const contentFallback =
+    view.kind === "listing" ? (
+      <ListingRouteFallback />
+    ) : showHome ? (
+      <MarketHomeSkeleton />
+    ) : (
+      <SearchScreenSkeleton />
+    );
 
+  return (
+    <AppShell
+      locale={locale}
+      market={view.market}
+      scope={view.kind === "country" ? "country" : "city"}
+      hasSearchFilters={
+        view.kind === "listing" ? false : hasHeaderSearchFilters(raw)
+      }
+      contentFallback={contentFallback}
+    >
+      <RentRouteContent
+        locale={locale}
+        slug={slug}
+        raw={raw}
+        view={view}
+        query={query}
+        showHome={showHome}
+      />
+    </AppShell>
+  );
+}
+
+async function RentRouteContent({
+  locale,
+  slug,
+  raw,
+  view,
+  query,
+  showHome,
+}: {
+  locale: AppLocale;
+  slug: string[];
+  raw: RawSearchParams;
+  view: RentView;
+  query: ReturnType<typeof searchQueryFor>;
+  showHome: boolean;
+}) {
   if (view.kind === "listing") {
     const listing = await getListingForPath({
       country: view.market.country,
@@ -147,32 +181,17 @@ async function RentRouteContent({
       redirect({ href: path, locale });
     }
     return (
-      <AppShell locale={locale} market={view.market}>
-        <ListingDetail market={view.market} locale={locale} listing={listing} />
-      </AppShell>
+      <ListingDetail market={view.market} locale={locale} listing={listing} />
     );
   }
 
-  const showHome =
-    (view.kind === "country" || view.kind === "city") &&
-    isIndexable(view, query);
-
-  return (
-    <AppShell
-      locale={locale}
+  return showHome ? (
+    <MarketHome
       market={view.market}
+      locale={locale}
       scope={view.kind === "country" ? "country" : "city"}
-      hasSearchFilters={hasHeaderSearchFilters(raw)}
-    >
-      {showHome ? (
-        <MarketHome
-          market={view.market}
-          locale={locale}
-          scope={view.kind === "country" ? "country" : "city"}
-        />
-      ) : (
-        <SearchScreen market={view.market} locale={locale} query={query} />
-      )}
-    </AppShell>
+    />
+  ) : (
+    <SearchScreen market={view.market} locale={locale} query={query} />
   );
 }

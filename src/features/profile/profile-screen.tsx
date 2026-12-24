@@ -108,7 +108,7 @@ export function ProfileScreen() {
 
   return (
     <div className="w-full flex-1 bg-background-primary font-sans text-text-primary">
-      <LayoutWrapper className="py-8 sm:py-10 lg:py-12">
+      <LayoutWrapper className="pt-3 pb-8 sm:pb-10 lg:pb-12">
         <nav aria-label={t("breadcrumb")} className="text-body-small text-text-secondary">
           <ol className="flex flex-wrap items-center gap-2">
             <li>

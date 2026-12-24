@@ -39,7 +39,7 @@ function DrawerAccordionSection({
         onClick={() => setExpanded((prev) => !prev)}
         aria-expanded={expanded}
         aria-controls={panelId}
-        className="flex min-h-12 w-full cursor-pointer items-center justify-between gap-5 py-[var(--spacing-space-12)] text-start text-[16px] font-medium leading-[1.5] text-text-primary transition-colors hover:text-primary"
+        className="flex min-h-12 w-full cursor-pointer items-center justify-between gap-5 py-(--spacing-space-12) text-start text-[16px] font-medium leading-normal text-text-primary transition-colors hover:text-primary"
       >
         <span>{title}</span>
         {expanded ? (
@@ -89,7 +89,6 @@ export type DealerDrawerLabels = {
 };
 
 export function DealerInfoDrawer({
-  triggerVariant = "outline-pill",
   labels,
   supplierName,
   locationLabel,
@@ -104,7 +103,6 @@ export function DealerInfoDrawer({
   languagesSpoken = [],
   aboutDealer,
 }: {
-  triggerVariant?: "link" | "outline-pill";
   labels: DealerDrawerLabels;
   supplierName: string;
   locationLabel: string;
@@ -118,10 +116,6 @@ export function DealerInfoDrawer({
   carFleet?: string[];
   languagesSpoken?: string[];
   aboutDealer?: string;
-  phoneHref?: string;
-  whatsappHref?: string;
-  hasPhone?: boolean;
-  hasWhatsapp?: boolean;
 }) {
   const [open, setOpen] = React.useState(false);
   const isClient = useIsClient();
@@ -156,30 +150,19 @@ export function DealerInfoDrawer({
 
   return (
     <>
-      {triggerVariant === "outline-pill" ? (
-        <button
-          type="button"
-          onClick={() => setOpen(true)}
-          className="inline-flex shrink-0 cursor-pointer items-center justify-center rounded-full border border-primary px-5 py-2.5 text-[14px] font-medium text-primary transition-colors hover:bg-primary/5"
-        >
-          {labels.triggerLabel}
-        </button>
-      ) : (
-        <button
-          type="button"
-          onClick={() => setOpen(true)}
-          className="inline-flex cursor-pointer items-center gap-2 text-[15px] font-medium text-text-primary underline underline-offset-4 transition-opacity hover:opacity-80"
-        >
-          <MapPin className="size-4 shrink-0" />
-          <span>{labels.triggerLabel}</span>
-        </button>
-      )}
+      <button
+        type="button"
+        onClick={() => setOpen(true)}
+        className="inline-flex shrink-0 cursor-pointer items-center text-[14px] font-medium leading-none text-text-inverse underline underline-offset-2 transition-opacity hover:opacity-80"
+      >
+        {labels.triggerLabel}
+      </button>
 
       {isClient
         ? createPortal(
             <div
               aria-hidden={!open}
-              className={`fixed inset-0 z-[75] transition-[visibility] duration-300 ${
+              className={`fixed inset-0 z-75 transition-[visibility] duration-300 ${
                 open
                   ? "pointer-events-auto visible"
                   : "pointer-events-none invisible"
@@ -199,7 +182,7 @@ export function DealerInfoDrawer({
                 aria-modal="true"
                 aria-label={labels.drawerTitle}
                 inert={!open}
-                className={`fixed inset-y-0 end-0 z-[76] flex w-full max-w-[480px] flex-col bg-background-primary shadow-2xl transition-transform duration-300 ease-out ${
+                className={`fixed inset-y-0 inset-e-0 z-76 flex w-full max-w-120 flex-col bg-background-primary shadow-2xl transition-transform duration-300 ease-out ${
                   open
                     ? "translate-x-0"
                     : "translate-x-full rtl:-translate-x-full"
@@ -207,14 +190,14 @@ export function DealerInfoDrawer({
               >
                 {/* Header */}
                 <div className="flex items-center justify-between border-b border-border-subtle px-6 py-4">
-                  <h2 className="text-[16px] font-medium leading-[1.5] text-text-primary">
+                  <h2 className="text-[16px] font-medium leading-normal text-text-primary">
                     {labels.drawerTitle}
                   </h2>
                   <button
                     type="button"
                     onClick={() => setOpen(false)}
                     aria-label={labels.closeLabel ?? "Close"}
-                    className="inline-flex size-6 cursor-pointer items-center justify-center rounded-[var(--radius-4)] text-primary transition-opacity hover:opacity-75"
+                    className="inline-flex size-6 cursor-pointer items-center justify-center rounded-(--radius-4) text-primary transition-opacity hover:opacity-75"
                   >
                     <X className="size-5" />
                   </button>
@@ -225,7 +208,7 @@ export function DealerInfoDrawer({
                   {/* 1. Branch in {City} + Map Preview */}
                   <DrawerAccordionSection title={labels.branchInCityTitle}>
                     <div className="flex flex-col gap-3">
-                      <div className="relative flex h-[176px] w-full items-center justify-center overflow-hidden rounded-[var(--radius-16)] border border-border-subtle bg-background-secondary">
+                      <div className="relative flex h-44 w-full items-center justify-center overflow-hidden rounded-(--radius-16) border border-border-subtle bg-background-secondary">
                         {mapPreviewImage ? (
                           <Image
                             src={mapPreviewImage}
@@ -237,7 +220,7 @@ export function DealerInfoDrawer({
                         ) : (
                           <div
                             aria-hidden="true"
-                            className="absolute inset-0 bg-[radial-gradient(#cbd5e1_1px,transparent_1px)] [background-size:16px_16px] opacity-60"
+                            className="absolute inset-0 bg-[radial-gradient(#cbd5e1_1px,transparent_1px)] bg-size-[16px_16px] opacity-60"
                           />
                         )}
 
@@ -245,14 +228,14 @@ export function DealerInfoDrawer({
                           href={mapsSearchUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="relative z-10 inline-flex items-center gap-2 rounded-full bg-background-primary px-4 py-2 text-[14px] font-medium text-text-primary shadow-[var(--shadow-medium)] transition-transform hover:scale-[1.02]"
+                          className="relative z-10 inline-flex items-center gap-2 rounded-full bg-background-primary px-4 py-2 text-[14px] font-medium text-text-primary shadow-medium transition-transform hover:scale-[1.02]"
                         >
                           <MapPin className="size-4 shrink-0 text-text-primary" />
                           <span>{labels.viewMoreDetail}</span>
                         </a>
                       </div>
 
-                      <div className="flex items-start gap-2 text-[14px] leading-[1.5] text-text-secondary">
+                      <div className="flex items-start gap-2 text-[14px] leading-normal text-text-secondary">
                         <MapPin className="mt-0.5 size-4 shrink-0 text-text-secondary" />
                         <span>{locationLabel}</span>
                       </div>
@@ -262,7 +245,7 @@ export function DealerInfoDrawer({
                   {/* 2. Branch Locations */}
                   {branchLocations.length > 0 ? (
                     <DrawerAccordionSection title={labels.branchLocationsTitle}>
-                      <ul className="list-disc space-y-2 ps-5 text-[14px] leading-[1.5] text-text-primary">
+                      <ul className="list-disc space-y-2 ps-5 text-[14px] leading-normal text-text-primary">
                         {branchLocations.map((branch, idx) => (
                           <li key={`${branch}-${idx}`}>{branch}</li>
                         ))}
@@ -272,7 +255,7 @@ export function DealerInfoDrawer({
 
                   {/* 3. Shop Timings */}
                   <DrawerAccordionSection title={labels.shopTimingsTitle}>
-                    <dl className="flex flex-col gap-2.5 text-[14px] leading-[1.5]">
+                    <dl className="flex flex-col gap-2.5 text-[14px] leading-normal">
                       {schedule.map((row) => {
                         const isToday = row.dayIndex === todayIndex;
                         return (

@@ -21,7 +21,7 @@ Do not import the fixture fleet into a Client Component. Prices, search, and sug
 
 ## Rendering
 
-Cache Components and Partial Prefetching are enabled. Market pages prerender from `generateStaticParams`. Display currency is a cookie, so prices render inside `<Suspense>` and the rest of the page can stay in the static shell. Search query strings are request data and render inside `<Suspense>` on the search page.
+Cache Components and Partial Prefetching are off, so a client navigation unmounts the previous page. Market pages prerender from `generateStaticParams`. Display currency is a cookie, so prices render inside `<Suspense>`. Search query strings are request data and render inside `<Suspense>` on the search page.
 
 ## What this app does not own
 

@@ -4,9 +4,9 @@ import { getTranslations } from "next-intl/server";
 
 import { CompanyEmptyState } from "@/components/company/CompanyEmptyState";
 import {
-  CompanyHeader,
+  getDealerDrawerProps,
   type CompanyProfile,
-} from "@/components/company/CompanyHeader";
+} from "@/components/company/dealer-drawer";
 import LayoutWrapper from "@/components/layout/LayoutWrapper";
 import {
   BODY_TYPES,
@@ -456,6 +456,11 @@ export default async function CompanyPage({
     query.seats ||
     query.q,
   );
+  const dealerDrawer = await getDealerDrawerProps({
+    market,
+    locale,
+    company,
+  });
 
   return (
     <main className="w-full bg-background-primary pb-12">
@@ -468,6 +473,7 @@ export default async function CompanyPage({
         models={models}
         resultCount={totalCars}
         basePath={companyBasePath}
+        dealerDrawer={dealerDrawer}
         filterDrawerContent={
           <FilterSidebar
             city={market.city}
@@ -478,13 +484,6 @@ export default async function CompanyPage({
             basePath={companyBasePath}
           />
         }
-      />
-
-      <CompanyHeader
-        market={market}
-        locale={locale}
-        company={company}
-        totalCars={totalCars}
       />
 
       <LayoutWrapper className="pt-6 lg:pt-8">
