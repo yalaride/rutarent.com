@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 
-import { BusinessSignupDialog } from "@/components/dealer-plans/business-signup-dialog";
+import { BusinessSignupLink } from "@/components/dealer-plans/business-signup-link";
 import LayoutWrapper from "@/components/layout/LayoutWrapper";
 
 export function PlansHeroSection() {
@@ -37,7 +37,7 @@ export function PlansHeroSection() {
             <p className="mt-4 max-w-147.25 text-[16px] leading-normal font-normal text-text-inverse/90">
               {t("hero.subtitle")}
             </p>
-            <BusinessSignupDialog />
+            <BusinessSignupLink />
           </div>
         </div>
       </LayoutWrapper>

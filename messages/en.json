@@ -26,6 +26,8 @@
     "carBrands": "Car Brands",
     "dealers": "List your Rental",
     "signIn": "Sign In",
+    "signOut": "Sign Out",
+    "signingOut": "Signing out...",
     "welcomeGuest": "Welcome Guest",
     "forDealer": "For a Dealer",
     "listYourCar": "List Your Car",
@@ -75,7 +77,6 @@
     "query": "Search",
     "queryPlaceholder": "Search for a car",
     "toolbarPlaceholder": "Describe the car you're looking for",
-
     "anyMake": "Any make",
     "anyModel": "Any model",
     "anyType": "Any type",
@@ -238,7 +239,6 @@
     "saferTransactionTip3": "Don’t wire money online",
     "callNow": "Call now",
     "continueToWhatsapp": "Continue to WhatsApp",
-
     "documentsRequiredTitle": "Documents Required",
     "documentsRequiredSubtitle": "Please have the following valid documents ready when renting a car. Requirements vary by destination and rental provider.",
     "documentsTabLocal": "Local",
@@ -274,7 +274,6 @@
     "paymentDepositsTitle": "Deposits and refunds",
     "paymentDepositsPreferred": "Credit card pre-authorization is preferred for deposits. It releases automatically and may offer bank protection in case of disputes.",
     "paymentDepositsRefunds": "Refunds to a debit card, cash or bank transfer take longer, require manual processing and may incur transfer and currency conversion fees. Check with your provider in advance.",
-
     "perMonth": "per month",
     "noDeposit": "No deposit",
     "airport": "Airport delivery",
@@ -351,7 +350,6 @@
     "featureCleanTitle": "Clean Title",
     "featureNoAccidents": "No Accidents",
     "viewAllFeatures": "View all features",
-
     "reviewsCount": "{count, plural, one {# review} other {# reviews}}",
     "openStatus": "Open",
     "closesAt": "Closes at {time}",
@@ -371,7 +369,6 @@
     "rentalPolicy": "Rental Policy",
     "close": "Close",
     "viewOfferLabel": "View Offer",
-
     "dealerInfoLocation": "Business User Info & Location",
     "dealerInfoTitle": "Business User Information",
     "viewMoreDetail": "View more detail",
@@ -379,7 +376,6 @@
     "carFleet": "Car Fleet",
     "listedIn": "Listed In",
     "paymentModes": "Payment Modes",
-
     "branchInCity": "Branch in {city}",
     "branchLocations": "Branch Locations",
     "shopTimings": "Shop Timings",
@@ -393,7 +389,6 @@
     "companyEmptyDefaultTitle": "No cars available from {company} in {city} right now.",
     "companyEmptyDefaultBody": "Please check back later or browse all rental cars in {city}.",
     "browseAllCityCars": "Browse all cars in {city}",
-
     "fallbackMileage": "12,500 km",
     "fallbackMpg": "22 City / 30 Hwy",
     "fallbackEngine": "3.0L V6 Twin-Turbo",
@@ -425,7 +420,6 @@
     "fallbackLanguageUrdu": "Urdu",
     "fallbackLanguageFrench": "French",
     "fallbackAboutDealer": "Discover luxury and comfort with {name}, your premier choice for car rentals in {city}. Whether you're a resident or a visitor, our aim is to make renting a premium automobile effortless and enjoyable. Our experienced and knowledgeable staff is dedicated to listening to your requirements and recommending the ideal vehicle for your journey, ensuring a seamless blend of style, luxury, and convenience.",
-
     "oneDayRentalAvailable": "1 day rental available",
     "showLess": "Show less",
     "chauffeurTooltip": "Optional professional chauffeur service billed per selected rental period.",
@@ -607,7 +601,6 @@
     "appStoreName": "App Store",
     "imageAlt": "RutaRent mobile app preview on smartphones"
   },
-
   "Footer": {
     "resourcesTitle": "Resources",
     "usedCarsDubai": "Used Cars Dubai",
@@ -637,7 +630,6 @@
     "paymentMastercard": "Mastercard",
     "paymentUnionPay": "UnionPay"
   },
-
   "Dealers": {
     "title": "Supply cars on RutaRent",
     "body": "Rental companies keep their own prices and talk to drivers directly. Dealer onboarding will connect to the NestJS platform. The dealer tools live in a separate application."
@@ -650,7 +642,6 @@
     "unexpectedBody": "Reload this page. If it continues, the catalog service may be unavailable.",
     "retry": "Try again"
   },
-
   "SearchToolbar": {
     "zeroDeposit": "Zero Deposit",
     "monthly": "Monthly",
@@ -679,7 +670,6 @@
     "clearAllFilters": "Clear all filters",
     "closeFilters": "Close filters"
   },
-
   "FilterSidebar": {
     "filter": "Filter",
     "filterWithCount": "Filter ({count})",
@@ -712,7 +702,6 @@
     "carFeatures": "Car Features",
     "exteriorCarColor": "Exterior Car Color"
   },
-
   "PrivacyPolicy": {
     "breadcrumb": {
       "ariaLabel": "Breadcrumb",
@@ -754,7 +743,6 @@
         }
       }
     },
-
     "cookies": {
       "title": "Cookies and Tracking Technologies",
       "description": "We use cookies and similar tracking technologies to track activity on our platform and hold certain analytical information to enhance your experience.",
@@ -783,7 +771,6 @@
         }
       }
     },
-
     "payments": {
       "title": "Payments",
       "description": "Speed limits are strictly enforced by camera. Stick within the posted limit plus the small grace buffer, signal every lane change, and never undertake on the right. Roundabouts give way to the left. RutaRent's Bid My Price feature gives customers more control over the car rental process. Instead of accepting fixed prices, you have the opportunity to negotiate a better deal while booking through a trusted marketplace.",
@@ -852,29 +839,7 @@
       "title": "Make Your Car Earn",
       "subtitle": "List your cars where renters are already searching, then use featured placement and refreshes to keep them seen.",
       "signup": {
-        "button": "Signup as a business user",
-        "title": "Signup as a business user",
-        "description": "Tell us who is opening the business account.",
-        "firstName": "First name",
-        "lastName": "Last name",
-        "companyName": "Company name",
-        "whatsappPhone": "WhatsApp phone number",
-        "whatsappPlaceholder": "50 000 0000",
-        "email": "Email",
-        "emailPlaceholder": "name@company.com",
-        "terms": "I agree to the terms",
-        "firstNameInvalid": "Enter a first name.",
-        "lastNameInvalid": "Enter a last name.",
-        "companyNameInvalid": "Company name is too long.",
-        "whatsappInvalid": "Select a country code and enter a valid WhatsApp number.",
-        "emailInvalid": "Enter a valid email.",
-        "termsRequired": "Accept the terms to continue.",
-        "verifyTitle": "Verify your email",
-        "verifyBody": "Verify your email address to activate your account.",
-        "verifySent": "We sent the verification instructions to <address>{email}</address>.",
-        "verifyMissing": "Didn't receive the email?",
-        "verifyResend": "Resend the email",
-        "verifyResent": "We sent the verification email again to {email}."
+        "button": "Signup as a business user"
       }
     },
     "plans": {
@@ -1058,7 +1023,6 @@
     "SAR": "Saudi riyal",
     "MAD": "Moroccan dirham"
   },
-
   "Contact": {
     "metaTitle": "Contact Us",
     "title": "We're just a conversation away",
@@ -1082,7 +1046,6 @@
     "phonePlaceholder": "+92 339 0500 659",
     "messagePlaceholder": "What can I do for you?"
   },
-
   "AboutUs": {
     "metaTitle": "About Us",
     "heroTitle": "Car rentals, made easier.",
@@ -1134,7 +1097,11 @@
     "heroImageAlt": "Person looking out from the back seat of a car at sunset",
     "marketplaceImageAlt": "Aerial view of a rental campus with parked cars"
   },
-
+  "Auth": {
+    "signInTitle": "Sign in",
+    "unableToSignIn": "Sign-in could not be completed.",
+    "retry": "Try again"
+  },
   "Profile": {
     "metaTitle": "My Profile",
     "breadcrumb": "Breadcrumb",
@@ -1172,7 +1139,6 @@
     "showPassword": "Show password",
     "hidePassword": "Hide password"
   },
-
   "Wishlist": {
     "metaTitle": "My Wishlist",
     "breadcrumbWishlist": "Wishlist",

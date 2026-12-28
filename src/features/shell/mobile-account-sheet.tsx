@@ -34,6 +34,11 @@ import { LocaleSwitcher } from "@/features/shell/locale-switcher";
 import type { MarketGroup } from "@/features/shell/market-group";
 import { SiteLogo } from "@/features/shell/site-logo";
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
+import { homeForRole } from "@/lib/auth/config";
+import { loadSession } from "@/lib/auth/session";
+import { signOut } from "@/lib/auth/sign-out";
+import { startSignIn } from "@/lib/auth/start";
+import { accountRole, signedInUser, type SignedInUser } from "@/lib/auth/token";
 
 type ActiveMarket = {
   country: string;
@@ -83,6 +88,8 @@ export function MobileAccountSheet({
     city: active?.city ?? "",
   });
   const [pending, startTransition] = useTransition();
+  const [user, setUser] = useState<SignedInUser | null>(null);
+  const [signingOut, setSigningOut] = useState(false);
 
   const side = locale === "ar" ? "right" : "left";
   const countryCode = (active?.country || "US").toUpperCase();
@@ -98,6 +105,22 @@ export function MobileAccountSheet({
   const regionLabel =
     groups.find((country) => country.code === draftRegion.country)?.name ??
     t("chooseCity");
+
+  useEffect(() => {
+    let cancelled = false;
+    loadSession().then((session) => {
+      if (cancelled || !session) return;
+      const leave = homeForRole(accountRole(session.accessToken));
+      if (leave) {
+        window.location.replace(leave);
+        return;
+      }
+      setUser(signedInUser(session));
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   useEffect(() => {
     if (!regionOpen) {
@@ -231,30 +254,62 @@ export function MobileAccountSheet({
           <div className="min-h-0 flex-1 overflow-y-auto pt-4">
             <LayoutWrapper>
               <div className="flex w-full flex-col gap-3">
-                <Link
-                  href="/profile"
-                  onClick={closeSheet}
-                  className="flex h-22 w-full shrink-0 items-center gap-3 rounded-2xl bg-[#162543] p-4 no-underline"
-                >
-                  <span className="grid size-10 shrink-0 place-items-center rounded-full bg-white">
-                    {/* eslint-disable-next-line @next/next/no-img-element -- static avatar icon */}
-                    <img
-                      src="/icons/Frame.svg"
-                      alt=""
-                      width={24}
-                      height={24}
-                      className="size-6"
-                    />
-                  </span>
-                  <span className="flex min-w-0 flex-col gap-0.5">
-                    <span className="text-body font-semibold text-white">
-                      {t("welcomeGuest")}
+                {user ? (
+                  <Link
+                    href="/profile"
+                    onClick={closeSheet}
+                    className="flex h-22 w-full shrink-0 items-center gap-3 rounded-2xl bg-[#162543] p-4 no-underline"
+                  >
+                    <span className="grid size-10 shrink-0 place-items-center rounded-full bg-white">
+                      {/* eslint-disable-next-line @next/next/no-img-element -- static avatar icon */}
+                      <img
+                        src="/icons/Frame.svg"
+                        alt=""
+                        width={24}
+                        height={24}
+                        className="size-6"
+                      />
                     </span>
-                    <span className="text-body-small font-medium text-white">
-                      {t("signIn")}
+                    <span className="flex min-w-0 flex-col gap-0.5">
+                      <span className="truncate text-body font-semibold text-white">
+                        {user.displayName || t("myProfile")}
+                      </span>
+                      <span className="text-body-small font-medium text-white">
+                        {t("myProfile")}
+                      </span>
                     </span>
-                  </span>
-                </Link>
+                  </Link>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      closeSheet();
+                      void startSignIn(
+                        `${window.location.pathname}${window.location.search}`,
+                      );
+                    }}
+                    className="flex h-22 w-full shrink-0 items-center gap-3 rounded-2xl bg-[#162543] p-4 text-start"
+                  >
+                    <span className="grid size-10 shrink-0 place-items-center rounded-full bg-white">
+                      {/* eslint-disable-next-line @next/next/no-img-element -- static avatar icon */}
+                      <img
+                        src="/icons/Frame.svg"
+                        alt=""
+                        width={24}
+                        height={24}
+                        className="size-6"
+                      />
+                    </span>
+                    <span className="flex min-w-0 flex-col gap-0.5">
+                      <span className="text-body font-semibold text-white">
+                        {t("welcomeGuest")}
+                      </span>
+                      <span className="text-body-small font-medium text-white">
+                        {t("signIn")}
+                      </span>
+                    </span>
+                  </button>
+                )}
 
                 <nav className="flex flex-col">
                   <SheetClose asChild>
@@ -310,6 +365,20 @@ export function MobileAccountSheet({
                       <ChevronRightIcon className="size-5 shrink-0 rtl:rotate-180" />
                     </Link>
                   </SheetClose>
+                  {user ? (
+                    <button
+                      type="button"
+                      disabled={signingOut}
+                      className={ROW_CLASS}
+                      onClick={() => {
+                        setSigningOut(true);
+                        signOut();
+                      }}
+                    >
+                      {signingOut ? t("signingOut") : t("signOut")}
+                      <ChevronRightIcon className="size-5 shrink-0 rtl:rotate-180" />
+                    </button>
+                  ) : null}
                 </nav>
               </div>
             </LayoutWrapper>

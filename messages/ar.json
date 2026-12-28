@@ -26,6 +26,8 @@
     "carBrands": "ماركات السيارات",
     "dealers": "أدرج إيجارك",
     "signIn": "تسجيل الدخول",
+    "signOut": "تسجيل الخروج",
+    "signingOut": "جارٍ تسجيل الخروج...",
     "welcomeGuest": "مرحباً بك كزائر",
     "forDealer": "للتجار",
     "listYourCar": "أدرج سيارتك",
@@ -66,7 +68,6 @@
     "title": "<line>استأجر سيارة</line><line>في {city}</line>",
     "titlePrefix": "استأجر سيارة في",
     "imageAlt": "سيارات فاخرة للإيجار مصطفة عند غروب الشمس في {place}",
-
     "subtitle": "قارن الشركات المصنّعة والطرازات وأنواع السيارات في {country}. أسعار يومية وشهرية بالعملة التي تختارها."
   },
   "Search": {
@@ -76,7 +77,6 @@
     "query": "بحث",
     "queryPlaceholder": "ابحث عن سيارة",
     "toolbarPlaceholder": "صف السيارة التي تبحث عنها",
-
     "anyMake": "أي شركة",
     "anyModel": "أي طراز",
     "anyType": "أي نوع",
@@ -233,7 +233,6 @@
     "perDay": "في اليوم",
     "recommendedCarRentals": "تأجير السيارات الموصى به",
     "rentInTitle": "للإيجار في",
-
     "perMonth": "في الشهر",
     "noDeposit": "بدون تأمين",
     "airport": "التوصيل إلى المطار",
@@ -309,14 +308,12 @@
     "featureCleanTitle": "ملكية نظيفة",
     "featureNoAccidents": "بدون حوادث",
     "viewAllFeatures": "عرض جميع المميزات",
-
     "saferTransactionTitle": "نصائح لإجراء معاملة أكثر أماناً:",
     "saferTransactionTip1": "تحقق من حالة العنصر",
     "saferTransactionTip2": "قابل البائع شخصياً",
     "saferTransactionTip3": "لا تحوّل أموالاً عبر الإنترنت",
     "callNow": "اتصل الآن",
     "continueToWhatsapp": "المتابعة إلى واتساب",
-
     "documentsRequiredTitle": "المستندات المطلوبة",
     "documentsRequiredSubtitle": "يرجى تجهيز المستندات السارية التالية عند استئجار سيارة. تختلف المتطلبات حسب الوجهة وشركة التأجير.",
     "documentsTabLocal": "محلي",
@@ -352,10 +349,8 @@
     "paymentDepositsTitle": "الودائع والمبالغ المستردة",
     "paymentDepositsPreferred": "تُفضَّل الموافقة المسبقة على بطاقة الائتمان للودائع. يُحرَّر المبلغ تلقائياً وقد يوفر حماية مصرفية في حالة النزاعات.",
     "paymentDepositsRefunds": "تستغرق المبالغ المستردة إلى بطاقة خصم أو الدفع النقدي أو التحويل المصرفي وقتاً أطول، وتتطلب معالجة يدوية، وقد تترتب عليها رسوم تحويل ورسوم تحويل العملات. تحقق من مزود الخدمة مسبقاً.",
-
     "horsepower": "القوة الحصانية",
     "fallbackHorsepower": "180 حصان",
-
     "reviewsCount": "{count, plural, zero {لا توجد تقييمات} one {تقييم واحد} two {تقييمان} few {# تقييمات} many {# تقييماً} other {# تقييم}}",
     "openStatus": "مفتوح",
     "closesAt": "يغلق الساعة {time}",
@@ -374,7 +369,6 @@
     "depositPolicy": "سياسة الوديعة",
     "rentalPolicy": "سياسة الإيجار",
     "close": "إغلاق",
-
     "dealerInfoLocation": "معلومات الوكيل والموقع",
     "dealerInfoTitle": "معلومات مستخدم الأعمال",
     "viewMoreDetail": "عرض مزيد من التفاصيل",
@@ -382,7 +376,6 @@
     "carFleet": "أسطول السيارات",
     "listedIn": "مدرج في",
     "paymentModes": "طرق الدفع",
-
     "branchInCity": "الفرع في {city}",
     "branchLocations": "مواقع الفروع",
     "shopTimings": "أوقات العمل",
@@ -415,7 +408,6 @@
     "fallbackAppearance1": "مصابيح أمامية LED",
     "fallbackAppearance2": "عجلات من السبائك المعدنية",
     "fallbackAppearance3": "فتحة سقف بانورامية",
-
     "fallbackMileage": "12,500 كم",
     "fallbackMpg": "22 داخل المدينة / 30 على الطريق السريع",
     "fallbackEngine": "3.0L V6 بتوربو مزدوج",
@@ -865,36 +857,13 @@
     "description": "أدرج سياراتك على RutaRent وتواصل مع المستأجرين مباشرة.",
     "buttonLabel": "عرض خطط مستخدمي الأعمال"
   },
-
   "DealerPlans": {
     "metaTitle": "أدرج أسطول سياراتك",
     "hero": {
       "title": "اجعل سيارتك مصدرًا للدخل",
       "subtitle": "اعرض سياراتك حيث يبحث المستأجرون بالفعل، واستخدم الإعلانات المميزة وتحديثات الإعلانات للحفاظ على ظهورها.",
       "signup": {
-        "button": "سجّل كمستخدم أعمال",
-        "title": "سجّل كمستخدم أعمال",
-        "description": "أخبرنا من يفتح حساب الأعمال.",
-        "firstName": "الاسم الأول",
-        "lastName": "اسم العائلة",
-        "companyName": "اسم الشركة",
-        "whatsappPhone": "رقم واتساب",
-        "whatsappPlaceholder": "50 000 0000",
-        "email": "البريد الإلكتروني",
-        "emailPlaceholder": "name@company.com",
-        "terms": "أوافق على الشروط",
-        "firstNameInvalid": "أدخل الاسم الأول.",
-        "lastNameInvalid": "أدخل اسم العائلة.",
-        "companyNameInvalid": "اسم الشركة طويل جدًا.",
-        "whatsappInvalid": "اختر رمز الدولة وأدخل رقم واتساب صالحًا.",
-        "emailInvalid": "أدخل بريدًا إلكترونيًا صالحًا.",
-        "termsRequired": "وافق على الشروط للمتابعة.",
-        "verifyTitle": "تحقق من بريدك الإلكتروني",
-        "verifyBody": "تحقق من عنوان بريدك الإلكتروني لتفعيل حسابك.",
-        "verifySent": "أرسلنا تعليمات التحقق إلى <address>{email}</address>.",
-        "verifyMissing": "لم يصلك البريد؟",
-        "verifyResend": "إعادة إرسال البريد",
-        "verifyResent": "أرسلنا بريد التحقق مرة أخرى إلى {email}."
+        "button": "سجّل كمستخدم أعمال"
       }
     },
     "plans": {
@@ -1017,7 +986,6 @@
       }
     }
   },
-
   "RoadRules": {
     "breadcrumb": {
       "ariaLabel": "مسار التنقل",
@@ -1055,7 +1023,6 @@
     "SAR": "ريال سعودي",
     "MAD": "درهم مغربي"
   },
-
   "Contact": {
     "metaTitle": "تواصل معنا",
     "title": "نحن على بعد محادثة واحدة",
@@ -1079,7 +1046,6 @@
     "phonePlaceholder": "+92 339 0500 659",
     "messagePlaceholder": "كيف يمكنني مساعدتك؟"
   },
-
   "AboutUs": {
     "metaTitle": "من نحن",
     "heroTitle": "تأجير السيارات، أصبح أسهل.",
@@ -1131,7 +1097,11 @@
     "heroImageAlt": "شخص ينظر إلى غروب الشمس من المقعد الخلفي لسيارة",
     "marketplaceImageAlt": "منظر جوي لحرم تأجير مع سيارات متوقفة"
   },
-
+  "Auth": {
+    "signInTitle": "تسجيل الدخول",
+    "unableToSignIn": "تعذر إكمال تسجيل الدخول.",
+    "retry": "حاول مرة أخرى"
+  },
   "Profile": {
     "metaTitle": "ملفي الشخصي",
     "breadcrumb": "مسار التنقل",
@@ -1169,7 +1139,6 @@
     "showPassword": "إظهار كلمة المرور",
     "hidePassword": "إخفاء كلمة المرور"
   },
-
   "Wishlist": {
     "metaTitle": "مفضلتي",
     "breadcrumbWishlist": "المفضلة",

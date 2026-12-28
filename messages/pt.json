@@ -26,6 +26,8 @@
     "carBrands": "Marcas de carros",
     "dealers": "Anuncie o seu aluguer",
     "signIn": "Iniciar sessão",
+    "signOut": "Terminar sessão",
+    "signingOut": "A terminar sessão...",
     "welcomeGuest": "Bem-vindo, convidado",
     "forDealer": "Para parceiros",
     "listYourCar": "Anuncie o seu carro",
@@ -66,7 +68,6 @@
     "title": "<line>Alugue um carro</line><line>em {city}</line>",
     "titlePrefix": "Alugue um carro em",
     "imageAlt": "Carros de luxo para alugar alinhados ao pôr do sol em {place}",
-
     "subtitle": "Compare marcas, modelos e tipos de carro em {country}. Preços diários e mensais, na moeda que escolher."
   },
   "Search": {
@@ -76,7 +77,6 @@
     "query": "Pesquisar",
     "queryPlaceholder": "Procurar um carro",
     "toolbarPlaceholder": "Descreva o carro que você está procurando",
-
     "anyMake": "Qualquer marca",
     "anyModel": "Qualquer modelo",
     "anyType": "Qualquer tipo",
@@ -94,7 +94,6 @@
       "sevenSeater": "7 lugares"
     }
   },
-
   "BodyTypes": {
     "title": "Explore carros do seu jeito",
     "suv": "Aluguel de SUV",
@@ -224,7 +223,6 @@
       }
     }
   },
-
   "Listings": {
     "featured": "Destaque",
     "loadingListing": "A carregar o anúncio",
@@ -234,7 +232,6 @@
     "perDay": "por dia",
     "recommendedCarRentals": "Alugueres de carros recomendados",
     "rentInTitle": "para alugar em",
-
     "perMonth": "por mês",
     "noDeposit": "Sem caução",
     "airport": "Entrega no aeroporto",
@@ -322,14 +319,12 @@
     "featureCleanTitle": "Registo limpo",
     "featureNoAccidents": "Sem acidentes",
     "viewAllFeatures": "Ver todas as características",
-
     "saferTransactionTitle": "Dicas para uma transação mais segura:",
     "saferTransactionTip1": "Verifique a condição do item",
     "saferTransactionTip2": "Encontre o vendedor pessoalmente",
     "saferTransactionTip3": "Não transfira dinheiro online",
     "callNow": "Ligar agora",
     "continueToWhatsapp": "Continuar para o WhatsApp",
-
     "documentsRequiredTitle": "Documentos necessários",
     "documentsRequiredSubtitle": "Tenha os seguintes documentos válidos em mãos ao alugar um carro. Os requisitos variam de acordo com o destino e a locadora.",
     "documentsTabLocal": "Local",
@@ -365,10 +360,8 @@
     "paymentDepositsTitle": "Depósitos e reembolsos",
     "paymentDepositsPreferred": "A pré-autorização por cartão de crédito é preferida para depósitos. É libertada automaticamente e pode oferecer proteção bancária em caso de litígio.",
     "paymentDepositsRefunds": "Os reembolsos para um cartão de débito, dinheiro ou transferência bancária demoram mais, exigem processamento manual e podem implicar taxas de transferência e conversão de moeda. Confirme antecipadamente com o seu fornecedor.",
-
     "horsepower": "Potência",
     "fallbackHorsepower": "180 cv",
-
     "reviewsCount": "{count, plural, one {# avaliação} other {# avaliações}}",
     "openStatus": "Aberto",
     "closesAt": "Fecha às {time}",
@@ -387,7 +380,6 @@
     "dealerInfoLocation": "Informações e localização do fornecedor",
     "branchPickup": "Retirada na filial",
     "deliveryToYou": "Entrega até você",
-
     "fallbackMileage": "12.500 km",
     "fallbackMpg": "22 cidade / 30 estrada",
     "fallbackEngine": "3.0L V6 Twin-Turbo",
@@ -437,19 +429,16 @@
     "fallbackAppearance1": "Faróis LED",
     "fallbackAppearance2": "Jantes de liga leve",
     "fallbackAppearance3": "Teto de abrir panorâmico",
-
     "companyEmptyFilteredTitle": "Nenhum carro da {company} corresponde aos filtros selecionados.",
     "companyEmptyFilteredBody": "Experimente limpar ou ajustar os filtros para ver mais veículos da {company}.",
     "companyEmptyDefaultTitle": "Não há carros disponíveis da {company} em {city} neste momento.",
     "companyEmptyDefaultBody": "Volte mais tarde ou explore todos os carros de aluguer em {city}.",
     "browseAllCityCars": "Ver todos os carros em {city}",
-
     "fallbackDealerCityCountry": "{city}, Paquistão",
     "fallbackListedIn1": "Aluguel de carros esportivos em Model Town",
     "fallbackPaymentModes": "Dinheiro, cartão de crédito, cartão de débito, crypto",
     "fallbackAboutDealer": "Descubra luxo e conforto com {name}, a sua melhor escolha para aluguel de carros em {city}. Seja você residente ou visitante, nosso objetivo é tornar o aluguel de um automóvel premium simples e agradável. Nossa equipe experiente e conhecedora está dedicada a ouvir suas necessidades e recomendar o veículo ideal para a sua viagem, garantindo uma combinação perfeita de estilo, luxo e conveniência."
   },
-
   "SearchToolbar": {
     "zeroDeposit": "Sem caução",
     "monthly": "Mensal",
@@ -712,7 +701,6 @@
     "carFeatures": "Características do carro",
     "exteriorCarColor": "Cor exterior do carro"
   },
-
   "PrivacyPolicy": {
     "breadcrumb": {
       "ariaLabel": "Navegação estrutural",
@@ -868,36 +856,13 @@
     "description": "Anuncie seus carros na RutaRent e alcance os clientes diretamente.",
     "buttonLabel": "Ver planos para utilizadores empresariais"
   },
-
   "DealerPlans": {
     "metaTitle": "Anuncie Sua Frota",
     "hero": {
       "title": "Faça Seu Carro Gerar Renda",
       "subtitle": "Anuncie seus carros onde os locatários já estão pesquisando e use destaques e atualizações para manter seus anúncios visíveis.",
       "signup": {
-        "button": "Registe-se como utilizador empresarial",
-        "title": "Registe-se como utilizador empresarial",
-        "description": "Diga-nos quem abre a conta empresarial.",
-        "firstName": "Nome",
-        "lastName": "Apelido",
-        "companyName": "Nome da empresa",
-        "whatsappPhone": "Número de WhatsApp",
-        "whatsappPlaceholder": "50 000 0000",
-        "email": "E-mail",
-        "emailPlaceholder": "nome@empresa.com",
-        "terms": "Aceito os termos",
-        "firstNameInvalid": "Introduza um nome.",
-        "lastNameInvalid": "Introduza um apelido.",
-        "companyNameInvalid": "O nome da empresa é demasiado longo.",
-        "whatsappInvalid": "Escolha o indicativo do país e introduza um número de WhatsApp válido.",
-        "emailInvalid": "Introduza um e-mail válido.",
-        "termsRequired": "Aceite os termos para continuar.",
-        "verifyTitle": "Verifique o seu e-mail",
-        "verifyBody": "Verifique o seu e-mail para ativar a sua conta.",
-        "verifySent": "Enviámos as instruções de verificação para <address>{email}</address>.",
-        "verifyMissing": "Não recebeu o e-mail?",
-        "verifyResend": "Reenviar o e-mail",
-        "verifyResent": "Enviámos outro e-mail de verificação para {email}."
+        "button": "Registe-se como utilizador empresarial"
       }
     },
     "plans": {
@@ -1020,7 +985,6 @@
       }
     }
   },
-
   "RoadRules": {
     "breadcrumb": {
       "ariaLabel": "Trilha de navegação",
@@ -1058,7 +1022,6 @@
     "SAR": "Rial saudita",
     "MAD": "Dirham marroquino"
   },
-
   "Contact": {
     "metaTitle": "Contacte-nos",
     "title": "Estamos a uma conversa de distância",
@@ -1082,7 +1045,6 @@
     "phonePlaceholder": "+92 339 0500 659",
     "messagePlaceholder": "Em que posso ajudar?"
   },
-
   "AboutUs": {
     "metaTitle": "Sobre nós",
     "heroTitle": "Aluguer de carros, mais fácil.",
@@ -1134,7 +1096,11 @@
     "heroImageAlt": "Pessoa a olhar para o pôr do sol a partir do banco de trás de um carro",
     "marketplaceImageAlt": "Vista aérea de um campus de aluguer com carros estacionados"
   },
-
+  "Auth": {
+    "signInTitle": "Iniciar sessão",
+    "unableToSignIn": "Não foi possível concluir o início de sessão.",
+    "retry": "Tentar novamente"
+  },
   "Profile": {
     "metaTitle": "O meu perfil",
     "breadcrumb": "Navegação",
@@ -1172,7 +1138,6 @@
     "showPassword": "Mostrar palavra-passe",
     "hidePassword": "Ocultar palavra-passe"
   },
-
   "Wishlist": {
     "metaTitle": "Os meus favoritos",
     "breadcrumbWishlist": "Favoritos",

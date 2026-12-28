@@ -27,6 +27,8 @@
     "carBrands": "Marques de voitures",
     "dealers": "Publiez votre location",
     "signIn": "Se connecter",
+    "signOut": "Se déconnecter",
+    "signingOut": "Déconnexion...",
     "welcomeGuest": "Bienvenue, invité",
     "forDealer": "Pour les loueurs",
     "listYourCar": "Proposez votre voiture",
@@ -67,7 +69,6 @@
     "title": "<line>Louer une voiture</line><line>à {city}</line>",
     "titlePrefix": "Louer une voiture à",
     "imageAlt": "Voitures de location de luxe alignées au coucher du soleil à {place}",
-
     "subtitle": "Comparez marques, modèles et types de voiture en {country}. Tarifs journaliers et mensuels, dans la devise de votre choix."
   },
   "Search": {
@@ -77,7 +78,6 @@
     "query": "Recherche",
     "queryPlaceholder": "Rechercher une voiture",
     "toolbarPlaceholder": "Décrivez la voiture que vous recherchez",
-
     "anyMake": "Toutes les marques",
     "anyModel": "Tous les modèles",
     "anyType": "Tous les types",
@@ -224,7 +224,6 @@
       }
     }
   },
-
   "Listings": {
     "featured": "En vedette",
     "loadingListing": "Chargement de l'annonce",
@@ -234,7 +233,6 @@
     "perDay": "par jour",
     "recommendedCarRentals": "Locations de voitures recommandées",
     "rentInTitle": "à louer à",
-
     "perMonth": "par mois",
     "viewOfferLabel": "Voir l'offre",
     "noDeposit": "Sans caution",
@@ -307,14 +305,12 @@
     "featureCleanTitle": "Historique vierge",
     "featureNoAccidents": "Aucun accident",
     "viewAllFeatures": "Voir tous les équipements",
-
     "saferTransactionTitle": "Conseils pour une transaction plus sûre :",
     "saferTransactionTip1": "Vérifiez l'état de l'article",
     "saferTransactionTip2": "Rencontrez le vendeur en personne",
     "saferTransactionTip3": "Ne virez pas d'argent en ligne",
     "callNow": "Appeler maintenant",
     "continueToWhatsapp": "Continuer vers WhatsApp",
-
     "documentsRequiredTitle": "Documents requis",
     "documentsRequiredSubtitle": "Veuillez préparer les documents valides suivants lors de la location d'une voiture. Les exigences varient selon la destination et le prestataire de location.",
     "documentsTabLocal": "Local",
@@ -350,10 +346,8 @@
     "paymentDepositsTitle": "Dépôts et remboursements",
     "paymentDepositsPreferred": "La préautorisation par carte de crédit est privilégiée pour les dépôts. Elle est libérée automatiquement et peut offrir une protection bancaire en cas de litige.",
     "paymentDepositsRefunds": "Les remboursements vers une carte de débit, en espèces ou par virement bancaire prennent plus de temps, nécessitent un traitement manuel et peuvent entraîner des frais de transfert et de conversion de devises. Vérifiez auprès de votre prestataire à l'avance.",
-
     "horsepower": "Puissance",
     "fallbackHorsepower": "180 ch",
-
     "reviewsCount": "{count, plural, one {# avis} other {# avis}}",
     "openStatus": "Ouvert",
     "closesAt": "Ferme à {time}",
@@ -372,7 +366,6 @@
     "dealerInfoLocation": "Infos et localisation de l'agence",
     "branchPickup": "Retrait en agence",
     "deliveryToYou": "Livraison chez vous",
-
     "fallbackMileage": "12 500 km",
     "fallbackMpg": "22 ville / 30 autoroute",
     "fallbackEngine": "3.0L V6 Twin-Turbo",
@@ -437,13 +430,11 @@
     "fallbackAppearance1": "Phares à LED",
     "fallbackAppearance2": "Jantes en alliage",
     "fallbackAppearance3": "Toit ouvrant panoramique",
-
     "companyEmptyFilteredTitle": "Aucune voiture de {company} ne correspond aux filtres sélectionnés.",
     "companyEmptyFilteredBody": "Essayez de supprimer ou de modifier vos filtres pour voir davantage de véhicules de {company}.",
     "companyEmptyDefaultTitle": "Aucune voiture de {company} n'est actuellement disponible à {city}.",
     "companyEmptyDefaultBody": "Veuillez revenir plus tard ou consulter toutes les voitures de location à {city}.",
     "browseAllCityCars": "Voir toutes les voitures à {city}",
-
     "fallbackDealerCityCountry": "{city}, Pakistan",
     "fallbackListedIn1": "Location de voitures de sport à Model Town",
     "fallbackPaymentModes": "Espèces, carte de crédit, carte de débit, crypto",
@@ -842,36 +833,13 @@
     "description": "Publiez vos voitures sur RutaRent et touchez directement les locataires.",
     "buttonLabel": "Voir les forfaits pour utilisateurs professionnels"
   },
-
   "DealerPlans": {
     "metaTitle": "Publiez Votre Flotte",
     "hero": {
       "title": "Faites Rapporter Votre Voiture",
       "subtitle": "Publiez vos voitures là où les locataires effectuent déjà leurs recherches, puis utilisez les mises en avant et les actualisations pour maintenir leur visibilité.",
       "signup": {
-        "button": "Inscription en tant qu'utilisateur professionnel",
-        "title": "Inscription en tant qu'utilisateur professionnel",
-        "description": "Indiquez qui ouvre le compte professionnel.",
-        "firstName": "Prénom",
-        "lastName": "Nom",
-        "companyName": "Nom de l'entreprise",
-        "whatsappPhone": "Numéro WhatsApp",
-        "whatsappPlaceholder": "50 000 0000",
-        "email": "E-mail",
-        "emailPlaceholder": "nom@entreprise.com",
-        "terms": "J'accepte les conditions",
-        "firstNameInvalid": "Saisissez un prénom.",
-        "lastNameInvalid": "Saisissez un nom.",
-        "companyNameInvalid": "Le nom de l'entreprise est trop long.",
-        "whatsappInvalid": "Choisissez l'indicatif pays et saisissez un numéro WhatsApp valide.",
-        "emailInvalid": "Saisissez un e-mail valide.",
-        "termsRequired": "Acceptez les conditions pour continuer.",
-        "verifyTitle": "Vérifiez votre e-mail",
-        "verifyBody": "Vérifiez votre adresse e-mail pour activer votre compte.",
-        "verifySent": "Nous avons envoyé les instructions de vérification à <address>{email}</address>.",
-        "verifyMissing": "Vous ne l'avez pas reçu ?",
-        "verifyResend": "Renvoyer l'e-mail",
-        "verifyResent": "Nous avons renvoyé l'e-mail de vérification à {email}."
+        "button": "Inscription en tant qu'utilisateur professionnel"
       }
     },
     "plans": {
@@ -994,7 +962,6 @@
       }
     }
   },
-
   "paymentModesLabel": "Modes de paiement",
   "paymentModes": {
     "title": "Modes de paiement",
@@ -1056,7 +1023,6 @@
     "SAR": "Riyal saoudien",
     "MAD": "Dirham marocain"
   },
-
   "Contact": {
     "metaTitle": "Nous contacter",
     "title": "Nous sommes à une conversation de vous",
@@ -1080,7 +1046,6 @@
     "phonePlaceholder": "+92 339 0500 659",
     "messagePlaceholder": "Comment puis-je vous aider ?"
   },
-
   "AboutUs": {
     "metaTitle": "À propos",
     "heroTitle": "La location de voitures, en plus simple.",
@@ -1132,7 +1097,11 @@
     "heroImageAlt": "Personne regardant le coucher du soleil depuis la banquette arrière d'une voiture",
     "marketplaceImageAlt": "Vue aérienne d'un campus de location avec des voitures garées"
   },
-
+  "Auth": {
+    "signInTitle": "Connexion",
+    "unableToSignIn": "La connexion n'a pas pu être terminée.",
+    "retry": "Réessayer"
+  },
   "Profile": {
     "metaTitle": "Mon profil",
     "breadcrumb": "Fil d'Ariane",
@@ -1170,7 +1139,6 @@
     "showPassword": "Afficher le mot de passe",
     "hidePassword": "Masquer le mot de passe"
   },
-
   "Wishlist": {
     "metaTitle": "Mes favoris",
     "breadcrumbWishlist": "Favoris",

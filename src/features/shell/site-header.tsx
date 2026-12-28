@@ -1,19 +1,14 @@
 import { Suspense } from "react";
-import { UserRoundIcon } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 
 import type { AppLocale } from "@/domain/geo/locales";
 import { getMarket, localize, type Market } from "@/domain/geo/markets";
 import { HeaderMenu } from "@/components/header/header-menu";
-import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
+import { HeaderAccount } from "@/features/auth/header-account";
 import { HeaderNav } from "@/features/shell/header-nav";
 import { HeaderShell, HeaderShellFromUrl } from "@/features/shell/header-shell";
-import {
-  HEADER_FG,
-  HEADER_FG_HOVER,
-  HEADER_NAV_FALLBACK,
-} from "@/features/shell/header-tone";
+import { HEADER_NAV_FALLBACK } from "@/features/shell/header-tone";
 import type { MarketGroup } from "@/features/shell/market-group";
 import { MobileAccountSheet } from "@/features/shell/mobile-account-sheet";
 import { SiteLogo } from "@/features/shell/site-logo";
@@ -34,7 +29,6 @@ async function Preferences({
   scope: "city" | "country";
   groups: MarketGroup[];
 }) {
-  const t = await getTranslations({ locale, namespace: "Header" });
   const chosen = await readStoredMarket();
   const market =
     chosen ?? pageMarket ?? getMarket(site.defaultCountry, site.defaultCity);
@@ -70,17 +64,7 @@ async function Preferences({
         active={active}
       />
 
-      <Button
-        asChild
-        variant="ghost"
-        size="sm"
-        className={`hidden border-none bg-transparent lg:inline-flex lg:h-9 lg:gap-2 lg:px-2 ${HEADER_FG} ${HEADER_FG_HOVER}`}
-      >
-        <Link href="/profile" className="flex items-center justify-center gap-2">
-          <UserRoundIcon className="size-6 shrink-0" aria-hidden />
-          <span className="whitespace-nowrap">{t("signIn")}</span>
-        </Link>
-      </Button>
+      <HeaderAccount />
     </div>
   );
 }
