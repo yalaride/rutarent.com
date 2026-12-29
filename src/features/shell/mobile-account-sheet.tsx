@@ -144,8 +144,16 @@ export function MobileAccountSheet({
       if (regionChanged) {
         await setPreferredMarket(draftRegion.country, draftRegion.city);
         const prefix = draftLocale === DEFAULT_LOCALE ? "" : `/${draftLocale}`;
+        const onBlog = pathname === "/blog" || pathname.startsWith("/blog/");
+        const countryChanged =
+          draftRegion.country !== (active?.country ?? "");
+        const nextPath = onBlog
+          ? countryChanged
+            ? "/blog"
+            : `${pathname}${window.location.search}`
+          : cityRentPath(draftRegion.city);
         const destination = new URL(
-          `${prefix}${cityRentPath(draftRegion.city)}`,
+          `${prefix}${nextPath}`,
           window.location.origin,
         );
         window.location.assign(destination.href);

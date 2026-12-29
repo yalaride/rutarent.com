@@ -16,3 +16,4 @@ Public marketplace. Read `docs/architecture.md` before adding features.
 - Do not import `src/domain/catalog/fleet.ts` into a Client Component.
 - `API_BASE_URL` switches the repository from the fixture catalog to NestJS.
 - UI copy is in `messages/`. A new locale has to land in `LOCALES`, every `LocalizedName`, and a message file together.
+- Blog CMS reads go through `src/server/sanity`. Studio is `/studio`. See `docs/sanity.md`.

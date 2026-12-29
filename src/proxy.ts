@@ -62,5 +62,5 @@ function splitLocale(pathname: string): { locale: AppLocale; slug: string[] } {
 }
 
 export const config = {
-  matcher: "/((?!api|_next|_vercel|.*\\..*).*)",
+  matcher: "/((?!api|studio|_next|_vercel|.*\\..*).*)",
 };

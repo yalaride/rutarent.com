@@ -62,12 +62,9 @@
     }
   },
   "Hero": {
-    "eyebrow": "Empresas locais. Sem taxa da plataforma.",
     "title": "<line>Alugue um carro</line><line>em {city}</line>",
-    "titlePrefix": "Alugue um carro em",
-    "imageAlt": "Carros de luxo para alugar alinhados ao pôr do sol em {place}",
-
-    "subtitle": "Compare marcas, modelos e tipos de carro em {country}. Preços diários e mensais, na moeda que escolher."
+    "driveTitle": "<line>Encontre o seu caminho.</line><line>Evite as taxas.</line>",
+    "imageAlt": "Vista aérea de um carro numa estrada costeira em {place}"
   },
   "Search": {
     "make": "Marca",
@@ -76,7 +73,6 @@
     "query": "Pesquisar",
     "queryPlaceholder": "Procurar um carro",
     "toolbarPlaceholder": "Descreva o carro que você está procurando",
-
     "anyMake": "Qualquer marca",
     "anyModel": "Qualquer modelo",
     "anyType": "Qualquer tipo",
@@ -94,9 +90,8 @@
       "sevenSeater": "7 lugares"
     }
   },
-
   "BodyTypes": {
-    "title": "Explore carros do seu jeito",
+    "title": "Explore carros em {city}",
     "suv": "Aluguel de SUV",
     "sports": "Aluguel de carros esportivos",
     "crossover": "Aluguel de crossover",
@@ -224,7 +219,6 @@
       }
     }
   },
-
   "Listings": {
     "featured": "Destaque",
     "loadingListing": "A carregar o anúncio",
@@ -234,7 +228,6 @@
     "perDay": "por dia",
     "recommendedCarRentals": "Alugueres de carros recomendados",
     "rentInTitle": "para alugar em",
-
     "perMonth": "por mês",
     "noDeposit": "Sem caução",
     "airport": "Entrega no aeroporto",
@@ -322,14 +315,12 @@
     "featureCleanTitle": "Registo limpo",
     "featureNoAccidents": "Sem acidentes",
     "viewAllFeatures": "Ver todas as características",
-
     "saferTransactionTitle": "Dicas para uma transação mais segura:",
     "saferTransactionTip1": "Verifique a condição do item",
     "saferTransactionTip2": "Encontre o vendedor pessoalmente",
     "saferTransactionTip3": "Não transfira dinheiro online",
     "callNow": "Ligar agora",
     "continueToWhatsapp": "Continuar para o WhatsApp",
-
     "documentsRequiredTitle": "Documentos necessários",
     "documentsRequiredSubtitle": "Tenha os seguintes documentos válidos em mãos ao alugar um carro. Os requisitos variam de acordo com o destino e a locadora.",
     "documentsTabLocal": "Local",
@@ -365,10 +356,8 @@
     "paymentDepositsTitle": "Depósitos e reembolsos",
     "paymentDepositsPreferred": "A pré-autorização por cartão de crédito é preferida para depósitos. É libertada automaticamente e pode oferecer proteção bancária em caso de litígio.",
     "paymentDepositsRefunds": "Os reembolsos para um cartão de débito, dinheiro ou transferência bancária demoram mais, exigem processamento manual e podem implicar taxas de transferência e conversão de moeda. Confirme antecipadamente com o seu fornecedor.",
-
     "horsepower": "Potência",
     "fallbackHorsepower": "180 cv",
-
     "reviewsCount": "{count, plural, one {# avaliação} other {# avaliações}}",
     "openStatus": "Aberto",
     "closesAt": "Fecha às {time}",
@@ -387,7 +376,6 @@
     "dealerInfoLocation": "Informações e localização do fornecedor",
     "branchPickup": "Retirada na filial",
     "deliveryToYou": "Entrega até você",
-
     "fallbackMileage": "12.500 km",
     "fallbackMpg": "22 cidade / 30 estrada",
     "fallbackEngine": "3.0L V6 Twin-Turbo",
@@ -437,19 +425,16 @@
     "fallbackAppearance1": "Faróis LED",
     "fallbackAppearance2": "Jantes de liga leve",
     "fallbackAppearance3": "Teto de abrir panorâmico",
-
     "companyEmptyFilteredTitle": "Nenhum carro da {company} corresponde aos filtros selecionados.",
     "companyEmptyFilteredBody": "Experimente limpar ou ajustar os filtros para ver mais veículos da {company}.",
     "companyEmptyDefaultTitle": "Não há carros disponíveis da {company} em {city} neste momento.",
     "companyEmptyDefaultBody": "Volte mais tarde ou explore todos os carros de aluguer em {city}.",
     "browseAllCityCars": "Ver todos os carros em {city}",
-
     "fallbackDealerCityCountry": "{city}, Paquistão",
     "fallbackListedIn1": "Aluguel de carros esportivos em Model Town",
     "fallbackPaymentModes": "Dinheiro, cartão de crédito, cartão de débito, crypto",
     "fallbackAboutDealer": "Descubra luxo e conforto com {name}, a sua melhor escolha para aluguel de carros em {city}. Seja você residente ou visitante, nosso objetivo é tornar o aluguel de um automóvel premium simples e agradável. Nossa equipe experiente e conhecedora está dedicada a ouvir suas necessidades e recomendar o veículo ideal para a sua viagem, garantindo uma combinação perfeita de estilo, luxo e conveniência."
   },
-
   "SearchToolbar": {
     "zeroDeposit": "Sem caução",
     "monthly": "Mensal",
@@ -490,13 +475,40 @@
     "subtitle": "Tome decisões bem informadas com guias práticos, comparações e conteúdos especializados pensados para todo comprador de carro.",
     "viewAll": "Ver tudo",
     "readTime": "{minutes} min de leitura",
-    "fallbackPosts": {
-      "post1Title": "Como comprar um carro usado sem pagar caro demais",
-      "post1Date": "Julho de 2026",
-      "post2Title": "Entenda o financiamento de veículos",
-      "post2Date": "Julho de 2026",
-      "post3Title": "Checklist para comprar um carro usado",
-      "post3Date": "Julho de 2026"
+    "page": {
+      "metaTitle": "Blog",
+      "heroTitle": "Dicas de aluguel de carros e guias de viagem",
+      "heroSubtitle": "Planeje a próxima viagem com dicas práticas de aluguel, guias de destino e regras de trânsito locais.",
+      "searchPlaceholder": "Pesquise guias, cidades e dicas",
+      "search": "Pesquisar",
+      "featuredGuide": "Guia em destaque",
+      "readGuide": "Ler o guia",
+      "browseByCategory": "Navegar por categoria",
+      "allArticles": "Todos os artigos",
+      "articleCount": "{count, plural, one {# artigo} other {# artigos}}",
+      "byAuthor": "Por {name}",
+      "readMore": "Ler mais",
+      "empty": "Nenhum guia corresponde a essa pesquisa.",
+      "categoryEmpty": "Ainda não há guias nesta categoria.",
+      "countryEmpty": "Ainda não há guias para este país.",
+      "home": "Início",
+      "breadcrumb": "Navegação estrutural",
+      "inThisGuide": "Neste guia",
+      "authorRole": "Autor",
+      "moreInCategory": "Mais em {category}",
+      "share": "Partilhar este guia",
+      "copyLink": "Copiar ligação",
+      "copied": "Ligação copiada"
+    },
+    "author": {
+      "postsTitle": "Guias de {name}",
+      "empty": "Este autor ainda não publicou um guia.",
+      "socials": "Redes sociais",
+      "articles": "{count, plural, one {# artigo} other {# artigos}}",
+      "seeMore": "Ver mais",
+      "linkedin": "LinkedIn",
+      "instagram": "Instagram",
+      "facebook": "Facebook"
     }
   },
   "SearchSeo": {
@@ -581,6 +593,54 @@
       "weekly": "Aluguel de carro semanal em {city}"
     }
   },
+  "RentalGuide": {
+    "title": "Aluguel de carro na Costa Rica",
+    "intro": "Está a planear visitar a Costa Rica? A RutaRent ajuda-o a conhecer as melhores opções de aluguer de carro na Costa Rica. Alugar um carro dá-lhe mais flexibilidade e liberdade para viajar e explorar as praias, parques nacionais, montanhas, cidades e outros locais famosos do país. Pode viajar ao seu ritmo, sem depender de tours organizados nem de transportes públicos.",
+    "locationsTitle": "Onde pode alugar um carro na Costa Rica?",
+    "locationsIntro": "Há muitos destinos que podem ser explorados neste país. Pode escolher o local de aluguer de acordo com os seus planos de viagem e os sítios que quer visitar. Estas são algumas localizações que pode visitar depois de alugar um veículo:",
+    "colLocation": "Localização",
+    "colWhyVisit": "Porque visitar",
+    "colAttractions": "Atrações famosas",
+    "seeMore": "Ver mais",
+    "seeLess": "Ver menos",
+    "locations": {
+      "sanJose": {
+        "name": "San José",
+        "whyVisit": "Explore a capital e viaje para outras partes do país",
+        "attractions": "Teatro Nacional da Costa Rica, Mercado Central e vulcão Poás."
+      },
+      "liberia": {
+        "name": "Liberia",
+        "whyVisit": "Aceda às praias de Guanacaste e a destinos próximos.",
+        "attractions": "Parque Nacional Rincón de la Vieja e cascata Llanos de Cortés."
+      },
+      "laFortuna": {
+        "name": "La Fortuna",
+        "whyVisit": "Desfrute de atividades ao ar livre e visite vulcões e águas termais",
+        "attractions": "Parque Nacional do Vulcão Arenal, cascata de La Fortuna e lago Arenal."
+      },
+      "jaco": {
+        "name": "Jacó",
+        "whyVisit": "Visite a vila costeira para atividades de praia como o surf",
+        "attractions": "Praia de Jacó, Parque Nacional Carara e Playa Hermosa."
+      },
+      "tamarindo": {
+        "name": "Tamarindo",
+        "whyVisit": "Desfrute do surf, das férias de praia e da vida selvagem costeira",
+        "attractions": "Praia de Tamarindo, Playa Langosta e Parque Marinho Nacional Las Baulas."
+      },
+      "manuelAntonio": {
+        "name": "Manuel Antonio",
+        "whyVisit": "Explore praias tropicais e floresta rica em vida selvagem",
+        "attractions": "Parque Nacional Manuel Antonio, Playa Espadilla e praia Biesanz."
+      },
+      "santaTeresa": {
+        "name": "Santa Teresa",
+        "whyVisit": "Viva um ambiente de praia descontraído",
+        "attractions": "Praia de Santa Teresa, Playa Carmen e Mal País."
+      }
+    }
+  },
   "Faq": {
     "title": "Tudo o que você precisa saber",
     "subtitle": "Gerencie o estoque, acompanhe as consultas de compradores e mantenha o controle em um único painel fácil de usar.",
@@ -640,6 +700,7 @@
     "companyTitle": "Empresa",
     "aboutUs": "Sobre nós",
     "contactUs": "Fale conosco",
+    "blog": "Blog",
     "joinAsDealer": "Registe-se como utilizador empresarial",
     "dealerLogin": "Login do utilizador empresarial",
     "legalTitle": "Jurídico",
@@ -712,7 +773,6 @@
     "carFeatures": "Características do carro",
     "exteriorCarColor": "Cor exterior do carro"
   },
-
   "PrivacyPolicy": {
     "breadcrumb": {
       "ariaLabel": "Navegação estrutural",
@@ -868,7 +928,6 @@
     "description": "Anuncie seus carros na RutaRent e alcance os clientes diretamente.",
     "buttonLabel": "Ver planos para utilizadores empresariais"
   },
-
   "DealerPlans": {
     "metaTitle": "Anuncie Sua Frota",
     "hero": {
@@ -1020,7 +1079,6 @@
       }
     }
   },
-
   "RoadRules": {
     "breadcrumb": {
       "ariaLabel": "Trilha de navegação",
@@ -1058,7 +1116,6 @@
     "SAR": "Rial saudita",
     "MAD": "Dirham marroquino"
   },
-
   "Contact": {
     "metaTitle": "Contacte-nos",
     "title": "Estamos a uma conversa de distância",
@@ -1082,7 +1139,6 @@
     "phonePlaceholder": "+92 339 0500 659",
     "messagePlaceholder": "Em que posso ajudar?"
   },
-
   "AboutUs": {
     "metaTitle": "Sobre nós",
     "heroTitle": "Aluguer de carros, mais fácil.",
@@ -1134,7 +1190,6 @@
     "heroImageAlt": "Pessoa a olhar para o pôr do sol a partir do banco de trás de um carro",
     "marketplaceImageAlt": "Vista aérea de um campus de aluguer com carros estacionados"
   },
-
   "Profile": {
     "metaTitle": "O meu perfil",
     "breadcrumb": "Navegação",
@@ -1172,7 +1227,6 @@
     "showPassword": "Mostrar palavra-passe",
     "hidePassword": "Ocultar palavra-passe"
   },
-
   "Wishlist": {
     "metaTitle": "Os meus favoritos",
     "breadcrumbWishlist": "Favoritos",
