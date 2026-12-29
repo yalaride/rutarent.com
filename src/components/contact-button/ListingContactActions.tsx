@@ -8,6 +8,7 @@ import { useTranslations } from "next-intl";
 
 import { ShieldIcon } from "@/components/icons";
 import { Button } from "@/components/ui/button";
+import { trackListingEvent } from "@/features/catalog/track-listing-event";
 
 export type ContactModalMode = "call" | "whatsapp" | null;
 
@@ -29,6 +30,7 @@ export type ListingContactModalProps = {
   phoneHref: string;
   whatsappHref: string;
   hasWhatsappNumber?: boolean;
+  listingId?: string;
   labels?: ContactModalLabels;
 };
 
@@ -40,6 +42,7 @@ export function ListingContactModal({
   phoneHref,
   whatsappHref,
   hasWhatsappNumber = true,
+  listingId,
   labels,
 }: ListingContactModalProps) {
   const t = useTranslations("Listings");
@@ -165,7 +168,18 @@ export function ListingContactModal({
             size="lg"
             className="w-full rounded-full px-4 no-underline"
           >
-            <a href={phoneHref} onClick={onClose}>
+            <a
+              href={phoneHref}
+              onClick={() => {
+                if (listingId) {
+                  trackListingEvent("listing_conversion_click", listingId, {
+                    surface: "detail",
+                    action: "call",
+                  });
+                }
+                onClose();
+              }}
+            >
               <Image
                 unoptimized
                 src="/icons/phone.svg"
@@ -189,7 +203,15 @@ export function ListingContactModal({
               href={whatsappHref}
               target={hasWhatsappNumber ? "_blank" : undefined}
               rel={hasWhatsappNumber ? "noopener noreferrer" : undefined}
-              onClick={onClose}
+              onClick={() => {
+                if (listingId) {
+                  trackListingEvent("listing_conversion_click", listingId, {
+                    surface: "detail",
+                    action: "whatsapp",
+                  });
+                }
+                onClose();
+              }}
             >
               <Image
                 unoptimized
@@ -216,6 +238,7 @@ export function ListingContactActions({
   phoneHref,
   whatsappHref,
   hasWhatsappNumber,
+  listingId,
   labels,
   className = "grid grid-cols-2 gap-[var(--spacing-space-12)]",
 }: {
@@ -224,6 +247,7 @@ export function ListingContactActions({
   phoneHref: string;
   whatsappHref: string;
   hasWhatsappNumber?: boolean;
+  listingId?: string;
   labels: ContactModalLabels & {
     call: string;
     whatsapp: string;
@@ -282,6 +306,7 @@ export function ListingContactActions({
         phoneHref={phoneHref}
         whatsappHref={whatsappHref}
         hasWhatsappNumber={hasWhatsappNumber}
+        listingId={listingId}
         labels={labels}
       />
     </>

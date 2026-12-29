@@ -6,16 +6,17 @@ RutaRent web is the public marketplace. It is a Next.js App Router application. 
 
 1. `src/proxy.ts` negotiates the locale and prefixes the URL (`/en`, `/ar`, ...).
 2. Server Components render the page from the market in the path: `/{locale}/{country}/{city}`.
-3. Catalog reads go through `src/server/catalog/catalog.ts`. Zod contracts live in `src/domain/catalog/contract.ts`. The NestJS HTTP calls live in `src/server/catalog/remote-catalog.ts`. The service file only chooses fixture or remote.
+3. Catalog reads go through `src/server/catalog/catalog.ts`. Zod contracts live in `src/domain/catalog/contract.ts`. The NestJS HTTP calls and DTO mapping live in `src/server/catalog/remote-catalog.ts`.
+4. The browser calls only this origin, under `/api/v1`. Those route handlers use the same repository; the website server calls NestJS through the API door.
 
-Public rent URLs, canonical tags, hreflang, sitemap, and country-host redirects are documented in `docs/seo.md`. 4. The browser calls only this origin, under `/api/v1`. Those route handlers use the same repository.
+Public rent URLs, canonical tags, hreflang, sitemap, and country-host redirects are documented in `docs/seo.md`.
 
 ## Catalog source
 
 `API_BASE_URL` is the switch.
 
 - Unset: the repository serves the in-process fixture in `src/domain/catalog/fleet.ts`.
-- Set: the repository calls NestJS and validates the JSON against the contract in `src/server/catalog/repository.ts` before it reaches the UI.
+- Set: the repository calls the actual public Search, Listing, and Region API-door routes and maps their DTOs to the website catalog contract.
 
 Do not import the fixture fleet into a Client Component. Prices, search, and suggestions must keep going through the repository so the UI does not grow a second data source.
 
@@ -25,4 +26,4 @@ Cache Components and Partial Prefetching are off, so a client navigation unmount
 
 ## What this app does not own
 
-Authentication, bookings, supplier inventory, and foreign-exchange rates belong to NestJS. The enquiry route returns `501` until `API_BASE_URL` is set, and the car page does not pretend a request was sent.
+Authentication and supplier inventory belong to NestJS. The enquiry route returns `501` because the backend has no public enquiry endpoint. Currency reference codes come from Region market configuration; exchange rates remain local display estimates because the backend has no FX endpoint.

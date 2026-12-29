@@ -25,6 +25,7 @@ import {
   subscribeWishlist,
   toggleWishlistId,
 } from "@/features/wishlist/wishlist-store";
+import { trackListingEvent } from "@/features/catalog/track-listing-event";
 
 export type ListingBadgeType = "premium" | "featured" | "none";
 
@@ -108,6 +109,25 @@ export function ListingCard({
     sync();
     return subscribeWishlist(sync);
   }, [listing.id]);
+  React.useEffect(() => {
+    const card = document.querySelector<HTMLElement>(
+      `[data-listing-id="${CSS.escape(listing.id)}"]`,
+    );
+    if (!card || !("IntersectionObserver" in window)) return;
+    let tracked = false;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (!tracked && entries.some((entry) => entry.isIntersecting)) {
+          tracked = true;
+          trackListingEvent("listing_impression", listing.id, { surface: "catalog" });
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.5 },
+    );
+    observer.observe(card);
+    return () => observer.disconnect();
+  }, [listing.id]);
   const [contactModal, setContactModal] =
     React.useState<ContactModalMode>(null);
 
@@ -139,6 +159,7 @@ export function ListingCard({
     if (event.defaultPrevented || event.button !== 0) return;
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
+    trackListingEvent("listing_click", listing.id, { surface: "catalog" });
     // Paint the global skeleton immediately — before the listing route mounts.
     showListingNavLoader();
     const href = listing.href;
@@ -166,6 +187,7 @@ export function ListingCard({
   const verticalCard = (
     <div
       data-slot="listing-card"
+      data-listing-id={listing.id}
       className={`group relative flex w-full flex-col gap-2.5 overflow-hidden rounded-[16px] border border-border-default bg-background-primary p-0 pb-5 shadow-small transition-shadow duration-200 hover:shadow-medium ${
         hideFooter ? "" : "min-h-113.5"
       } ${variant === "responsive" ? "lg:hidden" : ""}`}
@@ -456,6 +478,7 @@ export function ListingCard({
       phoneHref={listing.phoneHref || listing.href}
       whatsappHref={listing.whatsappHref || listing.href}
       hasWhatsappNumber={Boolean(listing.whatsappHref)}
+      listingId={listing.id}
     />
   );
 

@@ -41,7 +41,15 @@ Prices are integers in minor units (fils, cents). Every currency currently suppo
 | GET | `/api/v1/catalog/suggestions?country&city&q` | Make, model, body type, and popular-search matches |
 | GET | `/api/v1/catalog/search` | Filtered page of listings |
 | GET | `/api/v1/catalog/listings/:slug?country&city` | One listing |
-| POST | `/api/v1/enquiries` | Booking request. `501` until NestJS is connected |
+| POST | `/api/v1/insights/events` | Listing impressions, clicks, and detail views |
+| POST | `/api/v1/enquiries` | Not supported by the backend; returns `501` |
+
+The server-side remote repository maps these BFF routes to backend API-door endpoints:
+
+- Search: `GET /api/v1/search/public/listings` with `market`, `assetType=car`, `offering=rent`, and `locationSlug`.
+- Listing detail: `GET /api/v1/listing/public/listings/:id` (UUIDv7).
+- Markets/locations/config: `/api/v1/region/public/markets`, `/locations`, and `/markets/config`.
+- Tracking: `POST /api/v1/insights/public/events`.
 
 Search query parameters:
 
@@ -49,7 +57,7 @@ Search query parameters:
 
 `bodyType` is one of `economy`, `sedan`, `suv`, `luxury`, `sports`, `van`, `convertible`.
 
-Unknown filters are ignored. An unknown market is `400` with code `MARKET_REQUIRED`.
+The website translates its legacy `country`/`city` search shape into the backend `market`/`locationSlug` contract. Unsupported legacy filters are omitted. An unknown website market is `400` with code `MARKET_REQUIRED`.
 
 ## Enquiry body
 
@@ -57,4 +65,4 @@ Unknown filters are ignored. An unknown market is `400` with code `MARKET_REQUIR
 
 ## Connecting NestJS
 
-Set `API_BASE_URL` to the Nest origin, for example `http://localhost:4000`. No frontend URL changes. The repository appends `/v1/...`. A payload that does not match the Zod contract becomes `502` `INVALID_UPSTREAM` instead of rendering bad data.
+Set `API_BASE_URL` to the API-door origin, for example `http://127.0.0.1:9080`. The remote repository uses the `/api/v1/...` API-door paths and validates backend DTOs before mapping them to the website contract. A payload that does not match the expected contract becomes `502` `INVALID_UPSTREAM`.

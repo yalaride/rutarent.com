@@ -62,6 +62,7 @@ export async function generateMetadata({
       ? await getListingForPath({
           country: view.market.country,
           city: view.market.city,
+          locale,
           makeToken: view.makeToken,
           modelToken: view.modelToken,
           year: view.year,
@@ -162,6 +163,7 @@ async function RentRouteContent({
     const listing = await getListingForPath({
       country: view.market.country,
       city: view.market.city,
+      locale,
       makeToken: view.makeToken,
       modelToken: view.modelToken,
       year: view.year,

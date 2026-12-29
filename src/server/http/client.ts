@@ -5,11 +5,11 @@ import { serverEnv } from "@/lib/config/env";
 
 const TIMEOUT_MS = 8_000;
 
-type Envelope = {
+type ApiEnvelope = {
   success?: boolean;
   data?: unknown;
   error?: string;
-  message?: string;
+  message?: string | string[];
 };
 
 /**
@@ -40,15 +40,22 @@ export async function apiRequest(path: string, init?: RequestInit): Promise<unkn
       cache: "no-store",
     });
 
-    const body = (await response.json().catch(() => null)) as Envelope | null;
+    if (response.status === 204) {
+      return null;
+    }
+
+    const body = (await response.json().catch(() => null)) as ApiEnvelope | null;
+    const message = Array.isArray(body?.message)
+      ? body.message.filter((item) => typeof item === "string").join(" ")
+      : body?.message;
 
     if (!response.ok || body?.success === false) {
-      throw new ApiClientError(body?.message || "The NestJS API request failed.", body?.error || "UPSTREAM_ERROR", {
+      throw new ApiClientError(message || "The NestJS API request failed.", body?.error || "UPSTREAM_ERROR", {
         status: response.status || 502,
       });
     }
 
-    return body?.data;
+    return body?.success === true && "data" in body ? body.data : body;
   } catch (error) {
     if (error instanceof ApiClientError) {
       throw error;

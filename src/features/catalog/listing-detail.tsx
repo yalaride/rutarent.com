@@ -5,6 +5,7 @@ import { getTranslations } from "next-intl/server";
 
 import { DealerOpeningHours } from "@/components/car-detail/dealer-opening-hours";
 import { ListingContactActions } from "@/components/contact-button/ListingContactActions";
+import { ListingDetailTelemetry } from "@/features/catalog/listing-detail-telemetry";
 import { ListingDesktopGallery } from "@/components/car-detail/ListingDesktopGallery";
 import { ListingDocumentsCard } from "@/components/car-detail/ListingDocumentsCard";
 import { ListingPaymentMethodsCard } from "@/components/car-detail/ListingPaymentMethodsCard";
@@ -622,6 +623,7 @@ export async function ListingDetail({
 
   return (
     <article className="w-full">
+      <ListingDetailTelemetry listingId={listing.id} />
       <HideListingNavLoader key={listing.id} />
       <JsonLd
         data={breadcrumbJsonLd(locale, [
@@ -1016,6 +1018,7 @@ export async function ListingDetail({
 
             {/* Action Buttons inside card for Tablet & Desktop (sm+) */}
             <ListingContactActions
+              listingId={listing.id}
               supplierName={listing.supplier}
               supplierLogo={details.supplierLogo}
               phoneHref={phoneHref}
@@ -1047,6 +1050,7 @@ export async function ListingDetail({
 
       {/* Sticky Bottom Action Bar for Mobile (< sm) */}
       <ListingContactActions
+        listingId={listing.id}
         supplierName={listing.supplier}
         supplierLogo={details.supplierLogo}
         phoneHref={phoneHref}
