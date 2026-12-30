@@ -26,8 +26,6 @@
     "language": "Idioma",
     "currency": "Moneda",
     "signIn": "Iniciar sesión",
-    "signOut": "Cerrar sesión",
-    "signingOut": "Cerrando sesión...",
     "welcomeGuest": "Bienvenido, invitado",
     "forDealer": "Para distribuidores",
     "listYourCar": "Publica tu coche",
@@ -61,13 +59,16 @@
       "oneCar": "1 coche",
       "manyCars": "{count} coches",
       "noBrands": "Ninguna marca"
-    }
+    },
+    "signOut": "Cerrar sesión",
+    "signingOut": "Cerrando sesión..."
   },
   "Hero": {
-    "eyebrow": "Empresas locales. Sin comisión de plataforma.",
     "title": "<line>Alquila un coche</line><line>en {city}</line>",
+    "driveTitle": "<line>Encuentra tu viaje.</line><line>Olvida las comisiones.</line>",
+    "imageAlt": "Vista aérea de un coche en una carretera costera en {place}",
+    "eyebrow": "Empresas locales. Sin comisión de plataforma.",
     "titlePrefix": "Alquila un coche en",
-    "imageAlt": "Coches de alquiler de lujo alineados al atardecer en {place}",
     "subtitle": "Compara marcas, modelos y tipos de coche en {country}. Tarifas diarias y mensuales, en la moneda que elijas."
   },
   "Search": {
@@ -95,7 +96,7 @@
     }
   },
   "BodyTypes": {
-    "title": "Explora autos a tu manera",
+    "title": "Explora autos en {city}",
     "suv": "Alquiler de SUV",
     "sports": "Alquiler de autos deportivos",
     "crossover": "Alquiler de crossover",
@@ -479,6 +480,41 @@
     "subtitle": "Toma decisiones bien fundamentadas con guías prácticas, comparativas y recursos especializados pensados para todo comprador de autos.",
     "viewAll": "Ver todo",
     "readTime": "{minutes} min de lectura",
+    "page": {
+      "metaTitle": "Blog",
+      "heroTitle": "Consejos de alquiler de coches y guías de viaje",
+      "heroSubtitle": "Planifica tu próximo viaje con consejos prácticos de alquiler, guías de destino y normas de circulación locales.",
+      "searchPlaceholder": "Busca guías, ciudades y consejos",
+      "search": "Buscar",
+      "featuredGuide": "Guía destacada",
+      "readGuide": "Leer la guía",
+      "browseByCategory": "Explorar por categoría",
+      "allArticles": "Todos los artículos",
+      "articleCount": "{count, plural, one {# artículo} other {# artículos}}",
+      "byAuthor": "Por {name}",
+      "readMore": "Leer más",
+      "empty": "Ninguna guía coincide con esa búsqueda.",
+      "categoryEmpty": "Todavía no hay guías en esta categoría.",
+      "countryEmpty": "Todavía no hay guías para este país.",
+      "home": "Inicio",
+      "breadcrumb": "Miga de pan",
+      "inThisGuide": "En esta guía",
+      "authorRole": "Autor",
+      "moreInCategory": "Más en {category}",
+      "share": "Compartir esta guía",
+      "copyLink": "Copiar enlace",
+      "copied": "Enlace copiado"
+    },
+    "author": {
+      "postsTitle": "Guías de {name}",
+      "empty": "Este autor aún no ha publicado una guía.",
+      "socials": "Redes sociales",
+      "articles": "{count, plural, one {# artículo} other {# artículos}}",
+      "seeMore": "Ver más",
+      "linkedin": "LinkedIn",
+      "instagram": "Instagram",
+      "facebook": "Facebook"
+    },
     "fallbackPosts": {
       "post1Title": "Cómo comprar un auto usado sin pagar de más",
       "post1Date": "Julio de 2026",
@@ -570,6 +606,54 @@
       "weekly": "Alquiler de coches semanal en {city}"
     }
   },
+  "RentalGuide": {
+    "title": "Alquiler de coches en Costa Rica",
+    "intro": "¿Planeas visitar Costa Rica? RutaRent te ayudará a conocer las mejores opciones de alquiler de coches en Costa Rica. Alquilar un coche te dará más flexibilidad y libertad para viajar y explorar las playas, parques nacionales, montañas, ciudades y otros lugares famosos del país. Puedes viajar a tu ritmo, sin depender de tours organizados ni del transporte público.",
+    "locationsTitle": "¿Dónde puedes alquilar un coche en Costa Rica?",
+    "locationsIntro": "Hay muchos destinos que se pueden explorar en este país. Puedes elegir el lugar de alquiler según tus planes de viaje y los sitios que quieras visitar. Estas son algunas ubicaciones que puedes recorrer después de alquilar un vehículo:",
+    "colLocation": "Ubicación",
+    "colWhyVisit": "Por qué visitar",
+    "colAttractions": "Atracciones famosas",
+    "seeMore": "Ver más",
+    "seeLess": "Ver menos",
+    "locations": {
+      "sanJose": {
+        "name": "San José",
+        "whyVisit": "Explora la capital y viaja a otras partes del país",
+        "attractions": "Teatro Nacional de Costa Rica, Mercado Central y volcán Poás."
+      },
+      "liberia": {
+        "name": "Liberia",
+        "whyVisit": "Accede a las playas de Guanacaste y destinos cercanos.",
+        "attractions": "Parque Nacional Rincón de la Vieja y catarata Llanos de Cortés."
+      },
+      "laFortuna": {
+        "name": "La Fortuna",
+        "whyVisit": "Disfruta de actividades al aire libre y visita volcanes y aguas termales",
+        "attractions": "Parque Nacional Volcán Arenal, catarata de La Fortuna y lago Arenal."
+      },
+      "jaco": {
+        "name": "Jacó",
+        "whyVisit": "Visita el pueblo costero para actividades de playa como el surf",
+        "attractions": "Playa Jacó, Parque Nacional Carara y Playa Hermosa."
+      },
+      "tamarindo": {
+        "name": "Tamarindo",
+        "whyVisit": "Disfruta del surf, las vacaciones de playa y la fauna costera",
+        "attractions": "Playa Tamarindo, Playa Langosta y Parque Marino Nacional Las Baulas."
+      },
+      "manuelAntonio": {
+        "name": "Manuel Antonio",
+        "whyVisit": "Explora playas tropicales y selva rica en fauna",
+        "attractions": "Parque Nacional Manuel Antonio, Playa Espadilla y playa Biesanz."
+      },
+      "santaTeresa": {
+        "name": "Santa Teresa",
+        "whyVisit": "Vive un ambiente de playa relajado",
+        "attractions": "Playa Santa Teresa, Playa Carmen y Mal País."
+      }
+    }
+  },
   "Faq": {
     "title": "Todo lo que necesitas saber",
     "subtitle": "Gestiona el inventario, da seguimiento a las consultas de los compradores y mantén el control desde un único panel fácil de usar.",
@@ -638,6 +722,7 @@
     "companyTitle": "Empresa",
     "aboutUs": "Quiénes somos",
     "contactUs": "Contáctanos",
+    "blog": "Blog",
     "joinAsDealer": "Únete como usuario de empresa",
     "dealerLogin": "Acceso de usuario de empresa",
     "legalTitle": "Aviso legal",
@@ -862,7 +947,29 @@
       "title": "Haz Que Tu Coche Genere Ingresos",
       "subtitle": "Publica tus coches donde los clientes ya están buscando alquileres y utiliza las promociones y actualizaciones para mantenerlos visibles.",
       "signup": {
-        "button": "Regístrate como usuario de empresa"
+        "button": "Regístrate como usuario de empresa",
+        "title": "Regístrate como usuario de empresa",
+        "description": "Dinos quién abre la cuenta de empresa.",
+        "firstName": "Nombre",
+        "lastName": "Apellido",
+        "companyName": "Nombre de la empresa",
+        "whatsappPhone": "Número de WhatsApp",
+        "whatsappPlaceholder": "50 000 0000",
+        "email": "Correo electrónico",
+        "emailPlaceholder": "nombre@empresa.com",
+        "terms": "Acepto los términos",
+        "firstNameInvalid": "Escribe un nombre.",
+        "lastNameInvalid": "Escribe un apellido.",
+        "companyNameInvalid": "El nombre de la empresa es demasiado largo.",
+        "whatsappInvalid": "Elige el código de país e introduce un número de WhatsApp válido.",
+        "emailInvalid": "Escribe un correo válido.",
+        "termsRequired": "Acepta los términos para continuar.",
+        "verifyTitle": "Verifica tu correo",
+        "verifyBody": "Verifica tu correo electrónico para activar tu cuenta.",
+        "verifySent": "Enviamos las instrucciones de verificación a <address>{email}</address>.",
+        "verifyMissing": "¿No recibiste el correo?",
+        "verifyResend": "Reenviar el correo",
+        "verifyResent": "Enviamos otro correo de verificación a {email}."
       }
     },
     "plans": {
@@ -1096,11 +1203,6 @@
     "heroImageAlt": "Persona mirando al atardecer desde el asiento trasero de un coche",
     "marketplaceImageAlt": "Vista aérea de un campus de alquiler con coches aparcados"
   },
-  "Auth": {
-    "signInTitle": "Iniciar sesión",
-    "unableToSignIn": "No se pudo completar el inicio de sesión.",
-    "retry": "Intentar de nuevo"
-  },
   "Profile": {
     "metaTitle": "Mi perfil",
     "breadcrumb": "Miga de pan",
@@ -1147,5 +1249,10 @@
     "emptyTitle": "Aún no hay coches guardados",
     "emptyBody": "Toca el corazón de un coche para guardarlo aquí.",
     "browseCars": "Ver coches"
+  },
+  "Auth": {
+    "signInTitle": "Iniciar sesión",
+    "unableToSignIn": "No se pudo completar el inicio de sesión.",
+    "retry": "Intentar de nuevo"
   }
 }

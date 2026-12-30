@@ -24,6 +24,10 @@ Do not import the fixture fleet into a Client Component. Prices, search, and sug
 
 Cache Components and Partial Prefetching are off, so a client navigation unmounts the previous page. Market pages prerender from `generateStaticParams`. Display currency is a cookie, so prices render inside `<Suspense>`. Search query strings are request data and render inside `<Suspense>` on the search page.
 
+## Editorial content
+
+Sanity holds the blog. Studio is mounted at `/studio`. Editors create a country, then categories in that country, then blog posts, and assign an author. The project has `staging` and `production` datasets. Server reads go through `src/server/sanity` and use `NEXT_PUBLIC_SANITY_DATASET`. The public listing is `/blog`, each category is `/blog/category/[slug]`, each article is `/blog/[slug]`, and each author is `/blog/author/[slug]`. The listing hero shows posts with **Feature this blog** turned on. Category cards use the image stored on the Sanity category. Public blog pages follow the country saved in the header. Catalog I/O stays on the marketplace repository. Setup is in `docs/sanity.md`.
+
 ## What this app does not own
 
 Authentication and supplier inventory belong to NestJS. The enquiry route returns `501` because the backend has no public enquiry endpoint. Currency reference codes come from Region market configuration; exchange rates remain local display estimates because the backend has no FX endpoint.

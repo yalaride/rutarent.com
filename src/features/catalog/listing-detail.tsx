@@ -363,7 +363,7 @@ export async function ListingDetail({
       value: listing.model,
     },
     {
-      label: tf("bodyType", body("title")),
+      label: tf("bodyType", "Body Type"),
       value: body(listing.bodyType),
     },
     {

@@ -27,8 +27,6 @@
     "carBrands": "Marques de voitures",
     "dealers": "Publiez votre location",
     "signIn": "Se connecter",
-    "signOut": "Se déconnecter",
-    "signingOut": "Déconnexion...",
     "welcomeGuest": "Bienvenue, invité",
     "forDealer": "Pour les loueurs",
     "listYourCar": "Proposez votre voiture",
@@ -62,13 +60,16 @@
       "oneCar": "1 voiture",
       "manyCars": "{count} voitures",
       "noBrands": "Aucune marque"
-    }
+    },
+    "signOut": "Se déconnecter",
+    "signingOut": "Déconnexion..."
   },
   "Hero": {
-    "eyebrow": "Loueurs locaux. Aucun frais de plateforme.",
     "title": "<line>Louer une voiture</line><line>à {city}</line>",
+    "driveTitle": "<line>Trouvez votre route.</line><line>Évitez les frais.</line>",
+    "imageAlt": "Vue aérienne d'une voiture sur une route côtière à {place}",
+    "eyebrow": "Loueurs locaux. Aucun frais de plateforme.",
     "titlePrefix": "Louer une voiture à",
-    "imageAlt": "Voitures de location de luxe alignées au coucher du soleil à {place}",
     "subtitle": "Comparez marques, modèles et types de voiture en {country}. Tarifs journaliers et mensuels, dans la devise de votre choix."
   },
   "Search": {
@@ -96,7 +97,7 @@
     }
   },
   "BodyTypes": {
-    "title": "Parcourez les voitures à votre façon",
+    "title": "Explorez les voitures à {city}",
     "suv": "Location de SUV",
     "sports": "Location de voitures de sport",
     "crossover": "Location de crossover",
@@ -499,6 +500,41 @@
     "subtitle": "Prenez des décisions éclairées grâce à des guides pratiques, des comparatifs et des ressources spécialisées conçus pour tous les acheteurs de voitures.",
     "viewAll": "Tout voir",
     "readTime": "{minutes} min de lecture",
+    "page": {
+      "metaTitle": "Blog",
+      "heroTitle": "Conseils de location de voiture et guides de voyage",
+      "heroSubtitle": "Préparez votre prochain trajet avec des conseils pratiques, des guides de destination et les règles de circulation locales.",
+      "searchPlaceholder": "Rechercher des guides, des villes et des conseils",
+      "search": "Rechercher",
+      "featuredGuide": "Guide à la une",
+      "readGuide": "Lire le guide",
+      "browseByCategory": "Parcourir par catégorie",
+      "allArticles": "Tous les articles",
+      "articleCount": "{count, plural, one {# article} other {# articles}}",
+      "byAuthor": "Par {name}",
+      "readMore": "Lire la suite",
+      "empty": "Aucun guide ne correspond à cette recherche.",
+      "categoryEmpty": "Aucun guide dans cette catégorie pour le moment.",
+      "countryEmpty": "Aucun guide pour ce pays pour le moment.",
+      "home": "Accueil",
+      "breadcrumb": "Fil d'Ariane",
+      "inThisGuide": "Dans ce guide",
+      "authorRole": "Auteur",
+      "moreInCategory": "Plus dans {category}",
+      "share": "Partager ce guide",
+      "copyLink": "Copier le lien",
+      "copied": "Lien copié"
+    },
+    "author": {
+      "postsTitle": "Guides de {name}",
+      "empty": "Cet auteur n'a pas encore publié de guide.",
+      "socials": "Réseaux sociaux",
+      "articles": "{count, plural, one {# article} other {# articles}}",
+      "seeMore": "Voir plus",
+      "linkedin": "LinkedIn",
+      "instagram": "Instagram",
+      "facebook": "Facebook"
+    },
     "fallbackPosts": {
       "post1Title": "Comment acheter une voiture d'occasion sans payer trop cher",
       "post1Date": "Juillet 2026",
@@ -590,6 +626,54 @@
       "weekly": "Location de voiture hebdomadaire à {city}"
     }
   },
+  "RentalGuide": {
+    "title": "Location de voiture au Costa Rica",
+    "intro": "Vous prévoyez de visiter le Costa Rica ? RutaRent vous aidera à découvrir les meilleures options de location de voiture au Costa Rica. Louer une voiture vous donne plus de flexibilité et de liberté pour voyager et explorer les plages, les parcs nationaux, les montagnes, les villes et les autres lieux célèbres du pays. Vous voyagez à votre rythme, sans dépendre des visites organisées ni des transports en commun.",
+    "locationsTitle": "Où louer une voiture au Costa Rica ?",
+    "locationsIntro": "De nombreuses destinations peuvent être explorées dans ce pays. Vous pouvez choisir un lieu de location selon vos projets de voyage et les endroits que vous souhaitez visiter. Voici quelques lieux à découvrir après avoir loué un véhicule :",
+    "colLocation": "Lieu",
+    "colWhyVisit": "Pourquoi visiter",
+    "colAttractions": "Attractions célèbres",
+    "seeMore": "Voir plus",
+    "seeLess": "Voir moins",
+    "locations": {
+      "sanJose": {
+        "name": "San José",
+        "whyVisit": "Explorez la capitale et voyagez vers d'autres régions du pays",
+        "attractions": "Théâtre national du Costa Rica, marché central et volcan Poás."
+      },
+      "liberia": {
+        "name": "Liberia",
+        "whyVisit": "Accédez aux plages du Guanacaste et aux destinations voisines.",
+        "attractions": "Parc national Rincón de la Vieja et cascade Llanos de Cortés."
+      },
+      "laFortuna": {
+        "name": "La Fortuna",
+        "whyVisit": "Profitez d'activités de plein air et découvrez volcans et sources chaudes",
+        "attractions": "Parc national du volcan Arenal, cascade de La Fortuna et lac Arenal."
+      },
+      "jaco": {
+        "name": "Jacó",
+        "whyVisit": "Visitez la ville côtière pour les activités de plage comme le surf",
+        "attractions": "Plage de Jacó, parc national Carara et Playa Hermosa."
+      },
+      "tamarindo": {
+        "name": "Tamarindo",
+        "whyVisit": "Profitez du surf, des vacances à la plage et de la faune côtière",
+        "attractions": "Plage de Tamarindo, Playa Langosta et parc marin national Las Baulas."
+      },
+      "manuelAntonio": {
+        "name": "Manuel Antonio",
+        "whyVisit": "Explorez les plages tropicales et la forêt tropicale riche en faune",
+        "attractions": "Parc national Manuel Antonio, Playa Espadilla et plage Biesanz."
+      },
+      "santaTeresa": {
+        "name": "Santa Teresa",
+        "whyVisit": "Découvrez une atmosphère de plage détendue",
+        "attractions": "Plage de Santa Teresa, Playa Carmen et Mal País."
+      }
+    }
+  },
   "Faq": {
     "title": "Tout ce que vous devez savoir",
     "subtitle": "Gérez votre stock, suivez les demandes des acheteurs et gardez le contrôle depuis un seul tableau de bord simple d'utilisation.",
@@ -630,6 +714,7 @@
     "companyTitle": "Entreprise",
     "aboutUs": "À propos",
     "contactUs": "Nous contacter",
+    "blog": "Blog",
     "joinAsDealer": "Devenir utilisateur professionnel",
     "dealerLogin": "Connexion utilisateur professionnel",
     "legalTitle": "Mentions légales",
@@ -839,7 +924,29 @@
       "title": "Faites Rapporter Votre Voiture",
       "subtitle": "Publiez vos voitures là où les locataires effectuent déjà leurs recherches, puis utilisez les mises en avant et les actualisations pour maintenir leur visibilité.",
       "signup": {
-        "button": "Inscription en tant qu'utilisateur professionnel"
+        "button": "Inscription en tant qu'utilisateur professionnel",
+        "title": "Inscription en tant qu'utilisateur professionnel",
+        "description": "Indiquez qui ouvre le compte professionnel.",
+        "firstName": "Prénom",
+        "lastName": "Nom",
+        "companyName": "Nom de l'entreprise",
+        "whatsappPhone": "Numéro WhatsApp",
+        "whatsappPlaceholder": "50 000 0000",
+        "email": "E-mail",
+        "emailPlaceholder": "nom@entreprise.com",
+        "terms": "J'accepte les conditions",
+        "firstNameInvalid": "Saisissez un prénom.",
+        "lastNameInvalid": "Saisissez un nom.",
+        "companyNameInvalid": "Le nom de l'entreprise est trop long.",
+        "whatsappInvalid": "Choisissez l'indicatif pays et saisissez un numéro WhatsApp valide.",
+        "emailInvalid": "Saisissez un e-mail valide.",
+        "termsRequired": "Acceptez les conditions pour continuer.",
+        "verifyTitle": "Vérifiez votre e-mail",
+        "verifyBody": "Vérifiez votre adresse e-mail pour activer votre compte.",
+        "verifySent": "Nous avons envoyé les instructions de vérification à <address>{email}</address>.",
+        "verifyMissing": "Vous ne l'avez pas reçu ?",
+        "verifyResend": "Renvoyer l'e-mail",
+        "verifyResent": "Nous avons renvoyé l'e-mail de vérification à {email}."
       }
     },
     "plans": {
@@ -1097,11 +1204,6 @@
     "heroImageAlt": "Personne regardant le coucher du soleil depuis la banquette arrière d'une voiture",
     "marketplaceImageAlt": "Vue aérienne d'un campus de location avec des voitures garées"
   },
-  "Auth": {
-    "signInTitle": "Connexion",
-    "unableToSignIn": "La connexion n'a pas pu être terminée.",
-    "retry": "Réessayer"
-  },
   "Profile": {
     "metaTitle": "Mon profil",
     "breadcrumb": "Fil d'Ariane",
@@ -1148,5 +1250,10 @@
     "emptyTitle": "Aucune voiture enregistrée",
     "emptyBody": "Touchez le cœur d'une voiture pour la garder ici.",
     "browseCars": "Parcourir les voitures"
+  },
+  "Auth": {
+    "signInTitle": "Connexion",
+    "unableToSignIn": "La connexion n'a pas pu être terminée.",
+    "retry": "Réessayer"
   }
 }

@@ -11,7 +11,6 @@ import { MarketHomeHero } from "@/components/landing-hero/market-home-hero";
 import { ListingSection } from "@/features/catalog/listing-section";
 import { ListingSkeleton } from "@/features/catalog/listing-skeleton";
 import { BrowseCarsSection } from "@/features/catalog/broswer-car-section";
-import { listMakes } from "@/server/catalog/catalog";
 import {
   PopularCitiesSlider,
   type PopularCityItem,
@@ -20,6 +19,7 @@ import { DealerBanner } from "@/components/banner/Dealer-Banner";
 import { BlogSection } from "@/components/blog/Blog-Section";
 import LandingFaqSection from "@/components/faqs/Landing-Section-faqs";
 import { AppDownloadCta } from "@/components/cta/App-Download-CTA";
+import { LandingRentalGuideSection } from "@/features/home/landing-rental-guide";
 import {
   breadcrumbJsonLd,
   organizationJsonLd,
@@ -35,10 +35,9 @@ export async function MarketHome({
   locale: AppLocale;
   scope?: "city" | "country";
 }) {
-  const [t, footerT, brands] = await Promise.all([
+  const [t, footerT] = await Promise.all([
     getTranslations({ locale }),
     getTranslations({ locale, namespace: "Footer" }),
-    listMakes(market.country, market.city),
   ]);
   const cityName = localize(market.cityNames, locale);
   const countryName = localize(market.countryNames, locale);
@@ -81,26 +80,22 @@ export async function MarketHome({
         ])}
       />
 
-      <MarketHomeHero
-        market={market}
-        locale={locale}
-        scope={scope}
-        brands={brands}
-      />
+      <MarketHomeHero market={market} locale={locale} scope={scope} />
 
       <section className="py-6 md:py-10">
-        <BrowseCarsSection city={market.city} />
+        <BrowseCarsSection city={market.city} cityName={cityName} />
       </section>
 
       <Suspense
         fallback={
-          <LayoutWrapper className="mt-6 md:mt-10">
+          <LayoutWrapper variant="landing" className="mt-6 md:mt-10">
             <ListingSkeleton />
           </LayoutWrapper>
         }
       >
         <ListingSection
           includeSchema
+          containerVariant="landing"
           market={market}
           locale={locale}
           query={{
@@ -132,12 +127,13 @@ export async function MarketHome({
         />
       </div>
 
-      <BlogSection viewAllHref="/blog" />
+      <BlogSection />
       <AppDownloadCta
         googlePlayHref="https://play.google.com/store/apps"
         appStoreHref="https://apps.apple.com"
         imageSrc="/cta/Landing-Section-CTA.png"
       />
+      <LandingRentalGuideSection locale={locale} />
       <LandingFaqSection />
     </>
   );

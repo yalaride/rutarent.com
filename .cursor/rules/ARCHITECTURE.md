@@ -16,6 +16,7 @@ RutaRent web is the public marketplace frontend. NestJS is a separate service an
 2. Server Components render from the market in the path: `/{locale}/{country}/{city}` (catch-all under `[...slug]`).
 3. Catalog reads go through `src/server/catalog`. Zod contracts live in `src/domain/catalog/contract.ts`. Remote HTTP lives in `src/server/catalog/remote-catalog.ts`.
 4. The browser calls only this origin under `/api/v1`. Route handlers use the same repositories.
+5. Blog content can be read from Sanity through `src/server/sanity`. Studio lives at `/studio`. Datasets are `staging` and `production`. The tree is country, then category, then blog. Authors are a separate schema.
 
 ## Catalog source
 

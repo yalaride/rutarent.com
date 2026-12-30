@@ -12,6 +12,9 @@ Copy `.env.example` to `.env.local`. Values are validated in `src/lib/config/env
 | `NEXT_PUBLIC_BING_SITE_VERIFICATION` | Optional meta verification |
 | `NEXT_PUBLIC_OG_IMAGE` | Optional absolute OG image URL |
 | `API_BASE_URL` | NestJS origin; empty = fixture catalog |
+| `NEXT_PUBLIC_SANITY_PROJECT_ID` | Sanity project ID; empty = Studio setup screen |
+| `NEXT_PUBLIC_SANITY_DATASET` | Sanity dataset: `staging` or `production`. Default `staging` |
+| `NEXT_PUBLIC_SANITY_API_VERSION` | Sanity API date, default `2026-03-01` |
 
 ## Fixture vs remote
 

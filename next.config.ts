@@ -10,6 +10,7 @@ const nextConfig: NextConfig = {
   cacheComponents: false,
   partialPrefetching: false,
   images: {
+    dangerouslyAllowLocalIP: true,
     remotePatterns: [
       {
         protocol: "http",
@@ -22,6 +23,11 @@ const nextConfig: NextConfig = {
         hostname: "localhost",
         port: "9000",
         pathname: "/rutarent-media/**",
+      },
+      {
+        protocol: "https",
+        hostname: "cdn.sanity.io",
+        pathname: "/images/**",
       },
     ],
   },

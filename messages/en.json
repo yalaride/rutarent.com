@@ -26,8 +26,6 @@
     "carBrands": "Car Brands",
     "dealers": "List your Rental",
     "signIn": "Sign In",
-    "signOut": "Sign Out",
-    "signingOut": "Signing out...",
     "welcomeGuest": "Welcome Guest",
     "forDealer": "For a Dealer",
     "listYourCar": "List Your Car",
@@ -61,13 +59,16 @@
       "oneCar": "1 car",
       "manyCars": "{count} cars",
       "noBrands": "No matching brands"
-    }
+    },
+    "signOut": "Sign Out",
+    "signingOut": "Signing out..."
   },
   "Hero": {
-    "eyebrow": "Local suppliers. No platform fee.",
     "title": "<line>Rent a Car</line><line>in {city}</line>",
+    "driveTitle": "<line>Find Your Drive.</line><line>Skip the Fees.</line>",
+    "imageAlt": "Aerial view of a car on a coastal road in {place}",
+    "eyebrow": "Local suppliers. No platform fee.",
     "titlePrefix": "Rent a car in",
-    "imageAlt": "Luxury rental cars lined up at sunset in {place}",
     "subtitle": "Compare makes, models, and car types across {country}. Daily and monthly rates, shown in the currency you choose."
   },
   "Search": {
@@ -95,7 +96,7 @@
     }
   },
   "BodyTypes": {
-    "title": "Browse cars your way",
+    "title": "Explore Cars in {city}",
     "suv": "Rent SUV",
     "sports": "Rent Sports",
     "crossover": "Rent Crossover",
@@ -452,6 +453,41 @@
     "subtitle": "Make informed decisions with practical guides, comparisons, and expert resources designed for every car buyer.",
     "viewAll": "View All",
     "readTime": "{minutes} min read",
+    "page": {
+      "metaTitle": "Blog",
+      "heroTitle": "Car rental tips and travel guides",
+      "heroSubtitle": "Plan your next drive with practical rental tips, destination guides and local road rules.",
+      "searchPlaceholder": "Search guides, cities, and tips",
+      "search": "Search",
+      "featuredGuide": "Featured guide",
+      "readGuide": "Read the guide",
+      "browseByCategory": "Browse by category",
+      "allArticles": "All Articles",
+      "articleCount": "{count, plural, one {# article} other {# articles}}",
+      "byAuthor": "By {name}",
+      "readMore": "Read more",
+      "empty": "No guides match that search.",
+      "categoryEmpty": "No guides in this category yet.",
+      "countryEmpty": "No guides for this country yet.",
+      "home": "Home",
+      "breadcrumb": "Breadcrumb",
+      "inThisGuide": "In this guide",
+      "authorRole": "Author",
+      "moreInCategory": "More in {category}",
+      "share": "Share this guide",
+      "copyLink": "Copy link",
+      "copied": "Link copied"
+    },
+    "author": {
+      "postsTitle": "Guides by {name}",
+      "empty": "This author has not published a guide yet.",
+      "socials": "Social links",
+      "articles": "{count, plural, one {# Article} other {# Articles}}",
+      "seeMore": "See more",
+      "linkedin": "LinkedIn",
+      "instagram": "Instagram",
+      "facebook": "Facebook"
+    },
     "fallbackPosts": {
       "post1Title": "How to Buy a Used Car Without Overpaying",
       "post1Date": "Jul 2026",
@@ -562,6 +598,54 @@
       "weekly": "Weekly car rental {city}"
     }
   },
+  "RentalGuide": {
+    "title": "Car Rental in Costa Rica",
+    "intro": "Are you planning to visit Costa Rica? RutaRent will help you find out the best car rental options in Costa Rica. Renting a car will give you more flexibility and freedom to travel and explore the country's beaches, national parks, mountains, urban cities, and other famous locations. You can travel at your own pace without being bound by organized tours or relying on public transport.",
+    "locationsTitle": "Where Can You Rent A Car In Costa Rica?",
+    "locationsIntro": "There is a wide range of destinations that can be explored in this country. You can choose a rental location based on your travel plans and the places you want to visit. We have listed some locations that you can visit after renting a vehicle:",
+    "colLocation": "Location",
+    "colWhyVisit": "Why Visit",
+    "colAttractions": "Famous Attractions",
+    "seeMore": "See more",
+    "seeLess": "See less",
+    "locations": {
+      "sanJose": {
+        "name": "San Jose",
+        "whyVisit": "Explore the capital and travel to other parts of the country",
+        "attractions": "National Theatre of Costa Rica, Central Market, and Poás Volcano."
+      },
+      "liberia": {
+        "name": "Liberia",
+        "whyVisit": "Access Guanacaste's beaches and nearby destinations.",
+        "attractions": "Rincón de la Vieja National Park and Llanos de Cortés Waterfall."
+      },
+      "laFortuna": {
+        "name": "La Fortuna",
+        "whyVisit": "Enjoy outdoor activities and take a look at volcanoes and hot springs",
+        "attractions": "Arenal Volcano National Park, La Fortuna Waterfall and Lake Arenal."
+      },
+      "jaco": {
+        "name": "Jacó",
+        "whyVisit": "Visit the coastal town for beach activities like surfing",
+        "attractions": "Jacó Beach, Carara National Park and Playa Hermosa."
+      },
+      "tamarindo": {
+        "name": "Tamarindo",
+        "whyVisit": "Enjoy surfing, beach holidays, and coastal wildlife",
+        "attractions": "Tamarindo Beach, Playa Langosta and Las Baulas National Marine Park."
+      },
+      "manuelAntonio": {
+        "name": "Manuel Antonio",
+        "whyVisit": "Explore tropical beaches and wildlife-rich rainforest",
+        "attractions": "Manuel Antonio National Park, Playa Espadilla and Biesanz Beach."
+      },
+      "santaTeresa": {
+        "name": "Santa Teresa",
+        "whyVisit": "Experience a relaxed beach atmosphere",
+        "attractions": "Santa Teresa Beach, Playa Carmen and Mal País."
+      }
+    }
+  },
   "Faq": {
     "title": "Everything You Need to Know",
     "subtitle": "Manage inventory, track buyer inquiries, and stay in control with a single, easy-to-use dashboard.",
@@ -611,6 +695,7 @@
     "companyTitle": "Company",
     "aboutUs": "About Us",
     "contactUs": "Contact Us",
+    "blog": "Blog",
     "joinAsDealer": "Join as a Business User",
     "dealerLogin": "Business User Login",
     "legalTitle": "Legal",
@@ -839,7 +924,29 @@
       "title": "Make Your Car Earn",
       "subtitle": "List your cars where renters are already searching, then use featured placement and refreshes to keep them seen.",
       "signup": {
-        "button": "Signup as a business user"
+        "button": "Signup as a business user",
+        "title": "Signup as a business user",
+        "description": "Tell us who is opening the business account.",
+        "firstName": "First name",
+        "lastName": "Last name",
+        "companyName": "Company name",
+        "whatsappPhone": "WhatsApp phone number",
+        "whatsappPlaceholder": "50 000 0000",
+        "email": "Email",
+        "emailPlaceholder": "name@company.com",
+        "terms": "I agree to the terms",
+        "firstNameInvalid": "Enter a first name.",
+        "lastNameInvalid": "Enter a last name.",
+        "companyNameInvalid": "Company name is too long.",
+        "whatsappInvalid": "Select a country code and enter a valid WhatsApp number.",
+        "emailInvalid": "Enter a valid email.",
+        "termsRequired": "Accept the terms to continue.",
+        "verifyTitle": "Verify your email",
+        "verifyBody": "Verify your email address to activate your account.",
+        "verifySent": "We sent the verification instructions to <address>{email}</address>.",
+        "verifyMissing": "Didn't receive the email?",
+        "verifyResend": "Resend the email",
+        "verifyResent": "We sent the verification email again to {email}."
       }
     },
     "plans": {
@@ -1097,11 +1204,6 @@
     "heroImageAlt": "Person looking out from the back seat of a car at sunset",
     "marketplaceImageAlt": "Aerial view of a rental campus with parked cars"
   },
-  "Auth": {
-    "signInTitle": "Sign in",
-    "unableToSignIn": "Sign-in could not be completed.",
-    "retry": "Try again"
-  },
   "Profile": {
     "metaTitle": "My Profile",
     "breadcrumb": "Breadcrumb",
@@ -1148,5 +1250,10 @@
     "emptyTitle": "No saved cars yet",
     "emptyBody": "Tap the heart on a car to keep it here.",
     "browseCars": "Browse cars"
+  },
+  "Auth": {
+    "signInTitle": "Sign in",
+    "unableToSignIn": "Sign-in could not be completed.",
+    "retry": "Try again"
   }
 }
