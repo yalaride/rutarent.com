@@ -159,7 +159,15 @@ function mapPublicListing(
 }
 
 async function searchRemote(query: VehicleSearchQuery): Promise<SearchResult> {
-  const market = await resolveRemoteMarketCode(query.country);
+  let market: string;
+  try {
+    market = await resolveRemoteMarketCode(query.country);
+  } catch (error) {
+    if (error instanceof ApiClientError && error.status === 404) {
+      return { hits: [], found: 0, page: query.page, limit: query.limit };
+    }
+    throw error;
+  }
   const params = new URLSearchParams({
     market,
     assetType: "car",
@@ -176,11 +184,30 @@ async function searchRemote(query: VehicleSearchQuery): Promise<SearchResult> {
   if (query.seats) params.set("seats", String(query.seats));
   const parsed = searchResultSchema.safeParse(
     await fetchUpstream(`/api/v1/search/public/listings?${params.toString()}`, {
-      headers: { "Accept-Language": query.locale },
+      headers: { "X-Language": query.locale },
     }),
   );
   if (!parsed.success) rejectContract(parsed.error);
   return parsed.data;
+}
+
+async function listingFromSearch(
+  id: string,
+  country?: string,
+  city?: string,
+  locale: VehicleSearchQuery["locale"] = "en",
+) {
+  if (!country || !city) return undefined;
+  const result = await searchRemote({
+    country,
+    city,
+    locale,
+    sort: "recommended",
+    page: 1,
+    limit: 50,
+  });
+  const hit = result.hits.find((item) => item.id === id);
+  return hit ? mapSearchHit(hit, country, city) : undefined;
 }
 
 export async function searchRemoteCatalog(query: VehicleSearchQuery) {
@@ -225,13 +252,18 @@ export async function getRemoteListingById(
   try {
     payload = await fetchUpstream(
       `/api/v1/listing/public/listings/${encodeURIComponent(id)}`,
-      { headers: { "Accept-Language": locale } },
+      { headers: { "X-Language": locale } },
     );
   } catch (error) {
-    if (error instanceof ApiClientError && error.status === 404) return undefined;
+    if (
+      error instanceof ApiClientError &&
+      (error.status === 404 || error.status === 401)
+    ) {
+      return listingFromSearch(id, country, city, locale);
+    }
     throw error;
   }
-  if (payload == null) return undefined;
+  if (payload == null) return listingFromSearch(id, country, city, locale);
   const parsed = publicListingSchema.safeParse(payload);
   if (!parsed.success) rejectContract(parsed.error);
   return mapPublicListing(parsed.data, country, city);

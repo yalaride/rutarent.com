@@ -1,6 +1,7 @@
 import "server-only";
 
 import { ApiClientError } from "@/server/http/envelope";
+import { productLanguage } from "@/server/http/language";
 import { serverEnv } from "@/lib/config/env";
 
 const TIMEOUT_MS = 8_000;
@@ -30,12 +31,18 @@ export async function apiRequest(path: string, init?: RequestInit): Promise<unkn
   const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
 
   try {
+    const incoming = new Headers(init?.headers);
+    const language = productLanguage(
+      incoming.get("x-language") ?? incoming.get("accept-language"),
+    );
+
     const response = await fetch(new URL(path, baseUrl), {
       ...init,
       signal: controller.signal,
       headers: {
         Accept: "application/json",
         ...init?.headers,
+        "X-Language": language,
       },
       cache: "no-store",
     });

@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import { getTranslations } from "next-intl/server";
 
 import type { AppLocale } from "@/domain/geo/locales";
-import { getMarket, localize, type Market } from "@/domain/geo/markets";
+import { localize, type Market } from "@/domain/geo/markets";
 import { HeaderMenu } from "@/components/header/header-menu";
 import { Skeleton } from "@/components/ui/skeleton";
 import { HeaderAccount } from "@/features/auth/header-account";
@@ -13,9 +13,8 @@ import type { MarketGroup } from "@/features/shell/market-group";
 import { MobileAccountSheet } from "@/features/shell/mobile-account-sheet";
 import { SiteLogo } from "@/features/shell/site-logo";
 import { Link } from "@/i18n/navigation";
-import { site } from "@/lib/config/site";
 import { getDisplayCurrency } from "@/server/preferences/currency";
-import { readStoredMarket } from "@/server/preferences/market";
+import { getPreferredMarket, readStoredMarket } from "@/server/preferences/market";
 import { listMarketReference } from "@/server/reference/repository";
 
 async function Preferences({
@@ -30,8 +29,7 @@ async function Preferences({
   groups: MarketGroup[];
 }) {
   const chosen = await readStoredMarket();
-  const market =
-    chosen ?? pageMarket ?? getMarket(site.defaultCountry, site.defaultCity);
+  const market = chosen ?? pageMarket ?? (await getPreferredMarket());
   const currency = await getDisplayCurrency(market?.currency ?? "AED");
 
   const active = market
