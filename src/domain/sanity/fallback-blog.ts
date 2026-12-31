@@ -3,6 +3,7 @@ import type {
   BlogAuthorProfile,
   BlogBodyBlock,
   BlogCard,
+  BlogFaq,
 } from "@/domain/sanity/blog";
 
 const IMAGES = [
@@ -228,6 +229,33 @@ function fallbackBody(paragraphs: string[]): BlogBodyBlock[] {
   return paragraphs.map((text) => ({ type: "paragraph", text }));
 }
 
+const FALLBACK_FAQS: BlogFaq[] = [
+  {
+    id: "faq-1",
+    question: "What documents should I bring to collect a rental car?",
+    answer:
+      "Ask the rental provider which documents they accept before pickup. Check whether you'll need a passport or national ID, a valid driving licence, an International Driving Permit, or a card in the main driver's name.",
+  },
+  {
+    id: "faq-2",
+    question: "What should I check before paying a deposit?",
+    answer:
+      "Confirm the deposit amount, which card they will hold, and when the hold is released after return. Ask what is excluded from cover so a cheap daily rate does not become an expensive excess.",
+  },
+  {
+    id: "faq-3",
+    question: "Can I take a rental car outside the pickup city?",
+    answer:
+      "Check the rental agreement for mileage limits, cross-border rules, and any extra fees before you leave. Some providers need notice, a different insurance add-on, or a written route.",
+  },
+  {
+    id: "faq-4",
+    question: "What should I photograph at pickup?",
+    answer:
+      "Photograph the car and any existing marks, the fuel level, the mileage, and the rental agreement. Keep those photos until the deposit is released.",
+  },
+];
+
 export function fallbackBlogArticle(slug: string): BlogArticle | null {
   const post = POSTS.find((item) => item.slug === slug);
   if (!post) return null;
@@ -239,6 +267,8 @@ export function fallbackBlogArticle(slug: string): BlogArticle | null {
     countryCode: null,
     featured: post.featured === true,
     body: fallbackBody(post.body),
+    faqIntro: "What to check before you collect your rental and head out.",
+    faqs: FALLBACK_FAQS,
   };
 }
 

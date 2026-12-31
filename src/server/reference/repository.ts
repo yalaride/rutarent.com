@@ -7,12 +7,10 @@ import { isRemoteCatalog } from "@/lib/config/env";
 import {
   fetchRemoteCurrencies,
   fetchRemoteLanguages,
-  fetchRemoteMarkets,
 } from "@/server/reference/remote-reference";
 
 export async function listMarketReference() {
-  if (!isRemoteCatalog) return COUNTRIES;
-  return fetchRemoteMarkets();
+  return COUNTRIES;
 }
 
 export async function listCurrencyReference() {

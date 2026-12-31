@@ -26,7 +26,7 @@ Cache Components and Partial Prefetching are off, so a client navigation unmount
 
 ## Editorial content
 
-Sanity holds the blog. Studio is mounted at `/studio`. Editors create a country, then categories in that country, then blog posts, and assign an author. The project has `staging` and `production` datasets. Server reads go through `src/server/sanity` and use `NEXT_PUBLIC_SANITY_DATASET`. The public listing is `/blog`, each category is `/blog/category/[slug]`, each article is `/blog/[slug]`, and each author is `/blog/author/[slug]`. The listing hero shows posts with **Feature this blog** turned on. Category cards use the image stored on the Sanity category. Public blog pages follow the country saved in the header. Catalog I/O stays on the marketplace repository. Setup is in `docs/sanity.md`.
+Sanity holds the blog. Studio is mounted at `/studio`. Editors create a country, then categories in that country, then blog posts, and assign an author. The project has `staging` and `production` datasets. Server reads go through `src/server/sanity` and use `NEXT_PUBLIC_SANITY_DATASET`. The public listing is `/blog`, each category is `/blog/category/[slug]`, each article is `/blog/[slug]`, and each author is `/blog/author/[slug]`. The listing hero shows posts with **Feature this blog** turned on. Category cards use the image stored on the Sanity category. Each article can carry FAQs from Sanity; those sit below the post, then other posts in the same category for that country. Public blog pages follow the country saved in the header. Catalog I/O stays on the marketplace repository. Setup is in `docs/sanity.md`.
 
 ## What this app does not own
 

@@ -234,7 +234,16 @@ export async function getBlogArticle(slug: string): Promise<BlogArticle | null> 
     const post = await getSanityBlog(slug);
     if (post) {
       if (post.country.code?.toLowerCase() !== (await blogCountryCode())) return null;
-      return { ...toCard(post, 0), body: portableText(post.body, post.title) };
+      return {
+      ...toCard(post, 0),
+      body: portableText(post.body, post.title),
+      faqIntro: post.faqIntro,
+      faqs: post.faqs.map((faq, index) => ({
+        id: `faq-${index + 1}`,
+        question: faq.question,
+        answer: faq.answer,
+      })),
+    };
     }
     return sanityClient ? null : fallbackBlogArticle(slug);
   }, fallbackBlogArticle(slug), "Could not load Sanity blog post.");

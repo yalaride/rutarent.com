@@ -105,6 +105,45 @@ export const blogType = defineType({
         },
       ],
     }),
+    defineField({
+      name: "faqIntro",
+      title: "FAQ intro",
+      type: "string",
+      description:
+        "Optional line under Frequently Asked Questions on the article page.",
+    }),
+    defineField({
+      name: "faqs",
+      title: "FAQs",
+      type: "array",
+      description:
+        "Shown on the article page below the post, above related posts in the same category.",
+      of: [
+        {
+          type: "object",
+          name: "blogFaq",
+          title: "FAQ",
+          fields: [
+            defineField({
+              name: "question",
+              title: "Question",
+              type: "string",
+              validation: (rule) => rule.required(),
+            }),
+            defineField({
+              name: "answer",
+              title: "Answer",
+              type: "text",
+              rows: 4,
+              validation: (rule) => rule.required(),
+            }),
+          ],
+          preview: {
+            select: { title: "question", subtitle: "answer" },
+          },
+        },
+      ],
+    }),
   ],
   preview: {
     select: {

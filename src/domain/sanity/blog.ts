@@ -42,8 +42,15 @@ export type SanityBlogSummary = {
   author: SanityBlogAuthor;
 };
 
+export type SanityBlogFaq = {
+  question: string;
+  answer: string;
+};
+
 export type SanityBlog = SanityBlogSummary & {
   body: unknown;
+  faqIntro: string | null;
+  faqs: SanityBlogFaq[];
 };
 
 export type BlogCard = {
@@ -97,6 +104,14 @@ export type BlogHeading = {
   text: string;
 };
 
+export type BlogFaq = {
+  id: string;
+  question: string;
+  answer: string;
+};
+
 export type BlogArticle = BlogCard & {
   body: BlogBodyBlock[];
+  faqIntro: string | null;
+  faqs: BlogFaq[];
 };

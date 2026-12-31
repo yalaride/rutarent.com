@@ -1,3 +1,4 @@
+import { stagingBlogFaqIntro, stagingBlogFaqs } from "@/sanity/seed/staging-faqs";
 import { ukLongformSeedDocuments } from "@/sanity/seed/uk-longform";
 
 type SeedDocument = {
@@ -202,6 +203,8 @@ export function stagingBlogSeedDocuments(): SeedDocument[] {
       country: ref("country-gb"),
       category: ref("category-gb-travel-tips"),
       author: ref(authorFor(country.code)),
+      faqIntro: stagingBlogFaqIntro,
+      faqs: stagingBlogFaqs(),
       body: [
         paragraph(
           "intro",
@@ -224,6 +227,8 @@ export function stagingBlogSeedDocuments(): SeedDocument[] {
       country: ref("country-gb"),
       category: ref("category-gb-car-guides"),
       author: ref(authorFor(country.code)),
+      faqIntro: stagingBlogFaqIntro,
+      faqs: stagingBlogFaqs(),
       body: [
         paragraph(
           "intro",
