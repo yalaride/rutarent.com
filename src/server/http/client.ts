@@ -13,6 +13,25 @@ type ApiEnvelope = {
   message?: string | string[];
 };
 
+/** Door paths are rewritten here when the upstream is Nest instead of APISIX. */
+function upstreamUrl(baseUrl: string, path: string): URL {
+  const url = new URL(path, baseUrl);
+  if (url.port !== "3000") return url;
+  const parts = url.pathname.split("/").filter(Boolean);
+  if (parts[0] !== "api" || parts[1] !== "v1" || parts.length < 3) return url;
+  const domain = parts[2];
+  const route = parts.slice(3);
+  const publicRoute = route[0] === "public" ? route.slice(1) : route;
+  if (domain === "listing" && route[0] === "public") {
+    url.pathname = `/listing/${publicRoute.join("/")}`;
+  } else if (domain === "search") {
+    url.pathname = `/search/${publicRoute.join("/")}`;
+  } else {
+    url.pathname = `/${publicRoute.join("/")}`;
+  }
+  return url;
+}
+
 /**
  * Server-side client for the NestJS API.
  * The browser talks to `/api/v1` on this origin; this module is the only
@@ -36,7 +55,7 @@ export async function apiRequest(path: string, init?: RequestInit): Promise<unkn
       incoming.get("x-language") ?? incoming.get("accept-language"),
     );
 
-    const response = await fetch(new URL(path, baseUrl), {
+    const response = await fetch(upstreamUrl(baseUrl, path), {
       ...init,
       signal: controller.signal,
       headers: {

@@ -6,8 +6,13 @@ const issuer = (
   process.env.NEXT_PUBLIC_KEYCLOAK_ISSUER ?? "http://localhost:8080/realms/rutarent"
 ).replace(/\/$/, "");
 
+const registerIssuer = (
+  process.env.NEXT_PUBLIC_KEYCLOAK_REGISTER_ISSUER ?? issuer
+).replace(/\/$/, "");
+
 export const authConfig = {
   issuer,
+  registerIssuer,
   clientId: process.env.NEXT_PUBLIC_KEYCLOAK_CLIENT_ID ?? "rutarent-web",
   dealerUrl: (process.env.NEXT_PUBLIC_DEALER_URL ?? "http://localhost:5174").replace(
     /\/$/,
@@ -18,7 +23,7 @@ export const authConfig = {
     "",
   ),
   authorizationEndpoint: `${issuer}/protocol/openid-connect/auth`,
-  registrationEndpoint: `${issuer}/protocol/openid-connect/registrations`,
+  registrationEndpoint: `${registerIssuer}/protocol/openid-connect/registrations`,
   tokenEndpoint: `${issuer}/protocol/openid-connect/token`,
   logoutEndpoint: `${issuer}/protocol/openid-connect/logout`,
 };
