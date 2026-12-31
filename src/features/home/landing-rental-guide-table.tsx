@@ -1,12 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 
 export type RentalGuideRow = {
   id: string;
-  name: string;
-  whyVisit: string;
-  attractions: string;
+  name: ReactNode;
+  whyVisit: ReactNode;
+  attractions: ReactNode;
 };
 
 const PREVIEW_COUNT = 3;
@@ -28,7 +28,8 @@ export function LandingRentalGuideTable({
 }) {
   const [expanded, setExpanded] = useState(false);
   const canToggle = rows.length > PREVIEW_COUNT;
-  const visibleRows = expanded || !canToggle ? rows : rows.slice(0, PREVIEW_COUNT);
+  const visibleRows =
+    expanded || !canToggle ? rows : rows.slice(0, PREVIEW_COUNT);
 
   return (
     <div className="w-full">
@@ -79,21 +80,21 @@ export function LandingRentalGuideTable({
             key={row.id}
             className="rounded-(--radius-12) border border-border-subtle bg-background-primary p-4"
           >
-            <h3 className="text-lg font-medium leading-7 text-text-primary">
+            <div className="text-lg font-medium leading-7 text-text-primary">
               {row.name}
-            </h3>
-            <p className="mt-3 text-base leading-[1.5] text-text-secondary">
+            </div>
+            <div className="mt-3 text-base leading-[1.5] text-text-secondary">
               <span className="mb-1 block font-medium text-text-primary">
                 {colWhyVisit}
               </span>
               {row.whyVisit}
-            </p>
-            <p className="mt-3 text-base leading-[1.5] text-text-secondary">
+            </div>
+            <div className="mt-3 text-base leading-[1.5] text-text-secondary">
               <span className="mb-1 block font-medium text-text-primary">
                 {colAttractions}
               </span>
               {row.attractions}
-            </p>
+            </div>
           </article>
         ))}
       </div>

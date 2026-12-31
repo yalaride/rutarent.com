@@ -133,7 +133,7 @@ export async function MarketHome({
         appStoreHref="https://apps.apple.com"
         imageSrc="/cta/Landing-Section-CTA.png"
       />
-      <LandingRentalGuideSection locale={locale} />
+      <LandingRentalGuideSection locale={locale} countryCode={market.country} />
       <LandingFaqSection />
     </>
   );
