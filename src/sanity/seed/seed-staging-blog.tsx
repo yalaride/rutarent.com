@@ -22,6 +22,11 @@ import {
   categorySeedImage,
   stagingCategoryImagePatchId,
 } from "@/sanity/seed/category-images";
+import {
+  stagingBlogFaqIntro,
+  stagingBlogFaqPatchId,
+  stagingBlogFaqs,
+} from "@/sanity/seed/staging-faqs";
 
 const UK_COUNTRY_ID = "country-gb";
 const UK_PATCH_ID = "seed-blog-uk-country";
@@ -203,6 +208,33 @@ function SeedStagingBlog() {
           title: "Staging featured blog posts",
         });
         await featuredTransaction.commit();
+      }
+
+      if (cancelled) return;
+
+      const faqsPatched = await client.getDocument(stagingBlogFaqPatchId);
+      if (!faqsPatched && !cancelled) {
+        const blogs = await client.fetch<Array<{ _id: string; faqCount: number }>>(
+          `*[_type == "blog"]{ _id, "faqCount": count(faqs) }`,
+        );
+        if (cancelled) return;
+
+        const faqTransaction = client.transaction();
+        for (const blog of blogs) {
+          if (blog.faqCount > 0) continue;
+          faqTransaction.patch(blog._id, {
+            set: {
+              faqIntro: stagingBlogFaqIntro,
+              faqs: stagingBlogFaqs(),
+            },
+          });
+        }
+        faqTransaction.createIfNotExists({
+          _id: stagingBlogFaqPatchId,
+          _type: "seed",
+          title: "Staging blog FAQs",
+        });
+        await faqTransaction.commit();
       }
 
       if (cancelled) return;

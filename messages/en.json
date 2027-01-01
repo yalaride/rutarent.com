@@ -59,12 +59,17 @@
       "oneCar": "1 car",
       "manyCars": "{count} cars",
       "noBrands": "No matching brands"
-    }
+    },
+    "signOut": "Sign Out",
+    "signingOut": "Signing out..."
   },
   "Hero": {
     "title": "<line>Rent a Car</line><line>in {city}</line>",
     "driveTitle": "<line>Find Your Drive.</line><line>Skip the Fees.</line>",
-    "imageAlt": "Aerial view of a car on a coastal road in {place}"
+    "imageAlt": "Aerial view of a car on a coastal road in {place}",
+    "eyebrow": "Local suppliers. No platform fee.",
+    "titlePrefix": "Rent a car in",
+    "subtitle": "Compare makes, models, and car types across {country}. Daily and monthly rates, shown in the currency you choose."
   },
   "Search": {
     "make": "Make",
@@ -469,6 +474,8 @@
       "inThisGuide": "In this guide",
       "authorRole": "Author",
       "moreInCategory": "More in {category}",
+      "faqTitle": "Frequently Asked Questions",
+      "faqSubtitle": "What to check before you collect your rental and head out.",
       "share": "Share this guide",
       "copyLink": "Copy link",
       "copied": "Link copied"
@@ -482,6 +489,14 @@
       "linkedin": "LinkedIn",
       "instagram": "Instagram",
       "facebook": "Facebook"
+    },
+    "fallbackPosts": {
+      "post1Title": "How to Buy a Used Car Without Overpaying",
+      "post1Date": "Jul 2026",
+      "post2Title": "Understanding Auto Loans",
+      "post2Date": "Jul 2026",
+      "post3Title": "Used Car Buying Checklist",
+      "post3Date": "Jul 2026"
     }
   },
   "Trust": {
@@ -1237,5 +1252,10 @@
     "emptyTitle": "No saved cars yet",
     "emptyBody": "Tap the heart on a car to keep it here.",
     "browseCars": "Browse cars"
+  },
+  "Auth": {
+    "signInTitle": "Sign in",
+    "unableToSignIn": "Sign-in could not be completed.",
+    "retry": "Try again"
   }
 }

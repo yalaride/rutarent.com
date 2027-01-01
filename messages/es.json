@@ -59,12 +59,17 @@
       "oneCar": "1 coche",
       "manyCars": "{count} coches",
       "noBrands": "Ninguna marca"
-    }
+    },
+    "signOut": "Cerrar sesión",
+    "signingOut": "Cerrando sesión..."
   },
   "Hero": {
     "title": "<line>Alquila un coche</line><line>en {city}</line>",
     "driveTitle": "<line>Encuentra tu viaje.</line><line>Olvida las comisiones.</line>",
-    "imageAlt": "Vista aérea de un coche en una carretera costera en {place}"
+    "imageAlt": "Vista aérea de un coche en una carretera costera en {place}",
+    "eyebrow": "Empresas locales. Sin comisión de plataforma.",
+    "titlePrefix": "Alquila un coche en",
+    "subtitle": "Compara marcas, modelos y tipos de coche en {country}. Tarifas diarias y mensuales, en la moneda que elijas."
   },
   "Search": {
     "make": "Marca",
@@ -496,6 +501,8 @@
       "inThisGuide": "En esta guía",
       "authorRole": "Autor",
       "moreInCategory": "Más en {category}",
+      "faqTitle": "Preguntas frecuentes",
+      "faqSubtitle": "Qué revisar antes de recoger el alquiler y salir a la carretera.",
       "share": "Compartir esta guía",
       "copyLink": "Copiar enlace",
       "copied": "Enlace copiado"
@@ -509,6 +516,14 @@
       "linkedin": "LinkedIn",
       "instagram": "Instagram",
       "facebook": "Facebook"
+    },
+    "fallbackPosts": {
+      "post1Title": "Cómo comprar un auto usado sin pagar de más",
+      "post1Date": "Julio de 2026",
+      "post2Title": "Entendiendo los préstamos para autos",
+      "post2Date": "Julio de 2026",
+      "post3Title": "Lista de verificación para comprar un auto usado",
+      "post3Date": "Julio de 2026"
     }
   },
   "SearchSeo": {
@@ -1236,5 +1251,10 @@
     "emptyTitle": "Aún no hay coches guardados",
     "emptyBody": "Toca el corazón de un coche para guardarlo aquí.",
     "browseCars": "Ver coches"
+  },
+  "Auth": {
+    "signInTitle": "Iniciar sesión",
+    "unableToSignIn": "No se pudo completar el inicio de sesión.",
+    "retry": "Intentar de nuevo"
   }
 }

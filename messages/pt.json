@@ -59,12 +59,17 @@
       "oneCar": "1 carro",
       "manyCars": "{count} carros",
       "noBrands": "Nenhuma marca"
-    }
+    },
+    "signOut": "Terminar sessão",
+    "signingOut": "A terminar sessão..."
   },
   "Hero": {
     "title": "<line>Alugue um carro</line><line>em {city}</line>",
     "driveTitle": "<line>Encontre o seu caminho.</line><line>Evite as taxas.</line>",
-    "imageAlt": "Vista aérea de um carro numa estrada costeira em {place}"
+    "imageAlt": "Vista aérea de um carro numa estrada costeira em {place}",
+    "eyebrow": "Empresas locais. Sem taxa da plataforma.",
+    "titlePrefix": "Alugue um carro em",
+    "subtitle": "Compare marcas, modelos e tipos de carro em {country}. Preços diários e mensais, na moeda que escolher."
   },
   "Search": {
     "make": "Marca",
@@ -496,6 +501,8 @@
       "inThisGuide": "Neste guia",
       "authorRole": "Autor",
       "moreInCategory": "Mais em {category}",
+      "faqTitle": "Perguntas frequentes",
+      "faqSubtitle": "O que verificar antes de levantar o aluguer e seguir viagem.",
       "share": "Partilhar este guia",
       "copyLink": "Copiar ligação",
       "copied": "Ligação copiada"
@@ -509,6 +516,14 @@
       "linkedin": "LinkedIn",
       "instagram": "Instagram",
       "facebook": "Facebook"
+    },
+    "fallbackPosts": {
+      "post1Title": "Como comprar um carro usado sem pagar caro demais",
+      "post1Date": "Julho de 2026",
+      "post2Title": "Entenda o financiamento de veículos",
+      "post2Date": "Julho de 2026",
+      "post3Title": "Checklist para comprar um carro usado",
+      "post3Date": "Julho de 2026"
     }
   },
   "SearchSeo": {
@@ -1236,5 +1251,10 @@
     "emptyTitle": "Ainda não há carros guardados",
     "emptyBody": "Toque no coração de um carro para o guardar aqui.",
     "browseCars": "Ver carros"
+  },
+  "Auth": {
+    "signInTitle": "Iniciar sessão",
+    "unableToSignIn": "Não foi possível concluir o início de sessão.",
+    "retry": "Tentar novamente"
   }
 }

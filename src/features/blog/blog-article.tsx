@@ -2,13 +2,16 @@ import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 
 import LayoutWrapper from "@/components/layout/LayoutWrapper";
-import type { AppLocale } from "@/domain/geo/locales";
+import { isLocale, type AppLocale } from "@/domain/geo/locales";
 import type { BlogArticle, BlogBodyBlock } from "@/domain/sanity/blog";
 import { BlogBreadcrumb } from "@/features/blog/blog-breadcrumb";
+import { BlogFaqSection } from "@/features/blog/blog-faq";
 import { BlogAuthorAvatar, BlogPostCard } from "@/features/blog/blog-post-card";
 import { BlogToc } from "@/features/blog/blog-toc";
 import { Link } from "@/i18n/navigation";
 import { listBlogCards } from "@/server/sanity/present-blog";
+import { JsonLd } from "@/server/seo/JsonLd";
+import { faqJsonLd } from "@/server/seo/metadata";
 
 function ArticleBody({
   blocks,
@@ -105,13 +108,19 @@ export async function BlogArticleScreen({
   const related = (await listBlogCards())
     .filter(
       (post) =>
-        post.categorySlug === article.categorySlug && post.slug !== article.slug,
+        post.categorySlug === article.categorySlug &&
+        post.slug !== article.slug &&
+        post.countryCode === article.countryCode,
     )
     .slice(0, 3);
   const categoryHref = `/blog/category/${encodeURIComponent(article.categorySlug)}`;
+  const faqSubtitle = article.faqIntro || t("page.faqSubtitle");
 
   return (
     <div className="w-full flex-1 bg-background-primary font-sans text-text-primary">
+      {article.faqs.length > 0 ? (
+        <JsonLd data={faqJsonLd(article.faqs, isLocale(locale) ? locale : undefined)} />
+      ) : null}
       <LayoutWrapper className="py-6 sm:py-8">
         <BlogBreadcrumb
           label={t("page.breadcrumb")}
@@ -173,6 +182,12 @@ export async function BlogArticleScreen({
             />
           </aside>
         </div>
+
+        <BlogFaqSection
+          items={article.faqs}
+          title={t("page.faqTitle")}
+          subtitle={faqSubtitle}
+        />
       </LayoutWrapper>
 
       {related.length > 0 ? (

@@ -98,9 +98,14 @@ export const COUNTRIES: readonly CountryRecord[] = [
       pt: "Marrocos",
     },
     cities: [
+      city("agadir", false, "Agadir", "Agadir", "أغادير", "Agadir", "Agadir"),
       city("casablanca", false, "Casablanca", "Casablanca", "الدار البيضاء", "Casablanca", "Casablanca"),
+      city("fes", false, "Fes", "Fez", "فاس", "Fès", "Fez"),
       city("marrakech", false, "Marrakech", "Marrakech", "مراكش", "Marrakech", "Marraquexe"),
+      city("nador", false, "Nador", "Nador", "الناظور", "Nador", "Nador"),
+      city("oujda", false, "Oujda", "Uxda", "وجدة", "Oujda", "Oujda"),
       city("rabat", false, "Rabat", "Rabat", "الرباط", "Rabat", "Rabat"),
+      city("tangier", false, "Tangier", "Tánger", "طنجة", "Tanger", "Tânger"),
     ],
   },
   {
@@ -181,8 +186,14 @@ export const COUNTRIES: readonly CountryRecord[] = [
       pt: "Estados Unidos",
     },
     cities: [
-      city("miami", true, "Miami", "Miami", "ميامي", "Miami", "Miami"),
+      city("atlanta", true, "Atlanta", "Atlanta", "أتلانتا", "Atlanta", "Atlanta"),
+      city("chicago", false, "Chicago", "Chicago", "شيكاغو", "Chicago", "Chicago"),
+      city("dallas", false, "Dallas", "Dallas", "دالاس", "Dallas", "Dallas"),
+      city("houston", false, "Houston", "Houston", "هيوستن", "Houston", "Houston"),
       city("los-angeles", true, "Los Angeles", "Los Ángeles", "لوس أنجلوس", "Los Angeles", "Los Angeles"),
+      city("miami", true, "Miami", "Miami", "ميامي", "Miami", "Miami"),
+      city("new-york", true, "New York", "Nueva York", "نيويورك", "New York", "Nova York"),
+      city("san-francisco", false, "San Francisco", "San Francisco", "سان فرانسيسكو", "San Francisco", "São Francisco"),
     ],
   },
 ];

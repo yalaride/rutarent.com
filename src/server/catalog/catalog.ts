@@ -27,19 +27,30 @@ export async function searchCatalog(
   return searchRemoteCatalog(query);
 }
 
-export async function getListing(country: string, city: string, slug: string): Promise<VehicleListing | undefined> {
+export async function getListing(
+  country: string,
+  city: string,
+  slug: string,
+  locale: VehicleSearchQuery["locale"] = "en",
+): Promise<VehicleListing | undefined> {
   if (!isRemoteCatalog) return findListing(country, city, slug);
-  return getRemoteListing(country, city, slug);
+  return getRemoteListing(country, city, slug, locale);
 }
 
-export async function getListingById(id: string): Promise<VehicleListing | undefined> {
+export async function getListingById(
+  id: string,
+  country?: string,
+  city?: string,
+  locale: VehicleSearchQuery["locale"] = "en",
+): Promise<VehicleListing | undefined> {
   if (!isRemoteCatalog) return findListingById(id);
-  return getRemoteListingById(id);
+  return getRemoteListingById(id, country, city, locale);
 }
 
 export async function getListingForPath(input: {
   country: string;
   city: string;
+  locale?: VehicleSearchQuery["locale"];
   makeToken: string;
   modelToken?: string;
   year?: number;
@@ -49,7 +60,12 @@ export async function getListingForPath(input: {
   if (!make) return undefined;
 
   if (input.id) {
-    const byId = await getListingById(input.id);
+    const byId = await getListingById(
+      input.id,
+      input.country,
+      input.city,
+      input.locale,
+    );
     if (
       byId &&
       byId.country === input.country &&
@@ -71,6 +87,7 @@ export async function getListingForPath(input: {
     input.country,
     input.city,
     `${make.slug}-${input.modelToken.toLowerCase()}`,
+    input.locale,
   );
   return listing &&
     (input.year === undefined ||

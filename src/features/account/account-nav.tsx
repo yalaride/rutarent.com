@@ -1,8 +1,11 @@
 "use client";
 
-import { HeartIcon, UserRoundIcon } from "lucide-react";
+import { HeartIcon, LogOutIcon, UserRoundIcon } from "lucide-react";
+import { useState } from "react";
+import { useTranslations } from "next-intl";
 
 import { Link } from "@/i18n/navigation";
+import { signOut } from "@/lib/auth/sign-out";
 
 type AccountNavProps = {
   current: "profile" | "wishlist";
@@ -10,6 +13,26 @@ type AccountNavProps = {
   profileLabel: string;
   wishlistLabel: string;
 };
+
+function SignOutButton({ className }: { className: string }) {
+  const t = useTranslations("Header");
+  const [signingOut, setSigningOut] = useState(false);
+
+  return (
+    <button
+      type="button"
+      disabled={signingOut}
+      onClick={() => {
+        setSigningOut(true);
+        signOut();
+      }}
+      className={className}
+    >
+      <LogOutIcon className="size-4" aria-hidden />
+      {signingOut ? t("signingOut") : t("signOut")}
+    </button>
+  );
+}
 
 export function AccountTabs({
   current,
@@ -45,6 +68,7 @@ export function AccountTabs({
       >
         {wishlistLabel}
       </Link>
+      <SignOutButton className="ms-auto inline-flex items-center gap-2 pb-3 text-body-small font-medium text-text-secondary" />
     </nav>
   );
 }
@@ -79,6 +103,7 @@ export function AccountSidebar({
           <HeartIcon className="size-4" aria-hidden />
           {wishlistLabel}
         </Link>
+        <SignOutButton className="flex h-11 items-center gap-2 rounded-xl px-3 text-body-small font-medium text-text-secondary hover:bg-primary/10 hover:text-primary" />
       </nav>
     </aside>
   );

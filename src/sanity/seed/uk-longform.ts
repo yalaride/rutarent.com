@@ -1,3 +1,5 @@
+import { stagingBlogFaqIntro, stagingBlogFaqs } from "@/sanity/seed/staging-faqs";
+
 type SeedDocument = {
   _id: string;
   _type: string;
@@ -534,6 +536,8 @@ export function ukLongformSeedDocuments(): SeedDocument[] {
       country: ref(UK_COUNTRY_ID),
       category: ref(`category-gb-${post.category}`),
       author: ref(AUTHOR_ID),
+      faqIntro: stagingBlogFaqIntro,
+      faqs: stagingBlogFaqs(),
       body: articleBody(post.id, post.sections),
     });
   }

@@ -37,7 +37,29 @@ const blogSummarySchema = z.object({
   }),
 });
 
-const blogSchema = blogSummarySchema.extend({ body: z.unknown() });
+const blogFaqSchema = z.object({
+  question: z.string().nullable(),
+  answer: z.string().nullable(),
+});
+
+const blogSchema = blogSummarySchema.extend({
+  body: z.unknown(),
+  faqIntro: z
+    .string()
+    .nullable()
+    .optional()
+    .transform((value) => value?.trim() || null),
+  faqs: z
+    .array(blogFaqSchema)
+    .nullish()
+    .transform((value) =>
+      (value ?? []).flatMap((item) => {
+        const question = item.question?.trim() ?? "";
+        const answer = item.answer?.trim() ?? "";
+        return question && answer ? [{ question, answer }] : [];
+      }),
+    ),
+});
 
 const authorProfileSchema = z.object({
   name: z.string().min(1),
@@ -115,6 +137,8 @@ const blogBySlugQuery = defineQuery(
     featured,
     coverImage,
     body,
+    faqIntro,
+    faqs[]{ question, answer },
     "country": country->{ code, title },
     "category": category->{ title, "slug": slug.current, image },
     "author": author->{ name, "slug": slug.current, image }

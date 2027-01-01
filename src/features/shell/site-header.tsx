@@ -1,26 +1,20 @@
 import { Suspense } from "react";
-import { UserRoundIcon } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 
 import type { AppLocale } from "@/domain/geo/locales";
-import { getMarket, localize, type Market } from "@/domain/geo/markets";
+import { localize, type Market } from "@/domain/geo/markets";
 import { HeaderMenu } from "@/components/header/header-menu";
-import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
+import { HeaderAccount } from "@/features/auth/header-account";
 import { HeaderNav } from "@/features/shell/header-nav";
 import { HeaderShell, HeaderShellFromUrl } from "@/features/shell/header-shell";
-import {
-  HEADER_FG,
-  HEADER_FG_HOVER,
-  HEADER_NAV_FALLBACK,
-} from "@/features/shell/header-tone";
+import { HEADER_NAV_FALLBACK } from "@/features/shell/header-tone";
 import type { MarketGroup } from "@/features/shell/market-group";
 import { MobileAccountSheet } from "@/features/shell/mobile-account-sheet";
 import { SiteLogo } from "@/features/shell/site-logo";
 import { Link } from "@/i18n/navigation";
-import { site } from "@/lib/config/site";
 import { getDisplayCurrency } from "@/server/preferences/currency";
-import { readStoredMarket } from "@/server/preferences/market";
+import { getPreferredMarket, readStoredMarket } from "@/server/preferences/market";
 import { listMarketReference } from "@/server/reference/repository";
 
 async function Preferences({
@@ -34,10 +28,8 @@ async function Preferences({
   scope: "city" | "country";
   groups: MarketGroup[];
 }) {
-  const t = await getTranslations({ locale, namespace: "Header" });
   const chosen = await readStoredMarket();
-  const market =
-    chosen ?? pageMarket ?? getMarket(site.defaultCountry, site.defaultCity);
+  const market = chosen ?? pageMarket ?? (await getPreferredMarket());
   const currency = await getDisplayCurrency(market?.currency ?? "AED");
 
   const active = market
@@ -70,17 +62,7 @@ async function Preferences({
         active={active}
       />
 
-      <Button
-        asChild
-        variant="ghost"
-        size="sm"
-        className={`hidden border-none bg-transparent lg:inline-flex lg:h-9 lg:gap-2 lg:px-2 ${HEADER_FG} ${HEADER_FG_HOVER}`}
-      >
-        <Link href="/profile" className="flex items-center justify-center gap-2">
-          <UserRoundIcon className="size-6 shrink-0" aria-hidden />
-          <span className="whitespace-nowrap">{t("signIn")}</span>
-        </Link>
-      </Button>
+      <HeaderAccount />
     </div>
   );
 }

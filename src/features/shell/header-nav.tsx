@@ -2,12 +2,12 @@ import { getTranslations } from "next-intl/server";
 
 import { BRAND_LOGOS, formatBrandName } from "@/domain/catalog/brand-logos";
 import type { AppLocale } from "@/domain/geo/locales";
-import { getMarket, localize, type Market } from "@/domain/geo/markets";
+import { localize, type Market } from "@/domain/geo/markets";
 import { landingSegment, makeRentPath } from "@/domain/routing/rent-paths";
 import { DesktopMenus, type HeaderNavModel } from "@/features/shell/mega-menus";
 import { site } from "@/lib/config/site";
 import { countListingsByMake, listMakes } from "@/server/catalog/catalog";
-import { readStoredMarket } from "@/server/preferences/market";
+import { getPreferredMarket, readStoredMarket } from "@/server/preferences/market";
 
 async function loadHeaderNav(
   locale: AppLocale,
@@ -15,8 +15,7 @@ async function loadHeaderNav(
 ): Promise<HeaderNavModel> {
   const t = await getTranslations({ locale, namespace: "Header" });
   const chosen = await readStoredMarket();
-  const market =
-    chosen ?? pageMarket ?? getMarket(site.defaultCountry, site.defaultCity);
+  const market = chosen ?? pageMarket ?? (await getPreferredMarket());
   const city = market?.city ?? site.defaultCity;
   const country = market?.country ?? site.defaultCountry;
   const cityName = market ? localize(market.cityNames, locale) : city;

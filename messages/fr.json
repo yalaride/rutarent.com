@@ -60,12 +60,17 @@
       "oneCar": "1 voiture",
       "manyCars": "{count} voitures",
       "noBrands": "Aucune marque"
-    }
+    },
+    "signOut": "Se déconnecter",
+    "signingOut": "Déconnexion..."
   },
   "Hero": {
     "title": "<line>Louer une voiture</line><line>à {city}</line>",
     "driveTitle": "<line>Trouvez votre route.</line><line>Évitez les frais.</line>",
-    "imageAlt": "Vue aérienne d'une voiture sur une route côtière à {place}"
+    "imageAlt": "Vue aérienne d'une voiture sur une route côtière à {place}",
+    "eyebrow": "Loueurs locaux. Aucun frais de plateforme.",
+    "titlePrefix": "Louer une voiture à",
+    "subtitle": "Comparez marques, modèles et types de voiture en {country}. Tarifs journaliers et mensuels, dans la devise de votre choix."
   },
   "Search": {
     "make": "Marque",
@@ -516,6 +521,8 @@
       "inThisGuide": "Dans ce guide",
       "authorRole": "Auteur",
       "moreInCategory": "Plus dans {category}",
+      "faqTitle": "Questions fréquentes",
+      "faqSubtitle": "Ce qu'il faut vérifier avant de récupérer la location et de partir.",
       "share": "Partager ce guide",
       "copyLink": "Copier le lien",
       "copied": "Lien copié"
@@ -529,6 +536,14 @@
       "linkedin": "LinkedIn",
       "instagram": "Instagram",
       "facebook": "Facebook"
+    },
+    "fallbackPosts": {
+      "post1Title": "Comment acheter une voiture d'occasion sans payer trop cher",
+      "post1Date": "Juillet 2026",
+      "post2Title": "Comprendre les crédits auto",
+      "post2Date": "Juillet 2026",
+      "post3Title": "Checklist pour acheter une voiture d'occasion",
+      "post3Date": "Juillet 2026"
     }
   },
   "SearchSeo": {
@@ -1237,5 +1252,10 @@
     "emptyTitle": "Aucune voiture enregistrée",
     "emptyBody": "Touchez le cœur d'une voiture pour la garder ici.",
     "browseCars": "Parcourir les voitures"
+  },
+  "Auth": {
+    "signInTitle": "Connexion",
+    "unableToSignIn": "La connexion n'a pas pu être terminée.",
+    "retry": "Réessayer"
   }
 }

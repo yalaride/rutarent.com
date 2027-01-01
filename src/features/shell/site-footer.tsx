@@ -3,6 +3,7 @@ import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 
 import LayoutWrapper from "@/components/layout/LayoutWrapper";
+import { dealerSignInUrl } from "@/lib/auth/config";
 import { SITE_ORG } from "@/lib/config/site";
 
 const FOOTER_HEIGHT = "h-[1038px] sm:h-[716px] lg:h-[660px]";
@@ -66,7 +67,7 @@ export async function SiteFooter() {
         { label: t("contactUs"), href: "/contact" },
         { label: t("blog"), href: "/blog" },
         { label: t("joinAsDealer"), href: "/list-your-rental" },
-        { label: t("dealerLogin") },
+        { label: t("dealerLogin"), href: dealerSignInUrl() },
       ],
     },
     {
