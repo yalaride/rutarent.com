@@ -24,9 +24,9 @@ const popularSuggestions: SearchSuggestion[] = FAMOUS_SEARCHES.map((item) => ({
 
 const VARIANT_STYLES = {
   hero: {
-    form: "mx-auto w-full md:max-w-[561px] lg:max-w-[637px]",
+    form: "w-full md:max-w-[480px] lg:max-w-[535px]",
     container:
-      "relative flex h-[54px] w-full items-center justify-between gap-[var(--spacing-space-8)] rounded-[var(--radius-999)] border border-border-default bg-background-primary py-[var(--spacing-space-0)] ps-[var(--spacing-space-16)] pe-[5px] transition-all focus-within:border-border-default focus-within:bg-background-primary focus-within:shadow-spread md:border-white/50 md:bg-[#CFCFCF] md:focus-within:border-white md:focus-within:bg-white md:dark:border-white/15",
+      "relative flex h-[54px] w-full items-center justify-between gap-[var(--spacing-space-8)] rounded-[var(--radius-999)] border border-border-default bg-background-primary py-[var(--spacing-space-0)] ps-[var(--spacing-space-16)] pe-[5px] transition-all focus-within:border-border-default focus-within:bg-background-primary focus-within:shadow-spread md:border-transparent md:bg-background-primary",
     icon: "pointer-events-none size-6 shrink-0 text-text-primary",
     input:
       "h-full min-w-0 flex-1 bg-transparent font-sans text-[length:var(--text-body)] font-medium leading-[var(--text-body--line-height)] tracking-normal text-text-primary placeholder:text-text-primary focus:outline-none",
@@ -283,12 +283,12 @@ export function SearchPanel({
           <Button
             type="submit"
             aria-label={t("submit")}
-            className="flex h-(--spacing-dim-44) w-(--spacing-dim-44) shrink-0 items-center justify-center rounded-(--radius-999) bg-primary p-0 text-primary-foreground shadow-sm transition-all hover:bg-primary/90 lg:w-auto lg:min-w-36.75 lg:gap-(--spacing-space-10) lg:px-(--spacing-space-24) lg:py-(--spacing-space-10)"
+            className="flex h-(--spacing-dim-44) w-(--spacing-dim-44) shrink-0 items-center justify-center rounded-(--radius-999) bg-primary p-0 text-primary-foreground shadow-sm transition-all hover:bg-primary/90 md:w-auto md:min-w-36.75 md:gap-(--spacing-space-10) md:px-(--spacing-space-24) md:py-(--spacing-space-10)"
           >
-            <span className="hidden whitespace-nowrap text-sm font-medium lg:inline">
+            <span className="hidden whitespace-nowrap text-sm font-medium md:inline">
               {t("submit")}
             </span>
-            <ArrowRight className="size-5 lg:hidden rtl:rotate-180" />
+            <ArrowRight className="size-5 md:hidden rtl:rotate-180" />
           </Button>
         )}
 

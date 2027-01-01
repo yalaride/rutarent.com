@@ -62,13 +62,9 @@
     }
   },
   "Hero": {
-    "eyebrow": "Empresas locales. Sin comisión de plataforma.",
     "title": "<line>Alquila un coche</line><line>en {city}</line>",
-    "titlePrefix": "Alquila un coche en",
-
-    "imageAlt": "Coches de alquiler de lujo alineados al atardecer en {place}",
-
-    "subtitle": "Compara marcas, modelos y tipos de coche en {country}. Tarifas diarias y mensuales, en la moneda que elijas."
+    "driveTitle": "<line>Encuentra tu viaje.</line><line>Olvida las comisiones.</line>",
+    "imageAlt": "Vista aérea de un coche en una carretera costera en {place}"
   },
   "Search": {
     "make": "Marca",
@@ -77,7 +73,6 @@
     "query": "Buscar",
     "queryPlaceholder": "Buscar un coche",
     "toolbarPlaceholder": "Describe el coche que estás buscando",
-
     "anyMake": "Cualquier marca",
     "anyModel": "Cualquier modelo",
     "anyType": "Cualquier tipo",
@@ -96,7 +91,7 @@
     }
   },
   "BodyTypes": {
-    "title": "Explora autos a tu manera",
+    "title": "Explora autos en {city}",
     "suv": "Alquiler de SUV",
     "sports": "Alquiler de autos deportivos",
     "crossover": "Alquiler de crossover",
@@ -224,7 +219,6 @@
       }
     }
   },
-
   "Listings": {
     "featured": "Destacado",
     "loadingListing": "Cargando anuncio",
@@ -234,7 +228,6 @@
     "perDay": "por día",
     "recommendedCarRentals": "Alquileres de coches recomendados",
     "rentInTitle": "en alquiler en",
-
     "perMonth": "por mes",
     "noDeposit": "Sin depósito",
     "airport": "Entrega en aeropuerto",
@@ -307,14 +300,12 @@
     "featureCleanTitle": "Historial limpio",
     "featureNoAccidents": "Sin accidentes",
     "viewAllFeatures": "Ver todas las características",
-
     "saferTransactionTitle": "Consejos para una transacción más segura:",
     "saferTransactionTip1": "Verifica el estado del artículo",
     "saferTransactionTip2": "Reúnete con el vendedor en persona",
     "saferTransactionTip3": "No transfieras dinero en línea",
     "callNow": "Llamar ahora",
     "continueToWhatsapp": "Continuar a WhatsApp",
-
     "documentsRequiredTitle": "Documentos requeridos",
     "documentsRequiredSubtitle": "Ten listos los siguientes documentos válidos al alquilar un coche. Los requisitos varían según el destino y el proveedor de alquiler.",
     "documentsTabLocal": "Local",
@@ -350,10 +341,8 @@
     "paymentDepositsTitle": "Depósitos y reembolsos",
     "paymentDepositsPreferred": "Se prefiere la preautorización con tarjeta de crédito para los depósitos. Se libera automáticamente y puede ofrecer protección bancaria en caso de disputas.",
     "paymentDepositsRefunds": "Los reembolsos a una tarjeta de débito, efectivo o transferencia bancaria tardan más, requieren procesamiento manual y pueden generar comisiones de transferencia y conversión de divisas. Consulta con tu proveedor con antelación.",
-
     "horsepower": "Potencia",
     "fallbackHorsepower": "180 hp",
-
     "reviewsCount": "{count, plural, one {# reseña} other {# reseñas}}",
     "openStatus": "Abierto",
     "closesAt": "Cierra a las {time}",
@@ -372,7 +361,6 @@
     "dealerInfoLocation": "Información y ubicación del proveedor",
     "branchPickup": "Recogida en sucursal",
     "deliveryToYou": "Entrega en su ubicación",
-
     "fallbackMileage": "12.500 km",
     "fallbackMpg": "22 ciudad / 30 carretera",
     "fallbackEngine": "3.0L V6 Twin-Turbo",
@@ -437,19 +425,16 @@
     "fallbackAppearance1": "Faros LED",
     "fallbackAppearance2": "Llantas de aleación",
     "fallbackAppearance3": "Techo solar panorámico",
-
     "companyEmptyFilteredTitle": "No hay coches de {company} que coincidan con los filtros seleccionados.",
     "companyEmptyFilteredBody": "Prueba a borrar o ajustar los filtros para ver más vehículos de {company}.",
     "companyEmptyDefaultTitle": "Actualmente no hay coches disponibles de {company} en {city}.",
     "companyEmptyDefaultBody": "Vuelve a consultar más tarde o explora todos los coches de alquiler en {city}.",
     "browseAllCityCars": "Ver todos los coches en {city}",
-
     "fallbackDealerCityCountry": "{city}, Pakistán",
     "fallbackListedIn1": "Alquiler de coches deportivos en Model Town",
     "fallbackPaymentModes": "Efectivo, tarjeta de crédito, tarjeta de débito, crypto",
     "fallbackAboutDealer": "Descubra lujo y comodidad con {name}, su mejor opción para el alquiler de coches en {city}. Ya sea residente o visitante, nuestro objetivo es que alquilar un automóvil premium sea sencillo y agradable. Nuestro equipo, con experiencia y conocimiento, se dedica a escuchar sus necesidades y a recomendarle el vehículo ideal para su viaje, garantizando una combinación perfecta de estilo, lujo y comodidad."
   },
-
   "Cities": {
     "title": "Ciudades en {country}",
     "sliderTitle": "Encuentra servicios de alquiler de autos cerca de ti",
@@ -490,13 +475,40 @@
     "subtitle": "Toma decisiones bien fundamentadas con guías prácticas, comparativas y recursos especializados pensados para todo comprador de autos.",
     "viewAll": "Ver todo",
     "readTime": "{minutes} min de lectura",
-    "fallbackPosts": {
-      "post1Title": "Cómo comprar un auto usado sin pagar de más",
-      "post1Date": "Julio de 2026",
-      "post2Title": "Entendiendo los préstamos para autos",
-      "post2Date": "Julio de 2026",
-      "post3Title": "Lista de verificación para comprar un auto usado",
-      "post3Date": "Julio de 2026"
+    "page": {
+      "metaTitle": "Blog",
+      "heroTitle": "Consejos de alquiler de coches y guías de viaje",
+      "heroSubtitle": "Planifica tu próximo viaje con consejos prácticos de alquiler, guías de destino y normas de circulación locales.",
+      "searchPlaceholder": "Busca guías, ciudades y consejos",
+      "search": "Buscar",
+      "featuredGuide": "Guía destacada",
+      "readGuide": "Leer la guía",
+      "browseByCategory": "Explorar por categoría",
+      "allArticles": "Todos los artículos",
+      "articleCount": "{count, plural, one {# artículo} other {# artículos}}",
+      "byAuthor": "Por {name}",
+      "readMore": "Leer más",
+      "empty": "Ninguna guía coincide con esa búsqueda.",
+      "categoryEmpty": "Todavía no hay guías en esta categoría.",
+      "countryEmpty": "Todavía no hay guías para este país.",
+      "home": "Inicio",
+      "breadcrumb": "Miga de pan",
+      "inThisGuide": "En esta guía",
+      "authorRole": "Autor",
+      "moreInCategory": "Más en {category}",
+      "share": "Compartir esta guía",
+      "copyLink": "Copiar enlace",
+      "copied": "Enlace copiado"
+    },
+    "author": {
+      "postsTitle": "Guías de {name}",
+      "empty": "Este autor aún no ha publicado una guía.",
+      "socials": "Redes sociales",
+      "articles": "{count, plural, one {# artículo} other {# artículos}}",
+      "seeMore": "Ver más",
+      "linkedin": "LinkedIn",
+      "instagram": "Instagram",
+      "facebook": "Facebook"
     }
   },
   "SearchSeo": {
@@ -581,6 +593,54 @@
       "weekly": "Alquiler de coches semanal en {city}"
     }
   },
+  "RentalGuide": {
+    "title": "Alquiler de coches en Costa Rica",
+    "intro": "¿Planeas visitar Costa Rica? RutaRent te ayudará a conocer las mejores opciones de alquiler de coches en Costa Rica. Alquilar un coche te dará más flexibilidad y libertad para viajar y explorar las playas, parques nacionales, montañas, ciudades y otros lugares famosos del país. Puedes viajar a tu ritmo, sin depender de tours organizados ni del transporte público.",
+    "locationsTitle": "¿Dónde puedes alquilar un coche en Costa Rica?",
+    "locationsIntro": "Hay muchos destinos que se pueden explorar en este país. Puedes elegir el lugar de alquiler según tus planes de viaje y los sitios que quieras visitar. Estas son algunas ubicaciones que puedes recorrer después de alquilar un vehículo:",
+    "colLocation": "Ubicación",
+    "colWhyVisit": "Por qué visitar",
+    "colAttractions": "Atracciones famosas",
+    "seeMore": "Ver más",
+    "seeLess": "Ver menos",
+    "locations": {
+      "sanJose": {
+        "name": "San José",
+        "whyVisit": "Explora la capital y viaja a otras partes del país",
+        "attractions": "Teatro Nacional de Costa Rica, Mercado Central y volcán Poás."
+      },
+      "liberia": {
+        "name": "Liberia",
+        "whyVisit": "Accede a las playas de Guanacaste y destinos cercanos.",
+        "attractions": "Parque Nacional Rincón de la Vieja y catarata Llanos de Cortés."
+      },
+      "laFortuna": {
+        "name": "La Fortuna",
+        "whyVisit": "Disfruta de actividades al aire libre y visita volcanes y aguas termales",
+        "attractions": "Parque Nacional Volcán Arenal, catarata de La Fortuna y lago Arenal."
+      },
+      "jaco": {
+        "name": "Jacó",
+        "whyVisit": "Visita el pueblo costero para actividades de playa como el surf",
+        "attractions": "Playa Jacó, Parque Nacional Carara y Playa Hermosa."
+      },
+      "tamarindo": {
+        "name": "Tamarindo",
+        "whyVisit": "Disfruta del surf, las vacaciones de playa y la fauna costera",
+        "attractions": "Playa Tamarindo, Playa Langosta y Parque Marino Nacional Las Baulas."
+      },
+      "manuelAntonio": {
+        "name": "Manuel Antonio",
+        "whyVisit": "Explora playas tropicales y selva rica en fauna",
+        "attractions": "Parque Nacional Manuel Antonio, Playa Espadilla y playa Biesanz."
+      },
+      "santaTeresa": {
+        "name": "Santa Teresa",
+        "whyVisit": "Vive un ambiente de playa relajado",
+        "attractions": "Playa Santa Teresa, Playa Carmen y Mal País."
+      }
+    }
+  },
   "Faq": {
     "title": "Todo lo que necesitas saber",
     "subtitle": "Gestiona el inventario, da seguimiento a las consultas de los compradores y mantén el control desde un único panel fácil de usar.",
@@ -649,6 +709,7 @@
     "companyTitle": "Empresa",
     "aboutUs": "Quiénes somos",
     "contactUs": "Contáctanos",
+    "blog": "Blog",
     "joinAsDealer": "Únete como usuario de empresa",
     "dealerLogin": "Acceso de usuario de empresa",
     "legalTitle": "Aviso legal",
@@ -736,7 +797,6 @@
     "tipSuffix": "Consulta con tu proveedor con antelación.",
     "depositNote": "La preautorización con tarjeta de crédito es el método preferido para los depósitos, ya que permite la liberación automática y una posible protección bancaria en caso de disputa."
   },
-
   "PrivacyPolicy": {
     "breadcrumb": {
       "ariaLabel": "Ruta de navegación",
@@ -812,7 +872,6 @@
       "securityNote": "Implementamos medidas técnicas y organizativas adecuadas para proteger su información personal contra el acceso, la alteración, la divulgación o la destrucción no autorizados."
     }
   },
-
   "MarketplaceBenefits": {
     "title": "La primera app de coches todo en uno de Dubái",
     "items": {
@@ -869,7 +928,6 @@
     "description": "Publica tus coches en RutaRent y llega directamente a los clientes.",
     "buttonLabel": "Ver planes para usuarios de empresa"
   },
-
   "DealerPlans": {
     "metaTitle": "Publica Tu Flota",
     "hero": {
@@ -1021,7 +1079,6 @@
       }
     }
   },
-
   "RoadRules": {
     "breadcrumb": {
       "ariaLabel": "Ruta de navegación",
@@ -1082,7 +1139,6 @@
     "phonePlaceholder": "+92 339 0500 659",
     "messagePlaceholder": "¿En qué puedo ayudarte?"
   },
-
   "AboutUs": {
     "metaTitle": "Sobre nosotros",
     "heroTitle": "Alquiler de coches, más fácil.",
@@ -1134,7 +1190,6 @@
     "heroImageAlt": "Persona mirando al atardecer desde el asiento trasero de un coche",
     "marketplaceImageAlt": "Vista aérea de un campus de alquiler con coches aparcados"
   },
-
   "Profile": {
     "metaTitle": "Mi perfil",
     "breadcrumb": "Miga de pan",
@@ -1172,7 +1227,6 @@
     "showPassword": "Mostrar contraseña",
     "hidePassword": "Ocultar contraseña"
   },
-
   "Wishlist": {
     "metaTitle": "Mis favoritos",
     "breadcrumbWishlist": "Favoritos",

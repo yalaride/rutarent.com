@@ -63,12 +63,9 @@
     }
   },
   "Hero": {
-    "eyebrow": "Loueurs locaux. Aucun frais de plateforme.",
     "title": "<line>Louer une voiture</line><line>à {city}</line>",
-    "titlePrefix": "Louer une voiture à",
-    "imageAlt": "Voitures de location de luxe alignées au coucher du soleil à {place}",
-
-    "subtitle": "Comparez marques, modèles et types de voiture en {country}. Tarifs journaliers et mensuels, dans la devise de votre choix."
+    "driveTitle": "<line>Trouvez votre route.</line><line>Évitez les frais.</line>",
+    "imageAlt": "Vue aérienne d'une voiture sur une route côtière à {place}"
   },
   "Search": {
     "make": "Marque",
@@ -77,7 +74,6 @@
     "query": "Recherche",
     "queryPlaceholder": "Rechercher une voiture",
     "toolbarPlaceholder": "Décrivez la voiture que vous recherchez",
-
     "anyMake": "Toutes les marques",
     "anyModel": "Tous les modèles",
     "anyType": "Tous les types",
@@ -96,7 +92,7 @@
     }
   },
   "BodyTypes": {
-    "title": "Parcourez les voitures à votre façon",
+    "title": "Explorez les voitures à {city}",
     "suv": "Location de SUV",
     "sports": "Location de voitures de sport",
     "crossover": "Location de crossover",
@@ -224,7 +220,6 @@
       }
     }
   },
-
   "Listings": {
     "featured": "En vedette",
     "loadingListing": "Chargement de l'annonce",
@@ -234,7 +229,6 @@
     "perDay": "par jour",
     "recommendedCarRentals": "Locations de voitures recommandées",
     "rentInTitle": "à louer à",
-
     "perMonth": "par mois",
     "viewOfferLabel": "Voir l'offre",
     "noDeposit": "Sans caution",
@@ -307,14 +301,12 @@
     "featureCleanTitle": "Historique vierge",
     "featureNoAccidents": "Aucun accident",
     "viewAllFeatures": "Voir tous les équipements",
-
     "saferTransactionTitle": "Conseils pour une transaction plus sûre :",
     "saferTransactionTip1": "Vérifiez l'état de l'article",
     "saferTransactionTip2": "Rencontrez le vendeur en personne",
     "saferTransactionTip3": "Ne virez pas d'argent en ligne",
     "callNow": "Appeler maintenant",
     "continueToWhatsapp": "Continuer vers WhatsApp",
-
     "documentsRequiredTitle": "Documents requis",
     "documentsRequiredSubtitle": "Veuillez préparer les documents valides suivants lors de la location d'une voiture. Les exigences varient selon la destination et le prestataire de location.",
     "documentsTabLocal": "Local",
@@ -350,10 +342,8 @@
     "paymentDepositsTitle": "Dépôts et remboursements",
     "paymentDepositsPreferred": "La préautorisation par carte de crédit est privilégiée pour les dépôts. Elle est libérée automatiquement et peut offrir une protection bancaire en cas de litige.",
     "paymentDepositsRefunds": "Les remboursements vers une carte de débit, en espèces ou par virement bancaire prennent plus de temps, nécessitent un traitement manuel et peuvent entraîner des frais de transfert et de conversion de devises. Vérifiez auprès de votre prestataire à l'avance.",
-
     "horsepower": "Puissance",
     "fallbackHorsepower": "180 ch",
-
     "reviewsCount": "{count, plural, one {# avis} other {# avis}}",
     "openStatus": "Ouvert",
     "closesAt": "Ferme à {time}",
@@ -372,7 +362,6 @@
     "dealerInfoLocation": "Infos et localisation de l'agence",
     "branchPickup": "Retrait en agence",
     "deliveryToYou": "Livraison chez vous",
-
     "fallbackMileage": "12 500 km",
     "fallbackMpg": "22 ville / 30 autoroute",
     "fallbackEngine": "3.0L V6 Twin-Turbo",
@@ -437,13 +426,11 @@
     "fallbackAppearance1": "Phares à LED",
     "fallbackAppearance2": "Jantes en alliage",
     "fallbackAppearance3": "Toit ouvrant panoramique",
-
     "companyEmptyFilteredTitle": "Aucune voiture de {company} ne correspond aux filtres sélectionnés.",
     "companyEmptyFilteredBody": "Essayez de supprimer ou de modifier vos filtres pour voir davantage de véhicules de {company}.",
     "companyEmptyDefaultTitle": "Aucune voiture de {company} n'est actuellement disponible à {city}.",
     "companyEmptyDefaultBody": "Veuillez revenir plus tard ou consulter toutes les voitures de location à {city}.",
     "browseAllCityCars": "Voir toutes les voitures à {city}",
-
     "fallbackDealerCityCountry": "{city}, Pakistan",
     "fallbackListedIn1": "Location de voitures de sport à Model Town",
     "fallbackPaymentModes": "Espèces, carte de crédit, carte de débit, crypto",
@@ -508,13 +495,40 @@
     "subtitle": "Prenez des décisions éclairées grâce à des guides pratiques, des comparatifs et des ressources spécialisées conçus pour tous les acheteurs de voitures.",
     "viewAll": "Tout voir",
     "readTime": "{minutes} min de lecture",
-    "fallbackPosts": {
-      "post1Title": "Comment acheter une voiture d'occasion sans payer trop cher",
-      "post1Date": "Juillet 2026",
-      "post2Title": "Comprendre les crédits auto",
-      "post2Date": "Juillet 2026",
-      "post3Title": "Checklist pour acheter une voiture d'occasion",
-      "post3Date": "Juillet 2026"
+    "page": {
+      "metaTitle": "Blog",
+      "heroTitle": "Conseils de location de voiture et guides de voyage",
+      "heroSubtitle": "Préparez votre prochain trajet avec des conseils pratiques, des guides de destination et les règles de circulation locales.",
+      "searchPlaceholder": "Rechercher des guides, des villes et des conseils",
+      "search": "Rechercher",
+      "featuredGuide": "Guide à la une",
+      "readGuide": "Lire le guide",
+      "browseByCategory": "Parcourir par catégorie",
+      "allArticles": "Tous les articles",
+      "articleCount": "{count, plural, one {# article} other {# articles}}",
+      "byAuthor": "Par {name}",
+      "readMore": "Lire la suite",
+      "empty": "Aucun guide ne correspond à cette recherche.",
+      "categoryEmpty": "Aucun guide dans cette catégorie pour le moment.",
+      "countryEmpty": "Aucun guide pour ce pays pour le moment.",
+      "home": "Accueil",
+      "breadcrumb": "Fil d'Ariane",
+      "inThisGuide": "Dans ce guide",
+      "authorRole": "Auteur",
+      "moreInCategory": "Plus dans {category}",
+      "share": "Partager ce guide",
+      "copyLink": "Copier le lien",
+      "copied": "Lien copié"
+    },
+    "author": {
+      "postsTitle": "Guides de {name}",
+      "empty": "Cet auteur n'a pas encore publié de guide.",
+      "socials": "Réseaux sociaux",
+      "articles": "{count, plural, one {# article} other {# articles}}",
+      "seeMore": "Voir plus",
+      "linkedin": "LinkedIn",
+      "instagram": "Instagram",
+      "facebook": "Facebook"
     }
   },
   "SearchSeo": {
@@ -599,6 +613,54 @@
       "weekly": "Location de voiture hebdomadaire à {city}"
     }
   },
+  "RentalGuide": {
+    "title": "Location de voiture au Costa Rica",
+    "intro": "Vous prévoyez de visiter le Costa Rica ? RutaRent vous aidera à découvrir les meilleures options de location de voiture au Costa Rica. Louer une voiture vous donne plus de flexibilité et de liberté pour voyager et explorer les plages, les parcs nationaux, les montagnes, les villes et les autres lieux célèbres du pays. Vous voyagez à votre rythme, sans dépendre des visites organisées ni des transports en commun.",
+    "locationsTitle": "Où louer une voiture au Costa Rica ?",
+    "locationsIntro": "De nombreuses destinations peuvent être explorées dans ce pays. Vous pouvez choisir un lieu de location selon vos projets de voyage et les endroits que vous souhaitez visiter. Voici quelques lieux à découvrir après avoir loué un véhicule :",
+    "colLocation": "Lieu",
+    "colWhyVisit": "Pourquoi visiter",
+    "colAttractions": "Attractions célèbres",
+    "seeMore": "Voir plus",
+    "seeLess": "Voir moins",
+    "locations": {
+      "sanJose": {
+        "name": "San José",
+        "whyVisit": "Explorez la capitale et voyagez vers d'autres régions du pays",
+        "attractions": "Théâtre national du Costa Rica, marché central et volcan Poás."
+      },
+      "liberia": {
+        "name": "Liberia",
+        "whyVisit": "Accédez aux plages du Guanacaste et aux destinations voisines.",
+        "attractions": "Parc national Rincón de la Vieja et cascade Llanos de Cortés."
+      },
+      "laFortuna": {
+        "name": "La Fortuna",
+        "whyVisit": "Profitez d'activités de plein air et découvrez volcans et sources chaudes",
+        "attractions": "Parc national du volcan Arenal, cascade de La Fortuna et lac Arenal."
+      },
+      "jaco": {
+        "name": "Jacó",
+        "whyVisit": "Visitez la ville côtière pour les activités de plage comme le surf",
+        "attractions": "Plage de Jacó, parc national Carara et Playa Hermosa."
+      },
+      "tamarindo": {
+        "name": "Tamarindo",
+        "whyVisit": "Profitez du surf, des vacances à la plage et de la faune côtière",
+        "attractions": "Plage de Tamarindo, Playa Langosta et parc marin national Las Baulas."
+      },
+      "manuelAntonio": {
+        "name": "Manuel Antonio",
+        "whyVisit": "Explorez les plages tropicales et la forêt tropicale riche en faune",
+        "attractions": "Parc national Manuel Antonio, Playa Espadilla et plage Biesanz."
+      },
+      "santaTeresa": {
+        "name": "Santa Teresa",
+        "whyVisit": "Découvrez une atmosphère de plage détendue",
+        "attractions": "Plage de Santa Teresa, Playa Carmen et Mal País."
+      }
+    }
+  },
   "Faq": {
     "title": "Tout ce que vous devez savoir",
     "subtitle": "Gérez votre stock, suivez les demandes des acheteurs et gardez le contrôle depuis un seul tableau de bord simple d'utilisation.",
@@ -639,6 +701,7 @@
     "companyTitle": "Entreprise",
     "aboutUs": "À propos",
     "contactUs": "Nous contacter",
+    "blog": "Blog",
     "joinAsDealer": "Devenir utilisateur professionnel",
     "dealerLogin": "Connexion utilisateur professionnel",
     "legalTitle": "Mentions légales",
@@ -842,7 +905,6 @@
     "description": "Publiez vos voitures sur RutaRent et touchez directement les locataires.",
     "buttonLabel": "Voir les forfaits pour utilisateurs professionnels"
   },
-
   "DealerPlans": {
     "metaTitle": "Publiez Votre Flotte",
     "hero": {
@@ -994,7 +1056,6 @@
       }
     }
   },
-
   "paymentModesLabel": "Modes de paiement",
   "paymentModes": {
     "title": "Modes de paiement",
@@ -1056,7 +1117,6 @@
     "SAR": "Riyal saoudien",
     "MAD": "Dirham marocain"
   },
-
   "Contact": {
     "metaTitle": "Nous contacter",
     "title": "Nous sommes à une conversation de vous",
@@ -1080,7 +1140,6 @@
     "phonePlaceholder": "+92 339 0500 659",
     "messagePlaceholder": "Comment puis-je vous aider ?"
   },
-
   "AboutUs": {
     "metaTitle": "À propos",
     "heroTitle": "La location de voitures, en plus simple.",
@@ -1132,7 +1191,6 @@
     "heroImageAlt": "Personne regardant le coucher du soleil depuis la banquette arrière d'une voiture",
     "marketplaceImageAlt": "Vue aérienne d'un campus de location avec des voitures garées"
   },
-
   "Profile": {
     "metaTitle": "Mon profil",
     "breadcrumb": "Fil d'Ariane",
@@ -1170,7 +1228,6 @@
     "showPassword": "Afficher le mot de passe",
     "hidePassword": "Masquer le mot de passe"
   },
-
   "Wishlist": {
     "metaTitle": "Mes favoris",
     "breadcrumbWishlist": "Favoris",

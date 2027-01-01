@@ -37,6 +37,7 @@ export async function ListingSection({
   showHeader = true,
   autoPlay = false,
   useLayoutWrapper = true,
+  containerVariant = "site",
   forceBadge,
   separateFeatured = false,
   includeSchema = false,
@@ -56,6 +57,7 @@ export async function ListingSection({
   showHeader?: boolean;
   autoPlay?: boolean;
   useLayoutWrapper?: boolean;
+  containerVariant?: "site" | "landing";
   forceBadge?: ListingBadgeType;
   separateFeatured?: boolean;
   includeSchema?: boolean;
@@ -216,7 +218,7 @@ export async function ListingSection({
   }
 
   return (
-    <LayoutWrapper className="mt-6 md:mt-10">
+    <LayoutWrapper variant={containerVariant} className="mt-6 md:mt-10">
       {schemaElement}
       {content}
     </LayoutWrapper>

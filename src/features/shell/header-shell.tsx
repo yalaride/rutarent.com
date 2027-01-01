@@ -74,6 +74,8 @@ export function HeaderShell({
   const isTransparentPage =
     (isLandingPage || isRegionLandingPage || isDealerPlansPage) &&
     !hasSearchFilters;
+  const useLandingContainer =
+    (isLandingPage || isRegionLandingPage) && !hasSearchFilters;
 
   return (
     <header
@@ -87,7 +89,9 @@ export function HeaderShell({
           : "bg-background-primary text-text-primary shadow-xs"
       } in-data-[mega-menu-open=true]:bg-background-primary in-data-[mega-menu-open=true]:text-text-primary in-data-[mega-menu-open=true]:shadow-none`}
     >
-      <LayoutWrapper>{children}</LayoutWrapper>
+      <LayoutWrapper variant={useLandingContainer ? "landing" : "site"}>
+        {children}
+      </LayoutWrapper>
     </header>
   );
 }

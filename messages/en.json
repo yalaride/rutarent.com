@@ -62,11 +62,9 @@
     }
   },
   "Hero": {
-    "eyebrow": "Local suppliers. No platform fee.",
     "title": "<line>Rent a Car</line><line>in {city}</line>",
-    "titlePrefix": "Rent a car in",
-    "imageAlt": "Luxury rental cars lined up at sunset in {place}",
-    "subtitle": "Compare makes, models, and car types across {country}. Daily and monthly rates, shown in the currency you choose."
+    "driveTitle": "<line>Find Your Drive.</line><line>Skip the Fees.</line>",
+    "imageAlt": "Aerial view of a car on a coastal road in {place}"
   },
   "Search": {
     "make": "Make",
@@ -75,7 +73,6 @@
     "query": "Search",
     "queryPlaceholder": "Search for a car",
     "toolbarPlaceholder": "Describe the car you're looking for",
-
     "anyMake": "Any make",
     "anyModel": "Any model",
     "anyType": "Any type",
@@ -94,7 +91,7 @@
     }
   },
   "BodyTypes": {
-    "title": "Browse cars your way",
+    "title": "Explore Cars in {city}",
     "suv": "Rent SUV",
     "sports": "Rent Sports",
     "crossover": "Rent Crossover",
@@ -238,7 +235,6 @@
     "saferTransactionTip3": "Don’t wire money online",
     "callNow": "Call now",
     "continueToWhatsapp": "Continue to WhatsApp",
-
     "documentsRequiredTitle": "Documents Required",
     "documentsRequiredSubtitle": "Please have the following valid documents ready when renting a car. Requirements vary by destination and rental provider.",
     "documentsTabLocal": "Local",
@@ -274,7 +270,6 @@
     "paymentDepositsTitle": "Deposits and refunds",
     "paymentDepositsPreferred": "Credit card pre-authorization is preferred for deposits. It releases automatically and may offer bank protection in case of disputes.",
     "paymentDepositsRefunds": "Refunds to a debit card, cash or bank transfer take longer, require manual processing and may incur transfer and currency conversion fees. Check with your provider in advance.",
-
     "perMonth": "per month",
     "noDeposit": "No deposit",
     "airport": "Airport delivery",
@@ -351,7 +346,6 @@
     "featureCleanTitle": "Clean Title",
     "featureNoAccidents": "No Accidents",
     "viewAllFeatures": "View all features",
-
     "reviewsCount": "{count, plural, one {# review} other {# reviews}}",
     "openStatus": "Open",
     "closesAt": "Closes at {time}",
@@ -371,7 +365,6 @@
     "rentalPolicy": "Rental Policy",
     "close": "Close",
     "viewOfferLabel": "View Offer",
-
     "dealerInfoLocation": "Business User Info & Location",
     "dealerInfoTitle": "Business User Information",
     "viewMoreDetail": "View more detail",
@@ -379,7 +372,6 @@
     "carFleet": "Car Fleet",
     "listedIn": "Listed In",
     "paymentModes": "Payment Modes",
-
     "branchInCity": "Branch in {city}",
     "branchLocations": "Branch Locations",
     "shopTimings": "Shop Timings",
@@ -393,7 +385,6 @@
     "companyEmptyDefaultTitle": "No cars available from {company} in {city} right now.",
     "companyEmptyDefaultBody": "Please check back later or browse all rental cars in {city}.",
     "browseAllCityCars": "Browse all cars in {city}",
-
     "fallbackMileage": "12,500 km",
     "fallbackMpg": "22 City / 30 Hwy",
     "fallbackEngine": "3.0L V6 Twin-Turbo",
@@ -425,7 +416,6 @@
     "fallbackLanguageUrdu": "Urdu",
     "fallbackLanguageFrench": "French",
     "fallbackAboutDealer": "Discover luxury and comfort with {name}, your premier choice for car rentals in {city}. Whether you're a resident or a visitor, our aim is to make renting a premium automobile effortless and enjoyable. Our experienced and knowledgeable staff is dedicated to listening to your requirements and recommending the ideal vehicle for your journey, ensuring a seamless blend of style, luxury, and convenience.",
-
     "oneDayRentalAvailable": "1 day rental available",
     "showLess": "Show less",
     "chauffeurTooltip": "Optional professional chauffeur service billed per selected rental period.",
@@ -458,13 +448,40 @@
     "subtitle": "Make informed decisions with practical guides, comparisons, and expert resources designed for every car buyer.",
     "viewAll": "View All",
     "readTime": "{minutes} min read",
-    "fallbackPosts": {
-      "post1Title": "How to Buy a Used Car Without Overpaying",
-      "post1Date": "Jul 2026",
-      "post2Title": "Understanding Auto Loans",
-      "post2Date": "Jul 2026",
-      "post3Title": "Used Car Buying Checklist",
-      "post3Date": "Jul 2026"
+    "page": {
+      "metaTitle": "Blog",
+      "heroTitle": "Car rental tips and travel guides",
+      "heroSubtitle": "Plan your next drive with practical rental tips, destination guides and local road rules.",
+      "searchPlaceholder": "Search guides, cities, and tips",
+      "search": "Search",
+      "featuredGuide": "Featured guide",
+      "readGuide": "Read the guide",
+      "browseByCategory": "Browse by category",
+      "allArticles": "All Articles",
+      "articleCount": "{count, plural, one {# article} other {# articles}}",
+      "byAuthor": "By {name}",
+      "readMore": "Read more",
+      "empty": "No guides match that search.",
+      "categoryEmpty": "No guides in this category yet.",
+      "countryEmpty": "No guides for this country yet.",
+      "home": "Home",
+      "breadcrumb": "Breadcrumb",
+      "inThisGuide": "In this guide",
+      "authorRole": "Author",
+      "moreInCategory": "More in {category}",
+      "share": "Share this guide",
+      "copyLink": "Copy link",
+      "copied": "Link copied"
+    },
+    "author": {
+      "postsTitle": "Guides by {name}",
+      "empty": "This author has not published a guide yet.",
+      "socials": "Social links",
+      "articles": "{count, plural, one {# Article} other {# Articles}}",
+      "seeMore": "See more",
+      "linkedin": "LinkedIn",
+      "instagram": "Instagram",
+      "facebook": "Facebook"
     }
   },
   "Trust": {
@@ -568,6 +585,54 @@
       "weekly": "Weekly car rental {city}"
     }
   },
+  "RentalGuide": {
+    "title": "Car Rental in Costa Rica",
+    "intro": "Are you planning to visit Costa Rica? RutaRent will help you find out the best car rental options in Costa Rica. Renting a car will give you more flexibility and freedom to travel and explore the country's beaches, national parks, mountains, urban cities, and other famous locations. You can travel at your own pace without being bound by organized tours or relying on public transport.",
+    "locationsTitle": "Where Can You Rent A Car In Costa Rica?",
+    "locationsIntro": "There is a wide range of destinations that can be explored in this country. You can choose a rental location based on your travel plans and the places you want to visit. We have listed some locations that you can visit after renting a vehicle:",
+    "colLocation": "Location",
+    "colWhyVisit": "Why Visit",
+    "colAttractions": "Famous Attractions",
+    "seeMore": "See more",
+    "seeLess": "See less",
+    "locations": {
+      "sanJose": {
+        "name": "San Jose",
+        "whyVisit": "Explore the capital and travel to other parts of the country",
+        "attractions": "National Theatre of Costa Rica, Central Market, and Poás Volcano."
+      },
+      "liberia": {
+        "name": "Liberia",
+        "whyVisit": "Access Guanacaste's beaches and nearby destinations.",
+        "attractions": "Rincón de la Vieja National Park and Llanos de Cortés Waterfall."
+      },
+      "laFortuna": {
+        "name": "La Fortuna",
+        "whyVisit": "Enjoy outdoor activities and take a look at volcanoes and hot springs",
+        "attractions": "Arenal Volcano National Park, La Fortuna Waterfall and Lake Arenal."
+      },
+      "jaco": {
+        "name": "Jacó",
+        "whyVisit": "Visit the coastal town for beach activities like surfing",
+        "attractions": "Jacó Beach, Carara National Park and Playa Hermosa."
+      },
+      "tamarindo": {
+        "name": "Tamarindo",
+        "whyVisit": "Enjoy surfing, beach holidays, and coastal wildlife",
+        "attractions": "Tamarindo Beach, Playa Langosta and Las Baulas National Marine Park."
+      },
+      "manuelAntonio": {
+        "name": "Manuel Antonio",
+        "whyVisit": "Explore tropical beaches and wildlife-rich rainforest",
+        "attractions": "Manuel Antonio National Park, Playa Espadilla and Biesanz Beach."
+      },
+      "santaTeresa": {
+        "name": "Santa Teresa",
+        "whyVisit": "Experience a relaxed beach atmosphere",
+        "attractions": "Santa Teresa Beach, Playa Carmen and Mal País."
+      }
+    }
+  },
   "Faq": {
     "title": "Everything You Need to Know",
     "subtitle": "Manage inventory, track buyer inquiries, and stay in control with a single, easy-to-use dashboard.",
@@ -607,7 +672,6 @@
     "appStoreName": "App Store",
     "imageAlt": "RutaRent mobile app preview on smartphones"
   },
-
   "Footer": {
     "resourcesTitle": "Resources",
     "usedCarsDubai": "Used Cars Dubai",
@@ -618,6 +682,7 @@
     "companyTitle": "Company",
     "aboutUs": "About Us",
     "contactUs": "Contact Us",
+    "blog": "Blog",
     "joinAsDealer": "Join as a Business User",
     "dealerLogin": "Business User Login",
     "legalTitle": "Legal",
@@ -637,7 +702,6 @@
     "paymentMastercard": "Mastercard",
     "paymentUnionPay": "UnionPay"
   },
-
   "Dealers": {
     "title": "Supply cars on RutaRent",
     "body": "Rental companies keep their own prices and talk to drivers directly. Dealer onboarding will connect to the NestJS platform. The dealer tools live in a separate application."
@@ -650,7 +714,6 @@
     "unexpectedBody": "Reload this page. If it continues, the catalog service may be unavailable.",
     "retry": "Try again"
   },
-
   "SearchToolbar": {
     "zeroDeposit": "Zero Deposit",
     "monthly": "Monthly",
@@ -679,7 +742,6 @@
     "clearAllFilters": "Clear all filters",
     "closeFilters": "Close filters"
   },
-
   "FilterSidebar": {
     "filter": "Filter",
     "filterWithCount": "Filter ({count})",
@@ -712,7 +774,6 @@
     "carFeatures": "Car Features",
     "exteriorCarColor": "Exterior Car Color"
   },
-
   "PrivacyPolicy": {
     "breadcrumb": {
       "ariaLabel": "Breadcrumb",
@@ -754,7 +815,6 @@
         }
       }
     },
-
     "cookies": {
       "title": "Cookies and Tracking Technologies",
       "description": "We use cookies and similar tracking technologies to track activity on our platform and hold certain analytical information to enhance your experience.",
@@ -783,7 +843,6 @@
         }
       }
     },
-
     "payments": {
       "title": "Payments",
       "description": "Speed limits are strictly enforced by camera. Stick within the posted limit plus the small grace buffer, signal every lane change, and never undertake on the right. Roundabouts give way to the left. RutaRent's Bid My Price feature gives customers more control over the car rental process. Instead of accepting fixed prices, you have the opportunity to negotiate a better deal while booking through a trusted marketplace.",
@@ -1058,7 +1117,6 @@
     "SAR": "Saudi riyal",
     "MAD": "Moroccan dirham"
   },
-
   "Contact": {
     "metaTitle": "Contact Us",
     "title": "We're just a conversation away",
@@ -1082,7 +1140,6 @@
     "phonePlaceholder": "+92 339 0500 659",
     "messagePlaceholder": "What can I do for you?"
   },
-
   "AboutUs": {
     "metaTitle": "About Us",
     "heroTitle": "Car rentals, made easier.",
@@ -1134,7 +1191,6 @@
     "heroImageAlt": "Person looking out from the back seat of a car at sunset",
     "marketplaceImageAlt": "Aerial view of a rental campus with parked cars"
   },
-
   "Profile": {
     "metaTitle": "My Profile",
     "breadcrumb": "Breadcrumb",
@@ -1172,7 +1228,6 @@
     "showPassword": "Show password",
     "hidePassword": "Hide password"
   },
-
   "Wishlist": {
     "metaTitle": "My Wishlist",
     "breadcrumbWishlist": "Wishlist",

@@ -9,13 +9,15 @@ src/app/                      Routes only. Pages stay thin.
     [...slug]/                Market: home, search, car detail (country/city paths).
     dealers/                  Supplier introduction.
   api/v1/                     BFF. Same handlers the browser can call.
+  studio/                     Embedded Sanity Studio. Outside the locale prefix.
 src/components/ui/            shadcn primitives. No product logic.
 src/domain/                   Pure types, reference data, search rules. No React, no fetch.
 src/features/                 Product UI, grouped by capability.
 src/i18n/                     next-intl routing and message loading.
 src/lib/                      Environment and site constants.
 src/proxy.ts                  Locale negotiation.
-src/server/                   The only I/O boundary. Repositories, HTTP, cookies, SEO.
+src/sanity/                   Sanity env, schema, and client.
+src/server/                   The only I/O boundary. Repositories, HTTP, cookies, SEO, Sanity reads.
 .cursor/rules/                Agent and contributor rules (this folder).
 ```
 

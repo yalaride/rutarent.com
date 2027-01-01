@@ -102,16 +102,22 @@ const CATEGORIES: BrowseCategory[] = [
   },
 ];
 
-export function BrowseCarsSection({ city }: { city: string }) {
+export function BrowseCarsSection({
+  city,
+  cityName,
+}: {
+  city: string;
+  cityName: string;
+}) {
   const t = useTranslations("BodyTypes");
   const [isExpanded, setIsExpanded] = useState(false);
 
   return (
-    <LayoutWrapper>
+    <LayoutWrapper variant="landing">
       <section className="flex w-full flex-col gap-(--spacing-space-16) border-t-0 md:pb-(--spacing-space-40) lg:gap-8 lg:pb-(--spacing-space-0)">
         {/* Title */}
         <h2 className="font-sans text-(length:--text-h4) font-semibold leading-[1.26] tracking-[-0.02em] text-text-primary md:text-(length:--text-h3) md:leading-[1.2]">
-          {t("title")}
+          {t("title", { city: cityName })}
         </h2>
 
         {/* Grid: 3 cols (mobile) -> 4 cols (tablet) -> 5 cols (desktop) */}
