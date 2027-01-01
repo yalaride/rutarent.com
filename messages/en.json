@@ -97,6 +97,16 @@
   },
   "BodyTypes": {
     "title": "Explore Cars in {city}",
+    "explorePrefix": "Explore Cars in",
+    "tabsAriaLabel": "Explore cars categories",
+    "shopAllStyles": "Shop all Styles",
+    "tabs": {
+      "bodyType": "Body Type",
+      "city": "City",
+      "make": "Make",
+      "model": "Model",
+      "budget": "Budget"
+    },
     "suv": "Rent SUV",
     "sports": "Rent Sports",
     "crossover": "Rent Crossover",
@@ -112,7 +122,179 @@
     "seeLess": "See less",
     "economy": "Rent Economy",
     "van": "Rent Van",
-    "convertible": "Rent Convertible"
+    "convertible": "Rent Convertible",
+    "cityGroups": [
+      {
+        "title": "Dubai",
+        "cities": [
+          { "label": "Downtown Dubai", "slug": "dubai" },
+          { "label": "Dubai Marina", "slug": "dubai" },
+          { "label": "Business Bay", "slug": "dubai" },
+          { "label": "Jumeirah", "slug": "dubai" }
+        ]
+      },
+      {
+        "title": "Abu Dhabi",
+        "cities": [
+          { "label": "Abu Dhabi City", "slug": "abu-dhabi" },
+          { "label": "Yas Island", "slug": "abu-dhabi" },
+          { "label": "Al Ain", "slug": "abu-dhabi" },
+          { "label": "Saadiyat Island", "slug": "abu-dhabi" }
+        ]
+      },
+      {
+        "title": "Sharjah",
+        "cities": [
+          { "label": "Al Majaz", "slug": "sharjah" },
+          { "label": "Al Nahda", "slug": "sharjah" },
+          { "label": "Muwaileh", "slug": "sharjah" },
+          { "label": "Al Khan", "slug": "sharjah" }
+        ]
+      },
+      {
+        "title": "Ajman",
+        "cities": [
+          { "label": "Ajman Corniche", "slug": "ajman" },
+          { "label": "Al Nuaimia", "slug": "ajman" },
+          { "label": "Al Jurf", "slug": "ajman" },
+          { "label": "Al Rashidiya", "slug": "ajman" }
+        ]
+      },
+      {
+        "title": "Ras Al Khaimah",
+        "cities": [
+          { "label": "Al Hamra", "slug": "ras-al-khaimah" },
+          { "label": "Al Nakheel", "slug": "ras-al-khaimah" },
+          { "label": "Mina Al Arab", "slug": "ras-al-khaimah" },
+          { "label": "Al Marjan Island", "slug": "ras-al-khaimah" }
+        ]
+      },
+      {
+        "title": "Fujairah",
+        "cities": [
+          { "label": "Fujairah City", "slug": "fujairah" },
+          { "label": "Dibba", "slug": "fujairah" },
+          { "label": "Al Aqah", "slug": "fujairah" },
+          { "label": "Khor Fakkan", "slug": "fujairah" }
+        ]
+      }
+    ],
+    "modelGroups": [
+      {
+        "brand": "Toyota",
+        "models": [
+          { "label": "Toyota Yaris", "query": "Toyota Yaris" },
+          { "label": "Toyota Corolla", "query": "Toyota Corolla" },
+          { "label": "Toyota Camry", "query": "Toyota Camry" },
+          { "label": "Toyota Land Cruiser", "query": "Toyota Land Cruiser" }
+        ]
+      },
+      {
+        "brand": "Nissan",
+        "models": [
+          { "label": "Nissan Sunny", "query": "Nissan Sunny" },
+          { "label": "Nissan Altima", "query": "Nissan Altima" },
+          { "label": "Nissan Patrol", "query": "Nissan Patrol" }
+        ]
+      },
+      {
+        "brand": "BMW",
+        "models": [
+          { "label": "BMW 3 Series", "query": "BMW 3 Series" },
+          { "label": "BMW 5 Series", "query": "BMW 5 Series" },
+          { "label": "BMW X5", "query": "BMW X5" },
+          { "label": "BMW X7", "query": "BMW X7" }
+        ]
+      },
+      {
+        "brand": "Mercedes-Benz",
+        "models": [
+          { "label": "Mercedes C-Class", "query": "Mercedes C-Class" },
+          { "label": "Mercedes E-Class", "query": "Mercedes E-Class" },
+          { "label": "Mercedes G-Class", "query": "Mercedes G-Class" }
+        ]
+      },
+      {
+        "brand": "Hyundai",
+        "models": [
+          { "label": "Hyundai Accent", "query": "Hyundai Accent" },
+          { "label": "Hyundai Elantra", "query": "Hyundai Elantra" },
+          { "label": "Hyundai Sonata", "query": "Hyundai Sonata" },
+          { "label": "Hyundai Tucson", "query": "Hyundai Tucson" }
+        ]
+      },
+      {
+        "brand": "Kia",
+        "models": [
+          { "label": "Kia Picanto", "query": "Kia Picanto" },
+          { "label": "Kia Cerato", "query": "Kia Cerato" },
+          { "label": "Kia Sportage", "query": "Kia Sportage" }
+        ]
+      },
+      {
+        "brand": "Honda",
+        "models": [
+          { "label": "Honda Civic", "query": "Honda Civic" },
+          { "label": "Honda City", "query": "Honda City" },
+          { "label": "Honda Accord", "query": "Honda Accord" }
+        ]
+      },
+      {
+        "brand": "Audi",
+        "models": [
+          { "label": "Audi A4", "query": "Audi A4" },
+          { "label": "Audi A6", "query": "Audi A6" },
+          { "label": "Audi Q7", "query": "Audi Q7" },
+          { "label": "Audi R8", "query": "Audi R8" }
+        ]
+      },
+      {
+        "brand": "Porsche",
+        "models": [
+          { "label": "Porsche 911", "query": "Porsche 911" },
+          { "label": "Porsche Cayenne", "query": "Porsche Cayenne" },
+          { "label": "Porsche Macan", "query": "Porsche Macan" }
+        ]
+      },
+      {
+        "brand": "Land Rover",
+        "models": [
+          { "label": "Range Rover Vogue", "query": "Range Rover Vogue" },
+          { "label": "Range Rover Sport", "query": "Range Rover Sport" },
+          { "label": "Land Rover Defender", "query": "Land Rover Defender" }
+        ]
+      },
+      {
+        "brand": "Lexus",
+        "models": [
+          { "label": "Lexus ES", "query": "Lexus ES" },
+          { "label": "Lexus RX", "query": "Lexus RX" },
+          { "label": "Lexus LX", "query": "Lexus LX" }
+        ]
+      },
+      {
+        "brand": "Ford",
+        "models": [
+          { "label": "Ford Mustang", "query": "Ford Mustang" },
+          { "label": "Ford Explorer", "query": "Ford Explorer" },
+          { "label": "Ford Bronco", "query": "Ford Bronco" }
+        ]
+      }
+    ],
+    "budgetOptions": [
+      { "label": "Under AED 150 / day", "query": "under-150" },
+      { "label": "AED 150 - 300 / day", "query": "150-300" },
+      { "label": "AED 300 - 500 / day", "query": "300-500" },
+      { "label": "AED 500 - 1,000 / day", "query": "500-1000" },
+      { "label": "AED 1,000 - 2,000 / day", "query": "1000-2000" },
+      { "label": "AED 2,000+ / day", "query": "2000-plus" },
+      { "label": "Under AED 2,500 / mo", "query": "monthly-under-2500" },
+      { "label": "AED 2,500 - 4,000 / mo", "query": "monthly-2500-4000" },
+      { "label": "AED 4,000 - 7,000 / mo", "query": "monthly-4000-7000" },
+      { "label": "AED 7,000 - 12,000 / mo", "query": "monthly-7000-12000" },
+      { "label": "AED 12,000+ / mo", "query": "monthly-12000-plus" },
+      { "label": "Weekly Deals", "query": "weekly" }
+    ]
   },
   "Brands": {
     "rollsRoyce": "Rolls-Royce",

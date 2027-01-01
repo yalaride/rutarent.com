@@ -96,23 +96,205 @@
     }
   },
   "BodyTypes": {
-    "title": "Explora autos en {city}",
-    "suv": "Alquiler de SUV",
-    "sports": "Alquiler de autos deportivos",
-    "crossover": "Alquiler de crossover",
-    "sedan": "Alquiler de sedán",
-    "luxury": "Alquiler de autos de lujo",
-    "pickup": "Alquiler de pickups",
+    "title": "Explora coches en {city}",
+    "explorePrefix": "Explora coches en",
+    "tabsAriaLabel": "Explorar categorías de coches",
+    "shopAllStyles": "Ver todos los estilos",
+    "tabs": {
+      "bodyType": "Tipo de coche",
+      "city": "Ciudad",
+      "make": "Marca",
+      "model": "Modelo",
+      "budget": "Presupuesto"
+    },
+    "suv": "Alquilar SUV",
+    "sports": "Alquilar deportivo",
+    "crossover": "Alquilar crossover",
+    "sedan": "Alquilar sedán",
+    "luxury": "Alquilar coche de lujo",
+    "pickup": "Alquilar camioneta",
     "monthly": "Alquiler mensual",
-    "minivan": "Alquiler de minivans",
-    "electric": "Alquiler de autos eléctricos",
-    "fourByFour": "Alquiler de 4x4",
-    "carsCount": "{count} autos",
+    "minivan": "Alquilar miniván",
+    "electric": "Alquilar coche eléctrico",
+    "fourByFour": "Alquilar 4x4",
+    "carsCount": "{count} coches",
     "seeMore": "Ver más",
     "seeLess": "Ver menos",
-    "economy": "Alquiler de autos económicos",
-    "van": "Alquiler de furgonetas",
-    "convertible": "Alquiler de convertibles"
+    "economy": "Alquilar coche económico",
+    "van": "Alquilar furgoneta",
+    "convertible": "Alquilar descapotable",
+    "cityGroups": [
+      {
+        "title": "Dubái",
+        "cities": [
+          { "label": "Centro de Dubái", "slug": "dubai" },
+          { "label": "Dubai Marina", "slug": "dubai" },
+          { "label": "Business Bay", "slug": "dubai" },
+          { "label": "Jumeirah", "slug": "dubai" }
+        ]
+      },
+      {
+        "title": "Abu Dabi",
+        "cities": [
+          { "label": "Ciudad de Abu Dabi", "slug": "abu-dhabi" },
+          { "label": "Isla Yas", "slug": "abu-dhabi" },
+          { "label": "Al Ain", "slug": "abu-dhabi" },
+          { "label": "Isla Saadiyat", "slug": "abu-dhabi" }
+        ]
+      },
+      {
+        "title": "Sharjah",
+        "cities": [
+          { "label": "Al Majaz", "slug": "sharjah" },
+          { "label": "Al Nahda", "slug": "sharjah" },
+          { "label": "Muwaileh", "slug": "sharjah" },
+          { "label": "Al Khan", "slug": "sharjah" }
+        ]
+      },
+      {
+        "title": "Ajman",
+        "cities": [
+          { "label": "Corniche de Ajman", "slug": "ajman" },
+          { "label": "Al Nuaimia", "slug": "ajman" },
+          { "label": "Al Jurf", "slug": "ajman" },
+          { "label": "Al Rashidiya", "slug": "ajman" }
+        ]
+      },
+      {
+        "title": "Ras al-Jaima",
+        "cities": [
+          { "label": "Al Hamra", "slug": "ras-al-khaimah" },
+          { "label": "Al Nakheel", "slug": "ras-al-khaimah" },
+          { "label": "Mina Al Arab", "slug": "ras-al-khaimah" },
+          { "label": "Isla Al Marjan", "slug": "ras-al-khaimah" }
+        ]
+      },
+      {
+        "title": "Fuyaira",
+        "cities": [
+          { "label": "Ciudad de Fuyaira", "slug": "fujairah" },
+          { "label": "Dibba", "slug": "fujairah" },
+          { "label": "Al Aqah", "slug": "fujairah" },
+          { "label": "Khor Fakkan", "slug": "fujairah" }
+        ]
+      }
+    ],
+    "modelGroups": [
+      {
+        "brand": "Toyota",
+        "models": [
+          { "label": "Toyota Yaris", "query": "Toyota Yaris" },
+          { "label": "Toyota Corolla", "query": "Toyota Corolla" },
+          { "label": "Toyota Camry", "query": "Toyota Camry" },
+          { "label": "Toyota Land Cruiser", "query": "Toyota Land Cruiser" }
+        ]
+      },
+      {
+        "brand": "Nissan",
+        "models": [
+          { "label": "Nissan Sunny", "query": "Nissan Sunny" },
+          { "label": "Nissan Altima", "query": "Nissan Altima" },
+          { "label": "Nissan Patrol", "query": "Nissan Patrol" }
+        ]
+      },
+      {
+        "brand": "BMW",
+        "models": [
+          { "label": "BMW 3 Series", "query": "BMW 3 Series" },
+          { "label": "BMW 5 Series", "query": "BMW 5 Series" },
+          { "label": "BMW X5", "query": "BMW X5" },
+          { "label": "BMW X7", "query": "BMW X7" }
+        ]
+      },
+      {
+        "brand": "Mercedes-Benz",
+        "models": [
+          { "label": "Mercedes C-Class", "query": "Mercedes C-Class" },
+          { "label": "Mercedes E-Class", "query": "Mercedes E-Class" },
+          { "label": "Mercedes G-Class", "query": "Mercedes G-Class" }
+        ]
+      },
+      {
+        "brand": "Hyundai",
+        "models": [
+          { "label": "Hyundai Accent", "query": "Hyundai Accent" },
+          { "label": "Hyundai Elantra", "query": "Hyundai Elantra" },
+          { "label": "Hyundai Sonata", "query": "Hyundai Sonata" },
+          { "label": "Hyundai Tucson", "query": "Hyundai Tucson" }
+        ]
+      },
+      {
+        "brand": "Kia",
+        "models": [
+          { "label": "Kia Picanto", "query": "Kia Picanto" },
+          { "label": "Kia Cerato", "query": "Kia Cerato" },
+          { "label": "Kia Sportage", "query": "Kia Sportage" }
+        ]
+      },
+      {
+        "brand": "Honda",
+        "models": [
+          { "label": "Honda Civic", "query": "Honda Civic" },
+          { "label": "Honda City", "query": "Honda City" },
+          { "label": "Honda Accord", "query": "Honda Accord" }
+        ]
+      },
+      {
+        "brand": "Audi",
+        "models": [
+          { "label": "Audi A4", "query": "Audi A4" },
+          { "label": "Audi A6", "query": "Audi A6" },
+          { "label": "Audi Q7", "query": "Audi Q7" },
+          { "label": "Audi R8", "query": "Audi R8" }
+        ]
+      },
+      {
+        "brand": "Porsche",
+        "models": [
+          { "label": "Porsche 911", "query": "Porsche 911" },
+          { "label": "Porsche Cayenne", "query": "Porsche Cayenne" },
+          { "label": "Porsche Macan", "query": "Porsche Macan" }
+        ]
+      },
+      {
+        "brand": "Land Rover",
+        "models": [
+          { "label": "Range Rover Vogue", "query": "Range Rover Vogue" },
+          { "label": "Range Rover Sport", "query": "Range Rover Sport" },
+          { "label": "Land Rover Defender", "query": "Land Rover Defender" }
+        ]
+      },
+      {
+        "brand": "Lexus",
+        "models": [
+          { "label": "Lexus ES", "query": "Lexus ES" },
+          { "label": "Lexus RX", "query": "Lexus RX" },
+          { "label": "Lexus LX", "query": "Lexus LX" }
+        ]
+      },
+      {
+        "brand": "Ford",
+        "models": [
+          { "label": "Ford Mustang", "query": "Ford Mustang" },
+          { "label": "Ford Explorer", "query": "Ford Explorer" },
+          { "label": "Ford Bronco", "query": "Ford Bronco" }
+        ]
+      }
+    ],
+    "budgetOptions": [
+      { "label": "Menos de 150 AED / día", "query": "under-150" },
+      { "label": "150 - 300 AED / día", "query": "150-300" },
+      { "label": "300 - 500 AED / día", "query": "300-500" },
+      { "label": "500 - 1.000 AED / día", "query": "500-1000" },
+      { "label": "1.000 - 2.000 AED / día", "query": "1000-2000" },
+      { "label": "Más de 2.000 AED / día", "query": "2000-plus" },
+      { "label": "Menos de 2.500 AED / mes", "query": "monthly-under-2500" },
+      { "label": "2.500 - 4.000 AED / mes", "query": "monthly-2500-4000" },
+      { "label": "4.000 - 7.000 AED / mes", "query": "monthly-4000-7000" },
+      { "label": "7.000 - 12.000 AED / mes", "query": "monthly-7000-12000" },
+      { "label": "Más de 12.000 AED / mes", "query": "monthly-12000-plus" },
+      { "label": "Ofertas semanales", "query": "weekly" }
+    ]
   },
   "Brands": {
     "alfa-romeo": "Alfa Romeo",
