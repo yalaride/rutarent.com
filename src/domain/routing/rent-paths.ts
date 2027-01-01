@@ -25,7 +25,13 @@ export type RentView =
   | { kind: "make"; market: Market; make: string }
   | { kind: "model"; market: Market; make: string; model: string }
   | { kind: "landing"; market: Market; landing: LandingId }
-  | { kind: "listing"; market: Market; makeToken: string; modelToken: string };
+  | {
+      kind: "listing";
+      market: Market;
+      makeToken: string;
+      modelToken?: string;
+      year?: number;
+    };
 
 const CITIES = [...listMarkets()].sort((left, right) => right.city.length - left.city.length);
 
@@ -92,11 +98,14 @@ export function listingPath(input: {
   model: string;
   id: string;
 }): string {
+  const segments = [
+    pathToken(input.make).toLowerCase(),
+    pathToken(input.model).toLowerCase(),
+    input.city,
+  ].filter(Boolean);
   const params = new URLSearchParams({ id: input.id });
-  return `/details/index/search-car-rentals-${input.city}/${pathToken(input.make)}/${pathToken(input.model)}?${params}`;
+  return `/car/${segments.join("-")}?${params.toString()}`;
 }
-
-
 
 function landingQuery(landing: LandingId): Partial<VehicleSearchQuery> {
   switch (landing) {
@@ -162,6 +171,34 @@ export function parseRentPath(slug: string[]): RentView | undefined {
     const country = countryCodeFromHub(slug[0]);
     const market = country ? primaryMarket(country) : undefined;
     return market ? { kind: "country", market } : undefined;
+  }
+
+  if (slug.length === 2 && slug[0] === "car" && slug[1]) {
+    const segment = slug[1].toLowerCase();
+
+    for (const market of CITIES) {
+      const citySuffix = `-${market.city}`;
+      if (!segment.endsWith(citySuffix)) continue;
+
+      const vehicle = segment.slice(0, -citySuffix.length);
+      const make = makePrefix(vehicle);
+      if (!make) continue;
+
+      const remainder = vehicle.slice(make.slug.length);
+      if (remainder && !remainder.startsWith("-")) continue;
+      const modelOrYearToken = remainder.slice(1);
+      const isLegacyYear = /^\d{4}$/.test(modelOrYearToken);
+
+      return {
+        kind: "listing",
+        market,
+        makeToken: make.slug,
+        ...(!isLegacyYear && modelOrYearToken
+          ? { modelToken: modelOrYearToken }
+          : {}),
+        ...(isLegacyYear ? { year: Number(modelOrYearToken) } : {}),
+      };
+    }
   }
 
   if (slug.length === 1 && slug[0]) {

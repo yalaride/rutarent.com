@@ -18,7 +18,7 @@ Nest returns fields (`id`, `city`, `make`, `makeSlug`, `model`, `modelSlug`, and
 | One make | `/rent-bmw-car-dubai` | `GET /v1/catalog/search?...&make=bmw&limit=12` |
 | One model | `/rent-bmw-4-series-dubai` | `GET /v1/catalog/search?...&make=bmw&model=4-series&limit=12` |
 | Body type, monthly, airport, no deposit, 7 seats | see the landing table below | `GET /v1/catalog/search?...` with that one filter |
-| One car | `/details/index/search-car-rentals-dubai/Kia/Picanto?id=ae-dubai-kia-picanto` | `GET /v1/catalog/listings/ae-dubai-kia-picanto` |
+| One car | `/car/kia-picanto-dubai?id=ae-dubai-kia-picanto` | `GET /v1/catalog/listings/ae-dubai-kia-picanto` |
 
 Arabic example: `/ar/rent-a-car-dubai`. The Nest query gets `locale=ar`. The path segments stay English.
 
@@ -28,12 +28,12 @@ Arabic example: `/ar/rent-a-car-dubai`. The Nest query gets `locale=ar`. The pat
 city catalog     /rent-a-car-{city}
 make page        /rent-{makeSlug}-car-{city}
 model page       /rent-{makeSlug}-{modelSlug}-{city}
-car detail       /details/index/search-car-rentals-{city}/{Make}/{Model}?id={id}
+car detail       /car/{makeSlug}-{modelSlug}-{city}?id={id}
 ```
 
-`{city}`, `{makeSlug}`, and `{modelSlug}` are lowercase slugs: `dubai`, `bmw`, `4-series`.
+`{city}`, `{makeSlug}`, and `{modelSlug}` are lowercase slugs: `dubai`, `kia`, `picanto`. The `id` query identifies the exact listing; year is not included in the public URL.
 
-`{Make}` and `{Model}` in the detail path are the display names with spaces turned into hyphens: `Kia`, `4-Series`, `Mercedes-Benz`. The real lookup is the `id` query. Nest does not need to build this string.
+The detail path uses the lowercase make and model slugs, followed by the city. Nest does not need to build a public URL.
 
 `slug` on a listing must be `{makeSlug}-{modelSlug}`, for example `kia-picanto`. That is not the public URL.
 
@@ -236,7 +236,7 @@ Optional filters, sent only when that page uses them:
 
 From that item the frontend card link is:
 
-`/details/index/search-car-rentals-dubai/Kia/Picanto?id=ae-dubai-kia-picanto`
+`/car/kia-picanto-dubai?id=ae-dubai-kia-picanto`
 
 No matches is still HTTP 200:
 
@@ -277,13 +277,13 @@ Examples of which public page sends which query:
 
 The frontend builds this public URL from the listing fields:
 
-`/details/index/search-car-rentals-dubai/Kia/Picanto?id=ae-dubai-kia-picanto`
+`/car/kia-picanto-dubai?id=ae-dubai-kia-picanto`
 
-It then loads the car with the id, not by parsing a URL you invented:
+The path uses the listing make, model, and city. The frontend loads the exact listing by its id:
 
 `GET /v1/catalog/listings/ae-dubai-kia-picanto`
 
-`data` is one listing, the same object as an item in search. The page is shown only when `data.city` equals the city in the public URL (`dubai`).
+`data` is one listing, the same object as an item in search. The page is shown only when `data.city` equals the city in the public URL (`dubai`). Previous `/details/index/...?...id=` and `/car/{makeSlug}-{year}-{city}?id=...` URLs are still accepted and redirected to the new path.
 
 ```json
 {
@@ -298,6 +298,7 @@ It then loads the car with the id, not by parsing a URL you invented:
     "makeSlug": "kia",
     "model": "Picanto",
     "modelSlug": "picanto",
+    "year": 2024,
     "bodyType": "economy",
     "seats": 4,
     "transmission": "automatic",
@@ -325,7 +326,7 @@ It then loads the car with the id, not by parsing a URL you invented:
 }
 ```
 
-Unknown id:
+Unknown ID:
 
 ```json
 {
@@ -338,10 +339,10 @@ Unknown id:
 }
 ```
 
-If the public URL has no `id`, the fallback call is:
+If a legacy `/details/index/.../{Make}/{Model}` URL has no usable `id`, the frontend can fall back to its model slug and market:
 
 `GET /v1/catalog/listings/kia-picanto?country=ae&city=dubai`
 
-The path segment `kia-picanto` is `slug`, which is `{makeSlug}-{modelSlug}`. Same listing object. Same `data: null` when that slug is not in that city.
+The listing endpoint returns `data: null` when that slug is not in that city.
 
-`seo.title` and `seo.description` are optional maps keyed by locale (`en`, `es`, `ar`, `fr`, `pt`). When a locale is missing, the frontend writes the title from the car name and the city.
+`seo.title` and `seo.description` are optional maps keyed by locale (`en`, `es`, `ar`, `fr`, `pt`). When a locale is missing, the frontend builds localized title and description metadata from the listing fields.

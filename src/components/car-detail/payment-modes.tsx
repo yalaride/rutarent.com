@@ -5,6 +5,12 @@ import { createPortal } from "react-dom";
 import Image from "next/image";
 import { X } from "lucide-react";
 
+import {
+  normalizePaymentModeKey,
+  resolvePaymentModeKeys,
+  type PaymentModeKey,
+} from "./payment-mode-keys";
+
 const emptySubscribe = () => () => {};
 
 function useIsClient() {
@@ -15,7 +21,8 @@ function useIsClient() {
   );
 }
 
-export type PaymentModeKey = "crypto" | "cash" | "credit" | "debit";
+export type { PaymentModeKey };
+export { normalizePaymentModeKey, resolvePaymentModeKeys };
 
 export type PaymentModesLabels = {
   title: string;
@@ -36,68 +43,6 @@ const PAYMENT_MODE_ICONS: Record<PaymentModeKey, string> = {
   credit: "/payment-modes/credit.png",
   debit: "/payment-modes/debit.png",
 };
-
-export function normalizePaymentModeKey(value: string): PaymentModeKey | null {
-  const normalized = value.trim().toLowerCase();
-
-  // Check debit before credit (and before the broad "bit" crypto check),
-  // because "debit" / "débito" / "débit" all contain the substring "bit".
-  if (
-    normalized.includes("debit") ||
-    normalized.includes("débit") ||
-    normalized.includes("débito") ||
-    normalized.includes("خصم")
-  ) {
-    return "debit";
-  }
-  if (
-    normalized.includes("credit") ||
-    normalized.includes("crédit") ||
-    normalized.includes("crédito") ||
-    normalized.includes("ائتمان")
-  ) {
-    return "credit";
-  }
-  if (
-    normalized.includes("crypto") ||
-    normalized.includes("cripto") ||
-    normalized.includes("btc") ||
-    normalized.includes("bitcoin") ||
-    normalized.includes("كريبتو") ||
-    normalized.includes("عملات رقمية") ||
-    normalized.includes("عملة رقمية") ||
-    normalized.includes("بيتكوين") ||
-    // "bit" last and only when it's not part of debit (already handled above)
-    /\bbit\b/.test(normalized)
-  ) {
-    return "crypto";
-  }
-  // Cash / equivalents across supported languages
-  if (
-    normalized.includes("cash") ||
-    normalized.includes("espèces") ||
-    normalized.includes("especes") ||
-    normalized.includes("efectivo") ||
-    normalized.includes("dinheiro") ||
-    normalized.includes("نقد")
-  ) {
-    return "cash";
-  }
-  return null;
-}
-
-export function resolvePaymentModeKeys(
-  paymentModes: string[],
-): PaymentModeKey[] {
-  const keys: PaymentModeKey[] = [];
-  for (const mode of paymentModes) {
-    const key = normalizePaymentModeKey(mode);
-    if (key && !keys.includes(key)) {
-      keys.push(key);
-    }
-  }
-  return keys;
-}
 
 export function PaymentModesDrawer({
   open,
@@ -145,7 +90,7 @@ export function PaymentModesDrawer({
   return createPortal(
     <div
       aria-hidden={!open}
-      className={`fixed inset-0 z-[80] transition-[visibility] duration-300 ${
+      className={`fixed inset-0 z-80 transition-[visibility] duration-300 ${
         open ? "pointer-events-auto visible" : "pointer-events-none invisible"
       }`}
     >
@@ -164,20 +109,20 @@ export function PaymentModesDrawer({
         aria-modal="true"
         aria-label={labels.title}
         inert={!open}
-        className={`fixed inset-y-0 end-0 z-[81] flex w-full max-w-[440px] flex-col bg-background-primary shadow-2xl transition-transform duration-300 ease-out ${
+        className={`fixed inset-y-0 inset-e-0 z-81 flex w-full max-w-110 flex-col bg-background-primary shadow-2xl transition-transform duration-300 ease-out ${
           open ? "translate-x-0" : "translate-x-full rtl:-translate-x-full"
         }`}
       >
         {/* Header */}
         <div className="flex items-center justify-between border-b border-border-subtle px-6 py-4">
-          <h2 className="text-[16px] font-medium leading-[1.5] text-text-primary">
+          <h2 className="text-[16px] font-medium leading-normal text-text-primary">
             {labels.title}
           </h2>
           <button
             type="button"
             onClick={onClose}
             aria-label={labels.closeLabel ?? "Close"}
-            className="inline-flex size-6 cursor-pointer items-center justify-center rounded-[var(--radius-4)] text-primary transition-opacity hover:opacity-75"
+            className="inline-flex size-6 cursor-pointer items-center justify-center rounded-(--radius-4) text-primary transition-opacity hover:opacity-75"
           >
             <X className="size-5" />
           </button>
@@ -193,7 +138,7 @@ export function PaymentModesDrawer({
               return (
                 <div
                   key={modeKey}
-                  className="flex items-start gap-3.5 rounded-[var(--radius-12)] border border-border-default bg-background-primary p-4"
+                  className="flex items-start gap-3.5 rounded-(--radius-12) border border-border-default bg-background-primary p-4"
                 >
                   <div className="relative mt-0.5 size-8 shrink-0">
                     <Image

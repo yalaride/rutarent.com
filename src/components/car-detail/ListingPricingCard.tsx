@@ -70,7 +70,7 @@ export function ListingPricingCard({
               ) : null}
 
               <div className="flex flex-col items-center justify-center sm:flex-row sm:items-baseline sm:gap-1">
-                <span className="whitespace-nowrap text-[18px] font-bold leading-tight text-primary sm:text-[22px]">
+                <span className="whitespace-nowrap text-[18px] font-bold leading-tight text-primary sm:text-[24px]">
                   {period.price}
                 </span>
                 <span className="whitespace-nowrap text-xs font-normal text-text-secondary sm:text-sm">

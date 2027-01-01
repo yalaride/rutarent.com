@@ -1,17 +1,37 @@
 import type { MetadataRoute } from "next";
 
-import { siteOrigin } from "@/server/seo/origins";
-
 export default function robots(): MetadataRoute.Robots {
-  const origin = siteOrigin();
-
   return {
-    rules: {
-      userAgent: "*",
-      allow: "/",
-      disallow: ["/api/"],
-    },
-    sitemap: `${origin}/sitemap.xml`,
-    host: origin,
+    rules: [
+      {
+        userAgent: "*",
+        allow: "/",
+        disallow: ["/admin/", "/login/", "/account/", "/checkout/", "/api/"],
+      },
+      {
+        userAgent: [
+          "GPTBot",
+          "ChatGPT-User",
+          "OAI-SearchBot",
+          "ClaudeBot",
+          "Claude-User",
+          "anthropic-ai",
+          "Google-Extended",
+          "PerplexityBot",
+          "Perplexity-User",
+          "Meta-ExternalAgent",
+          "FacebookBot",
+          "Applebot-Extended",
+          "Amazonbot",
+          "CCBot",
+          "Bytespider",
+          "cohere-ai",
+          "Diffbot",
+          "YouBot",
+        ],
+        allow: "/",
+      },
+    ],
+    sitemap: "https://rutarent.com/sitemap.xml",
   };
 }

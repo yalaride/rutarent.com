@@ -31,6 +31,7 @@ export type VehicleListing = {
   makeSlug: string;
   model: string;
   modelSlug: string;
+  year?: number;
   bodyType: BodyType;
   seats: number;
   transmission: Transmission;

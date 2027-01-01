@@ -113,7 +113,7 @@ async function PrivacyContent({ params }: PageProps) {
             </nav>
 
             <div className="flex w-full flex-col items-start gap-[var(--spacing-space-8)]">
-              <h1 className="w-full text-[length:var(--text-h1)] leading-[var(--text-h1--line-height)] font-bold text-text-primary">
+              <h1 className="w-full text-[length:var(--text-h2)] leading-[var(--text-h2--line-height)] font-bold text-text-primary">
                 {t("hero.title")}
               </h1>
 
@@ -135,7 +135,7 @@ async function PrivacyContent({ params }: PageProps) {
           <div className="flex w-full flex-col items-start gap-[var(--spacing-space-40)]">
             {/* Introduction */}
             <section className="flex w-full flex-col items-start gap-[var(--spacing-space-8)]">
-              <h2 className="w-full text-[length:var(--text-h2)] leading-[var(--text-h2--line-height)] font-semibold text-text-primary">
+              <h2 className="w-full text-[length:var(--text-h4)] leading-[var(--text-h4--line-height)] font-semibold text-text-primary">
                 {t("introduction.title")}
               </h2>
               <div className="w-full space-y-[var(--spacing-space-16)] text-start text-[length:var(--text-body)] leading-[var(--text-body--line-height)] font-normal text-text-secondary">
@@ -143,7 +143,7 @@ async function PrivacyContent({ params }: PageProps) {
                   {t.rich("introduction.p1", {
                     siteLink: (chunks) => (
                       <a
-                        href="https://VoyRent.com"
+                        href="https://RutaRent.com"
                         target="_blank"
                         rel="noreferrer"
                         className="text-link hover:underline"
@@ -160,7 +160,7 @@ async function PrivacyContent({ params }: PageProps) {
 
             {/* What to look for in your rental */}
             <section className="flex w-full flex-col items-start gap-[var(--spacing-space-8)]">
-              <h2 className="w-full text-[length:var(--text-h2)] leading-[var(--text-h2--line-height)] font-semibold text-text-primary">
+              <h2 className="w-full text-[length:var(--text-h4)] leading-[var(--text-h4--line-height)] font-semibold text-text-primary">
                 {t("rentalGuide.title")}
               </h2>
               <p className="w-full text-start text-[length:var(--text-body)] leading-[var(--text-body--line-height)] font-normal text-text-secondary">
@@ -170,7 +170,7 @@ async function PrivacyContent({ params }: PageProps) {
 
             {/* Road rules worth memorizing */}
             <section className="flex w-full flex-col items-start gap-[var(--spacing-space-8)]">
-              <h2 className="w-full text-[length:var(--text-h2)] leading-[var(--text-h2--line-height)] font-semibold text-text-primary">
+              <h2 className="w-full text-[length:var(--text-h4)] leading-[var(--text-h4--line-height)] font-semibold text-text-primary">
                 {t("roadRules.title")}
               </h2>
               <div className="w-full space-y-[var(--spacing-space-16)] text-start text-[length:var(--text-body)] leading-[var(--text-body--line-height)] font-normal text-text-secondary">
@@ -192,7 +192,7 @@ async function PrivacyContent({ params }: PageProps) {
 
                 {/* The confirmation contains: */}
                 <div className="space-y-[var(--spacing-space-8)] pt-[var(--spacing-space-8)]">
-                  <h3 className="text-[length:var(--text-body)] leading-[var(--text-body--line-height)] font-semibold text-text-primary">
+                  <h3 className="text-[length:var(--text-h5)] leading-[var(--text-h5--line-height)] font-semibold text-text-primary">
                     {t("roadRules.confirmation.title")}
                   </h3>
                   <ul className="list-disc space-y-[var(--spacing-space-8)] ps-[var(--spacing-space-20)]">
@@ -207,7 +207,7 @@ async function PrivacyContent({ params }: PageProps) {
             {/* Cookies and Tracking Technologies */}
             <section className="flex w-full flex-col items-start gap-[var(--spacing-space-24)]">
               <div className="flex w-full flex-col items-start gap-[var(--spacing-space-8)]">
-                <h2 className="w-full text-[length:var(--text-h2)] leading-[var(--text-h2--line-height)] font-semibold text-text-primary">
+                <h2 className="w-full text-[length:var(--text-h4)] leading-[var(--text-h4--line-height)] font-semibold text-text-primary">
                   {t("cookies.title")}
                 </h2>
                 <p className="w-full text-start text-[length:var(--text-body)] leading-[var(--text-body--line-height)] font-normal text-text-secondary">
@@ -218,7 +218,7 @@ async function PrivacyContent({ params }: PageProps) {
               <div className="w-full overflow-x-auto rounded-[var(--radius-8)] border border-border-default">
                 <table className="w-full border-collapse text-start">
                   <thead>
-                    <tr className="border-b border-border-default bg-background-secondary text-[length:var(--text-body-small)] leading-[var(--text-body-small--line-height)] text-text-primary">
+                    <tr className="border-b border-border-default bg-background-secondary text-[length:var(--text-body)] leading-[var(--text-body--line-height)] text-text-primary">
                       <th
                         scope="col"
                         className="w-[1%] whitespace-nowrap py-[var(--spacing-space-12)] ps-[var(--spacing-space-16)] pe-[var(--spacing-space-40)] text-start font-medium"
@@ -233,7 +233,7 @@ async function PrivacyContent({ params }: PageProps) {
                       </th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-border-default text-[length:var(--text-body-small)] leading-[var(--text-body-small--line-height)]">
+                  <tbody className="divide-y divide-border-default text-[length:var(--text-body)] leading-[var(--text-body--line-height)]">
                     {cookieRows.map((row, index) => (
                       <tr
                         key={row.id}
@@ -258,7 +258,7 @@ async function PrivacyContent({ params }: PageProps) {
 
             {/* Payments */}
             <section className="flex w-full flex-col items-start gap-[var(--spacing-space-8)]">
-              <h2 className="w-full text-[length:var(--text-h2)] leading-[var(--text-h2--line-height)] font-semibold text-text-primary">
+              <h2 className="w-full text-[length:var(--text-h4)] leading-[var(--text-h4--line-height)] font-semibold text-text-primary">
                 {t("payments.title")}
               </h2>
               <p className="w-full text-start text-[length:var(--text-body)] leading-[var(--text-body--line-height)] font-normal text-text-secondary">

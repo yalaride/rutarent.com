@@ -1,14 +1,15 @@
 import { Suspense } from "react";
-import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 
+import { JsonLd } from "@/server/seo/JsonLd";
 import type { AppLocale } from "@/domain/geo/locales";
 import { getCountry, localize, type Market } from "@/domain/geo/markets";
+import { countryHubPath } from "@/domain/routing/country-paths";
 import { cityRentPath } from "@/domain/routing/rent-paths";
+import LayoutWrapper from "@/components/layout/LayoutWrapper";
+import { MarketHomeHero } from "@/components/landing-hero/market-home-hero";
 import { ListingSection } from "@/features/catalog/listing-section";
 import { ListingSkeleton } from "@/features/catalog/listing-skeleton";
-import { SearchPanel } from "@/features/search/search-panel";
-import { BrandSlider } from "@/features/catalog/brand-slider";
 import { BrowseCarsSection } from "@/features/catalog/broswer-car-section";
 import { listMakes } from "@/server/catalog/catalog";
 import {
@@ -19,6 +20,11 @@ import { DealerBanner } from "@/components/banner/Dealer-Banner";
 import { BlogSection } from "@/components/blog/Blog-Section";
 import LandingFaqSection from "@/components/faqs/Landing-Section-faqs";
 import { AppDownloadCta } from "@/components/cta/App-Download-CTA";
+import {
+  breadcrumbJsonLd,
+  organizationJsonLd,
+  websiteJsonLd,
+} from "@/server/seo/metadata";
 
 export async function MarketHome({
   market,
@@ -29,12 +35,15 @@ export async function MarketHome({
   locale: AppLocale;
   scope?: "city" | "country";
 }) {
-  const t = await getTranslations({ locale });
-  const brands = await listMakes(market.country, market.city);
+  const [t, footerT, brands] = await Promise.all([
+    getTranslations({ locale }),
+    getTranslations({ locale, namespace: "Footer" }),
+    listMakes(market.country, market.city),
+  ]);
   const cityName = localize(market.cityNames, locale);
   const countryName = localize(market.countryNames, locale);
+  const countryPath = countryHubPath(market.country);
 
-  const place = scope === "country" ? countryName : cityName;
   const country = getCountry(market.country);
 
   const popularCities: PopularCityItem[] =
@@ -50,58 +59,48 @@ export async function MarketHome({
 
   return (
     <>
-      <section className="relative z-20 flex h-[627px] w-full flex-col justify-between overflow-visible bg-background-section px-4 pt-24 pb-8 md:h-[499px] md:justify-center md:pt-0 md:pb-0 lg:h-[620px]">
-        <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
-          <Image
-            src="/landing-page/hero.png"
-            alt=""
-            fill
-            priority
-            sizes="100vw"
-            className="hidden object-cover object-center lg:block"
-          />
-          <Image
-            src="/landing-page/hero-tablet.png"
-            alt=""
-            fill
-            sizes="100vw"
-            className="hidden object-cover object-center md:block lg:hidden"
-          />
-          <Image
-            src="/landing-page/hero-mobile.png"
-            alt=""
-            fill
-            sizes="100vw"
-            className="object-cover object-center md:hidden"
-          />
-          <div className="absolute inset-0 bg-black/45" />
-        </div>
+      <JsonLd
+        data={organizationJsonLd({
+          telephone: footerT.has("contactPhone")
+            ? footerT("contactPhone")
+            : undefined,
+          email: footerT.has("contactEmail")
+            ? footerT("contactEmail")
+            : undefined,
+        })}
+      />
+      <JsonLd data={websiteJsonLd(market, locale)} />
+      <JsonLd
+        data={breadcrumbJsonLd(locale, [
+          { name: t("Listings.home"), path: "/" },
+          ...(scope === "city"
+            ? countryPath === "/"
+              ? [{ name: cityName }]
+              : [{ name: countryName, path: countryPath }, { name: cityName }]
+            : [{ name: countryName }]),
+        ])}
+      />
 
-        <div className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-1 flex-col items-center justify-between text-center md:flex-initial md:justify-center">
-          <h1 className="text-h2 lg:text-title w-full max-w-[361px] font-semibold leading-[1.16] tracking-[-0.02em] text-text-inverse drop-shadow-sm md:max-w-[363px] lg:max-w-[637px] lg:font-semibold lg:leading-[1.1]">
-            {t.rich("Hero.title", {
-              city: place,
-              place,
-              line: (chunks) => <span className="block">{chunks}</span>,
-            })}
-          </h1>
+      <MarketHomeHero
+        market={market}
+        locale={locale}
+        scope={scope}
+        brands={brands}
+      />
 
-          <div className="mt-auto w-full md:mt-8 lg:mt-10">
-            <SearchPanel country={market.country} city={market.city} />
-          </div>
-        </div>
-      </section>
-
-      <section className="bg-white">
-        <BrandSlider city={market.city} brands={brands} />
-      </section>
-
-      <section className="py-10">
+      <section className="py-6 md:py-10">
         <BrowseCarsSection city={market.city} />
       </section>
 
-      <Suspense fallback={<ListingSkeleton />}>
+      <Suspense
+        fallback={
+          <LayoutWrapper className="mt-6 md:mt-10">
+            <ListingSkeleton />
+          </LayoutWrapper>
+        }
+      >
         <ListingSection
+          includeSchema
           market={market}
           locale={locale}
           query={{
@@ -125,9 +124,9 @@ export async function MarketHome({
         cities={popularCities}
         fallbackSubtitle={countryName}
       />
-      <div className="mt-10">
+      <div className="mt-6 md:mt-10">
         <DealerBanner
-          joinHref="/dealers/join"
+          joinHref="/list-your-rental"
           pricingHref="/pricing"
           imageSrc="/banner/Dealer-Banner.jpg"
         />

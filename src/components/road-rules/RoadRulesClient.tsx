@@ -81,7 +81,7 @@ export function RoadRulesClient({
   return (
     <>
       {/* Section 2: Filter / Button Row */}
-      <div className="w-full rounded-b-[var(--radius-24)] border-b border-border-subtle bg-background-primary py-5 sm:py-[var(--spacing-space-24)]">
+      <div className="w-full rounded-b-[var(--radius-24)] border-b border-border-subtle bg-background-primary py-[var(--spacing-space-20)] sm:py-[var(--spacing-space-24)]">
         <LayoutWrapper>
           <div className="flex w-full flex-col gap-[var(--spacing-space-16)] sm:w-[527px] sm:flex-row sm:items-center">
             <FloatingDropdown
@@ -96,7 +96,7 @@ export function RoadRulesClient({
                 <DropdownMenuItem
                   key={continentKey}
                   onSelect={() => handleContinentChange(continentKey)}
-                  className="cursor-pointer py-2 text-start text-[length:var(--text-body-small)]"
+                  className="cursor-pointer py-[var(--spacing-space-8)] text-start text-[length:var(--text-body)] leading-[var(--text-body--line-height)]"
                 >
                   {t(`continents.${continentKey}`)}
                 </DropdownMenuItem>
@@ -117,7 +117,7 @@ export function RoadRulesClient({
                 <DropdownMenuItem
                   key={country.id}
                   onSelect={() => setSelectedCountryId(country.id)}
-                  className="cursor-pointer py-2 text-start text-[length:var(--text-body-small)]"
+                  className="cursor-pointer py-[var(--spacing-space-8)] text-start text-[length:var(--text-body)] leading-[var(--text-body--line-height)]"
                 >
                   {t(`countries.${country.countryKey}`)}
                 </DropdownMenuItem>
@@ -133,9 +133,9 @@ export function RoadRulesClient({
           {selectedCountry && guide ? (
             <div className="flex w-full flex-col items-start gap-8 md:gap-[var(--spacing-space-40)]">
               {/* Heading + Subtitle + Outline Download Button */}
-              <div className="flex w-full flex-col items-start justify-between gap-5 md:flex-row md:items-center md:gap-6">
-                <div className="flex w-full min-w-0 flex-1 max-w-[1121px] flex-col gap-[var(--spacing-space-8)]">
-                  <h2 className="text-[24px] leading-[1.2] font-semibold tracking-[-0.02em] text-text-primary sm:text-[30px] lg:text-[36px]">
+              <div className="flex w-full flex-col items-start justify-between gap-[var(--spacing-space-20)] md:flex-row md:items-center md:gap-[var(--spacing-space-24)]">
+                <div className="flex w-full min-w-0 max-w-[1121px] flex-1 flex-col gap-[var(--spacing-space-8)]">
+                  <h2 className="text-[length:var(--text-h4)] leading-[var(--text-h4--line-height)] font-semibold tracking-[-0.02em] text-text-primary sm:text-[30px] lg:text-[length:var(--text-h3)] lg:leading-[var(--text-h3--line-height)]">
                     {guide.heading}
                   </h2>
                   <p className="text-start text-[length:var(--text-body)] leading-[var(--text-body--line-height)] font-medium tracking-normal text-text-secondary md:text-justify">
@@ -161,7 +161,7 @@ export function RoadRulesClient({
                   key={section.id}
                   className="flex w-full flex-col items-start gap-[var(--spacing-space-8)]"
                 >
-                  <h3 className="w-full text-[length:var(--text-h4)] leading-[1.26] font-semibold tracking-[-0.02em] text-text-primary">
+                  <h3 className="w-full text-[length:var(--text-h5)] leading-[var(--text-h5--line-height)] font-semibold tracking-[-0.02em] text-text-primary">
                     {section.title}
                   </h3>
 

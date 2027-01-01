@@ -12,6 +12,7 @@ type FleetSeed = {
   makeSlug: string;
   model: string;
   modelSlug: string;
+  year: number;
   bodyType: BodyType;
   seats: number;
   dailyUsd: number;
@@ -52,22 +53,22 @@ const PRICE_FACTOR: Record<string, number> = {
  * NestJS will replace this list with live supplier inventory.
  */
 const FLEET: readonly FleetSeed[] = [
-  { make: "Kia", makeSlug: "kia", model: "Picanto", modelSlug: "picanto", bodyType: "economy", seats: 4, dailyUsd: 32, transmission: "automatic", depositRequired: false, airportDelivery: true, featured: true, availability: "all" },
-  { make: "Nissan", makeSlug: "nissan", model: "Sunny", modelSlug: "sunny", bodyType: "economy", seats: 5, dailyUsd: 40, transmission: "automatic", depositRequired: false, airportDelivery: true, featured: false, availability: "all" },
-  { make: "Toyota", makeSlug: "toyota", model: "Yaris", modelSlug: "yaris", bodyType: "economy", seats: 5, dailyUsd: 45, transmission: "automatic", depositRequired: false, airportDelivery: true, featured: false, availability: "all" },
-  { make: "Hyundai", makeSlug: "hyundai", model: "Accent", modelSlug: "accent", bodyType: "economy", seats: 5, dailyUsd: 38, transmission: "manual", depositRequired: true, airportDelivery: false, featured: false, availability: "all" },
-  { make: "Toyota", makeSlug: "toyota", model: "Camry", modelSlug: "camry", bodyType: "sedan", seats: 5, dailyUsd: 72, transmission: "automatic", depositRequired: true, airportDelivery: true, featured: true, availability: "all" },
-  { make: "Nissan", makeSlug: "nissan", model: "Altima", modelSlug: "altima", bodyType: "sedan", seats: 5, dailyUsd: 68, transmission: "automatic", depositRequired: true, airportDelivery: true, featured: false, availability: "all" },
-  { make: "Toyota", makeSlug: "toyota", model: "RAV4", modelSlug: "rav4", bodyType: "suv", seats: 5, dailyUsd: 88, transmission: "automatic", depositRequired: true, airportDelivery: true, featured: true, availability: "all" },
-  { make: "Nissan", makeSlug: "nissan", model: "Patrol", modelSlug: "patrol", bodyType: "suv", seats: 7, dailyUsd: 180, transmission: "automatic", depositRequired: true, airportDelivery: true, featured: true, availability: "all" },
-  { make: "Kia", makeSlug: "kia", model: "Carnival", modelSlug: "carnival", bodyType: "van", seats: 7, dailyUsd: 110, transmission: "automatic", depositRequired: true, airportDelivery: true, featured: false, availability: "all" },
-  { make: "Hyundai", makeSlug: "hyundai", model: "Staria", modelSlug: "staria", bodyType: "van", seats: 8, dailyUsd: 120, transmission: "automatic", depositRequired: true, airportDelivery: false, featured: false, availability: "all" },
-  { make: "Ford", makeSlug: "ford", model: "Mustang", modelSlug: "mustang", bodyType: "sports", seats: 4, dailyUsd: 150, transmission: "automatic", depositRequired: true, airportDelivery: true, featured: true, availability: "all" },
-  { make: "Mercedes-Benz", makeSlug: "mercedes-benz", model: "S-Class", modelSlug: "s-class", bodyType: "luxury", seats: 5, dailyUsd: 320, transmission: "automatic", depositRequired: true, airportDelivery: true, featured: true, availability: "premium" },
-  { make: "Range Rover", makeSlug: "range-rover", model: "Vogue", modelSlug: "vogue", bodyType: "luxury", seats: 5, dailyUsd: 360, transmission: "automatic", depositRequired: true, airportDelivery: true, featured: false, availability: "premium" },
-  { make: "Porsche", makeSlug: "porsche", model: "911", modelSlug: "911", bodyType: "sports", seats: 2, dailyUsd: 480, transmission: "automatic", depositRequired: true, airportDelivery: true, featured: true, availability: "premium" },
-  { make: "BMW", makeSlug: "bmw", model: "4 Series", modelSlug: "4-series", bodyType: "convertible", seats: 4, dailyUsd: 210, transmission: "automatic", depositRequired: true, airportDelivery: true, featured: false, availability: "premium" },
-  { make: "Chevrolet", makeSlug: "chevrolet", model: "Corvette", modelSlug: "corvette", bodyType: "sports", seats: 2, dailyUsd: 340, transmission: "automatic", depositRequired: true, airportDelivery: true, featured: false, availability: "premium" },
+  { make: "Kia", makeSlug: "kia", model: "Picanto", modelSlug: "picanto", year: 2024, bodyType: "economy", seats: 4, dailyUsd: 32, transmission: "automatic", depositRequired: false, airportDelivery: true, featured: true, availability: "all" },
+  { make: "Nissan", makeSlug: "nissan", model: "Sunny", modelSlug: "sunny", year: 2024, bodyType: "economy", seats: 5, dailyUsd: 40, transmission: "automatic", depositRequired: false, airportDelivery: true, featured: false, availability: "all" },
+  { make: "Toyota", makeSlug: "toyota", model: "Yaris", modelSlug: "yaris", year: 2024, bodyType: "economy", seats: 5, dailyUsd: 45, transmission: "automatic", depositRequired: false, airportDelivery: true, featured: false, availability: "all" },
+  { make: "Hyundai", makeSlug: "hyundai", model: "Accent", modelSlug: "accent", year: 2024, bodyType: "economy", seats: 5, dailyUsd: 38, transmission: "manual", depositRequired: true, airportDelivery: false, featured: false, availability: "all" },
+  { make: "Toyota", makeSlug: "toyota", model: "Camry", modelSlug: "camry", year: 2025, bodyType: "sedan", seats: 5, dailyUsd: 72, transmission: "automatic", depositRequired: true, airportDelivery: true, featured: true, availability: "all" },
+  { make: "Nissan", makeSlug: "nissan", model: "Altima", modelSlug: "altima", year: 2024, bodyType: "sedan", seats: 5, dailyUsd: 68, transmission: "automatic", depositRequired: true, airportDelivery: true, featured: false, availability: "all" },
+  { make: "Toyota", makeSlug: "toyota", model: "RAV4", modelSlug: "rav4", year: 2024, bodyType: "suv", seats: 5, dailyUsd: 88, transmission: "automatic", depositRequired: true, airportDelivery: true, featured: true, availability: "all" },
+  { make: "Nissan", makeSlug: "nissan", model: "Patrol", modelSlug: "patrol", year: 2024, bodyType: "suv", seats: 7, dailyUsd: 180, transmission: "automatic", depositRequired: true, airportDelivery: true, featured: true, availability: "all" },
+  { make: "Kia", makeSlug: "kia", model: "Carnival", modelSlug: "carnival", year: 2024, bodyType: "van", seats: 7, dailyUsd: 110, transmission: "automatic", depositRequired: true, airportDelivery: true, featured: false, availability: "all" },
+  { make: "Hyundai", makeSlug: "hyundai", model: "Staria", modelSlug: "staria", year: 2024, bodyType: "van", seats: 8, dailyUsd: 120, transmission: "automatic", depositRequired: true, airportDelivery: false, featured: false, availability: "all" },
+  { make: "Ford", makeSlug: "ford", model: "Mustang", modelSlug: "mustang", year: 2024, bodyType: "sports", seats: 4, dailyUsd: 150, transmission: "automatic", depositRequired: true, airportDelivery: true, featured: true, availability: "all" },
+  { make: "Mercedes-Benz", makeSlug: "mercedes-benz", model: "S-Class", modelSlug: "s-class", year: 2024, bodyType: "luxury", seats: 5, dailyUsd: 320, transmission: "automatic", depositRequired: true, airportDelivery: true, featured: true, availability: "premium" },
+  { make: "Range Rover", makeSlug: "range-rover", model: "Vogue", modelSlug: "vogue", year: 2024, bodyType: "luxury", seats: 5, dailyUsd: 360, transmission: "automatic", depositRequired: true, airportDelivery: true, featured: false, availability: "premium" },
+  { make: "Porsche", makeSlug: "porsche", model: "911", modelSlug: "911", year: 2024, bodyType: "sports", seats: 2, dailyUsd: 480, transmission: "automatic", depositRequired: true, airportDelivery: true, featured: true, availability: "premium" },
+  { make: "BMW", makeSlug: "bmw", model: "4 Series", modelSlug: "4-series", year: 2024, bodyType: "convertible", seats: 4, dailyUsd: 210, transmission: "automatic", depositRequired: true, airportDelivery: true, featured: false, availability: "premium" },
+  { make: "Chevrolet", makeSlug: "chevrolet", model: "Corvette", modelSlug: "corvette", year: 2024, bodyType: "sports", seats: 2, dailyUsd: 340, transmission: "automatic", depositRequired: true, airportDelivery: true, featured: false, availability: "premium" },
 ];
 
 function supplierFor(citySlug: string, index: number): string {
@@ -79,6 +80,7 @@ function searchTextFor(seed: FleetSeed): string {
   const phrases = [
     seed.make,
     seed.model,
+    String(seed.year),
     seed.makeSlug,
     seed.modelSlug,
     seed.bodyType,
@@ -131,6 +133,7 @@ function buildListings(): VehicleListing[] {
         makeSlug: seed.makeSlug,
         model: seed.model,
         modelSlug: seed.modelSlug,
+        year: seed.year,
         bodyType: seed.bodyType,
         seats: seed.seats,
         transmission: seed.transmission,

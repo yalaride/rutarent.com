@@ -6,6 +6,7 @@ import {
   ChevronLeft,
   ChevronRight,
   CircleCheck,
+  Clock,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
 
@@ -31,10 +32,16 @@ type BillingCycle = "monthly" | "annually";
 type PlanCountryKey = "uae" | "saudiArabia" | "pakistan" | "uk" | "us";
 type PackKey = "starter" | "pro" | "luxury";
 
+export interface PackQuota {
+  listings: number;
+  refreshes: number;
+  price: number;
+}
+
 export interface CountryPlanQuota {
-  starter: { listings: number; refreshes: number };
-  pro: { listings: number; refreshes: number };
-  luxury: { listings: number; refreshes: number };
+  starter: PackQuota;
+  pro: PackQuota;
+  luxury: PackQuota;
 }
 
 export type PlansFallbackMap = Record<
@@ -54,62 +61,62 @@ const COUNTRY_KEYS: PlanCountryKey[] = [
 const DUMMY_PLANS_DATA: PlansFallbackMap = {
   uae: {
     monthly: {
-      starter: { listings: 10, refreshes: 10 },
-      pro: { listings: 20, refreshes: 20 },
-      luxury: { listings: 30, refreshes: 30 },
+      starter: { listings: 10, refreshes: 10, price: 150 },
+      pro: { listings: 20, refreshes: 20, price: 350 },
+      luxury: { listings: 30, refreshes: 30, price: 550 },
     },
     annually: {
-      starter: { listings: 120, refreshes: 120 },
-      pro: { listings: 240, refreshes: 240 },
-      luxury: { listings: 360, refreshes: 360 },
+      starter: { listings: 120, refreshes: 120, price: 1500 },
+      pro: { listings: 240, refreshes: 240, price: 3500 },
+      luxury: { listings: 360, refreshes: 360, price: 5500 },
     },
   },
   saudiArabia: {
     monthly: {
-      starter: { listings: 10, refreshes: 12 },
-      pro: { listings: 25, refreshes: 25 },
-      luxury: { listings: 40, refreshes: 40 },
+      starter: { listings: 10, refreshes: 12, price: 150 },
+      pro: { listings: 25, refreshes: 25, price: 350 },
+      luxury: { listings: 40, refreshes: 40, price: 550 },
     },
     annually: {
-      starter: { listings: 120, refreshes: 144 },
-      pro: { listings: 300, refreshes: 300 },
-      luxury: { listings: 480, refreshes: 480 },
+      starter: { listings: 120, refreshes: 144, price: 1500 },
+      pro: { listings: 300, refreshes: 300, price: 3500 },
+      luxury: { listings: 480, refreshes: 480, price: 5500 },
     },
   },
   pakistan: {
     monthly: {
-      starter: { listings: 8, refreshes: 8 },
-      pro: { listings: 15, refreshes: 15 },
-      luxury: { listings: 25, refreshes: 25 },
+      starter: { listings: 8, refreshes: 8, price: 150 },
+      pro: { listings: 15, refreshes: 15, price: 350 },
+      luxury: { listings: 25, refreshes: 25, price: 550 },
     },
     annually: {
-      starter: { listings: 96, refreshes: 96 },
-      pro: { listings: 180, refreshes: 180 },
-      luxury: { listings: 300, refreshes: 300 },
+      starter: { listings: 96, refreshes: 96, price: 1500 },
+      pro: { listings: 180, refreshes: 180, price: 3500 },
+      luxury: { listings: 300, refreshes: 300, price: 5500 },
     },
   },
   uk: {
     monthly: {
-      starter: { listings: 10, refreshes: 10 },
-      pro: { listings: 20, refreshes: 25 },
-      luxury: { listings: 35, refreshes: 35 },
+      starter: { listings: 10, refreshes: 10, price: 150 },
+      pro: { listings: 20, refreshes: 25, price: 350 },
+      luxury: { listings: 35, refreshes: 35, price: 550 },
     },
     annually: {
-      starter: { listings: 120, refreshes: 120 },
-      pro: { listings: 240, refreshes: 300 },
-      luxury: { listings: 420, refreshes: 420 },
+      starter: { listings: 120, refreshes: 120, price: 1500 },
+      pro: { listings: 240, refreshes: 300, price: 3500 },
+      luxury: { listings: 420, refreshes: 420, price: 5500 },
     },
   },
   us: {
     monthly: {
-      starter: { listings: 12, refreshes: 12 },
-      pro: { listings: 25, refreshes: 25 },
-      luxury: { listings: 50, refreshes: 50 },
+      starter: { listings: 12, refreshes: 12, price: 150 },
+      pro: { listings: 25, refreshes: 25, price: 350 },
+      luxury: { listings: 50, refreshes: 50, price: 550 },
     },
     annually: {
-      starter: { listings: 144, refreshes: 144 },
-      pro: { listings: 300, refreshes: 300 },
-      luxury: { listings: 600, refreshes: 600 },
+      starter: { listings: 144, refreshes: 144, price: 1500 },
+      pro: { listings: 300, refreshes: 300, price: 3500 },
+      luxury: { listings: 600, refreshes: 600, price: 5500 },
     },
   },
 };
@@ -138,19 +145,33 @@ export function PricingPlansSection({
     plansData?.[country]?.[billing] ?? DUMMY_PLANS_DATA[country][billing];
 
   const countryLabel = t(`countries.${country}`);
+  const billingUnit = t(`billingUnit.${billing}`);
 
   const cards: Array<{
     key: PackKey;
     highlighted?: boolean;
     badge?: string;
+    badgeTone?: "soft" | "dark";
     title: string;
     subtitle: string;
+    price: number;
+    billingNote: string;
+    trialNotice?: string;
     features: string[];
+    ctaLabel: string;
+    footerNote: string;
   }> = [
     {
       key: "starter",
+      badge: t("packs.starter.badge"),
+      badgeTone: "soft",
       title: t("packs.starter.title"),
       subtitle: t("packs.starter.subtitle"),
+      price: activeQuotas.starter.price,
+      billingNote: t(`packs.starter.${billing}.billingNote`),
+      trialNotice: t(`packs.starter.${billing}.trialNotice`, {
+        price: `$${activeQuotas.starter.price}`,
+      }),
       features: [
         t(`packs.starter.${billing}.listings`, {
           count: activeQuotas.starter.listings,
@@ -160,6 +181,8 @@ export function PricingPlansSection({
         }),
         t(`packs.starter.${billing}.visibility`),
       ],
+      ctaLabel: t("packs.starter.cta"),
+      footerNote: t("packs.starter.footerNote"),
     },
     {
       key: "pro",
@@ -168,8 +191,11 @@ export function PricingPlansSection({
         billing === "annually"
           ? t("packs.pro.annualBadge")
           : t("packs.pro.badge"),
+      badgeTone: "dark",
       title: t("packs.pro.title"),
       subtitle: t("packs.pro.subtitle"),
+      price: activeQuotas.pro.price,
+      billingNote: t(`packs.pro.${billing}.billingNote`),
       features: [
         t(`packs.pro.${billing}.listings`, {
           count: activeQuotas.pro.listings,
@@ -180,11 +206,15 @@ export function PricingPlansSection({
         t(`packs.pro.${billing}.visibility`),
         t(`packs.pro.${billing}.featured`),
       ],
+      ctaLabel: t("packs.pro.cta"),
+      footerNote: t("packs.pro.footerNote"),
     },
     {
       key: "luxury",
       title: t("packs.luxury.title"),
       subtitle: t("packs.luxury.subtitle"),
+      price: activeQuotas.luxury.price,
+      billingNote: t(`packs.luxury.${billing}.billingNote`),
       features: [
         t(`packs.luxury.${billing}.listings`, {
           count: activeQuotas.luxury.listings,
@@ -196,6 +226,8 @@ export function PricingPlansSection({
         t(`packs.luxury.${billing}.featured`),
         t(`packs.luxury.${billing}.multiCity`, { country: countryLabel }),
       ],
+      ctaLabel: t("packs.luxury.cta"),
+      footerNote: t("packs.luxury.footerNote"),
     },
   ];
 
@@ -225,7 +257,7 @@ export function PricingPlansSection({
         <div className="flex w-full flex-col gap-[var(--spacing-space-30)]">
           {/* Header Block (753px max width, 10px gap) */}
           <div className="flex w-full max-w-[753px] flex-col items-start gap-[var(--spacing-space-10)] text-start">
-            <h2 className="w-full text-[length:var(--text-h1)] leading-[1.16] font-semibold tracking-[-0.02em] text-text-primary md:text-[length:var(--text-title)] lg:text-[3rem]">
+            <h2 className="w-full text-[36px] leading-[1.16] font-semibold tracking-[-0.02em] text-text-primary md:text-[3rem]">
               {t("title")}
             </h2>
             <p className="w-full text-[length:var(--text-body)] leading-[var(--text-body--line-height)] font-normal text-text-secondary">
@@ -269,7 +301,7 @@ export function PricingPlansSection({
             <div
               role="tablist"
               aria-label="Billing cycle"
-              className="grid h-14 w-full grid-cols-2 items-center rounded-full border border-border-default bg-background-primary p-1 sm:w-[280px]"
+              className="grid h-14 w-[calc(100%+2px)] -mx-px grid-cols-2 items-center gap-[6px] rounded-full border border-border-default bg-background-primary p-1 sm:mx-0 sm:w-[280px]"
             >
               {(["monthly", "annually"] as const).map((cycle) => {
                 const isActive = billing === cycle;
@@ -281,7 +313,7 @@ export function PricingPlansSection({
                     aria-selected={isActive}
                     onClick={() => setBilling(cycle)}
                     className={cn(
-                      "flex h-full cursor-pointer items-center justify-center rounded-full px-5 text-[length:var(--text-body-small)] font-medium transition-colors",
+                      "flex h-12 cursor-pointer items-center justify-center gap-[10px] rounded-full px-5 py-[var(--spacing-space-10)] text-[16px] leading-[1.5] font-medium transition-colors",
                       isActive
                         ? "bg-background-section text-text-inverse"
                         : "bg-transparent text-text-secondary hover:text-text-primary",
@@ -306,18 +338,20 @@ export function PricingPlansSection({
                 <Card
                   key={plan.key}
                   className={cn(
-                    "min-h-[480px] w-full justify-between gap-0 rounded-[var(--radius-24)] border-0 px-[var(--spacing-space-24)] pt-8 pb-0 ring-0 shadow-[var(--shadow-spread)] md:w-[390px] md:shrink-0 md:snap-start lg:w-full",
+                    "min-h-[540px] w-full justify-between gap-[var(--spacing-space-20)] rounded-[var(--radius-24)] border px-[var(--spacing-space-24)] pt-[var(--spacing-space-24)] pb-0 ring-0 shadow-[var(--shadow-spread)] md:w-[390px] md:shrink-0 md:snap-start lg:w-full",
                     isHighlighted
-                      ? "bg-primary text-text-inverse"
-                      : "bg-background-primary text-text-primary",
+                      ? "border-transparent bg-primary text-text-inverse"
+                      : "border-border-subtle bg-background-primary text-text-primary",
                   )}
                 >
-                  <div>
-                    <CardHeader className="gap-2 p-0">
+                  {/* Top Section */}
+                  <div className="flex flex-col gap-[var(--spacing-space-20)]">
+                    {/* Title, Badge & Subtitle */}
+                    <CardHeader className="gap-[var(--spacing-space-4)] p-0">
                       <div className="flex items-start justify-between gap-3">
                         <CardTitle
                           className={cn(
-                            "text-[length:var(--text-h2)] leading-[1.2] font-semibold tracking-[-0.02em] lg:text-[2rem]",
+                            "text-[length:var(--text-h4)] leading-[1.26] font-semibold tracking-[-0.02em]",
                             isHighlighted
                               ? "text-text-inverse"
                               : "text-text-primary",
@@ -327,7 +361,14 @@ export function PricingPlansSection({
                         </CardTitle>
 
                         {plan.badge && (
-                          <span className="shrink-0 rounded-full bg-background-section px-3.5 py-1.5 text-[length:var(--text-caption)] font-medium text-text-inverse">
+                          <span
+                            className={cn(
+                              "inline-flex h-8 min-w-[122px] shrink-0 items-center justify-center gap-[var(--spacing-space-6)] rounded-[var(--radius-999)] px-[var(--spacing-space-12)] py-[var(--spacing-space-6)] text-center text-[length:var(--text-tooltip)] leading-[1.1] font-medium",
+                              plan.badgeTone === "soft"
+                                ? "bg-primary-light text-primary"
+                                : "bg-background-section text-text-inverse",
+                            )}
+                          >
                             {plan.badge}
                           </span>
                         )}
@@ -335,7 +376,7 @@ export function PricingPlansSection({
 
                       <CardDescription
                         className={cn(
-                          "text-[length:var(--text-body-small)] leading-[var(--text-body-small--line-height)]",
+                          "text-[length:var(--text-body)] leading-[1.5] font-normal",
                           isHighlighted
                             ? "text-text-inverse/90"
                             : "text-text-secondary",
@@ -345,21 +386,69 @@ export function PricingPlansSection({
                       </CardDescription>
                     </CardHeader>
 
+                    {/* Price Section */}
+                    <div className="flex flex-col gap-[var(--spacing-space-4)]">
+                      <div className="flex items-baseline gap-1.5">
+                        <span
+                          className={cn(
+                            "text-[36px] leading-[1.16] font-semibold tracking-[-0.02em] xl:text-[48px]",
+                            isHighlighted
+                              ? "text-text-inverse"
+                              : "text-primary",
+                          )}
+                        >
+                          ${plan.price}
+                        </span>
+                        <span
+                          className={cn(
+                            "text-[length:var(--text-body)] leading-[1.2] font-semibold",
+                            isHighlighted
+                              ? "text-text-inverse/90"
+                              : "text-text-secondary",
+                          )}
+                        >
+                          / {billingUnit}
+                        </span>
+                      </div>
+                      <p
+                        className={cn(
+                          "text-[length:var(--text-body)] leading-[1.5] font-normal",
+                          isHighlighted
+                            ? "text-text-inverse/90"
+                            : "text-text-secondary",
+                        )}
+                      >
+                        {plan.billingNote}
+                      </p>
+                    </div>
+
+                    {/* Trial Callout Banner (Starter Pack) */}
+                    {plan.trialNotice && (
+                      <div className="flex items-start gap-[var(--spacing-space-8)] rounded-[var(--radius-12)] bg-primary-light p-[var(--spacing-space-12)] text-primary">
+                        <Clock className="mt-0.5 size-6 shrink-0 text-primary" />
+                        <p className="text-[length:var(--text-tooltip)] leading-[1.6] font-medium text-primary">
+                          {plan.trialNotice}
+                        </p>
+                      </div>
+                    )}
+
+                    {/* Divider */}
                     <div
                       className={cn(
-                        "my-6 h-px w-full",
+                        "h-px w-full",
                         isHighlighted
                           ? "bg-text-inverse/20"
                           : "bg-border-subtle",
                       )}
                     />
 
+                    {/* Features List */}
                     <CardContent className="p-0">
                       <ul className="flex flex-col gap-4">
                         {plan.features.map((feature, index) => (
                           <li
                             key={`${plan.key}-${index}`}
-                            className="flex items-center gap-3 text-start text-[length:var(--text-body-small)] leading-[1.4]"
+                            className="flex items-center gap-3 text-start text-[length:var(--text-body)] leading-[1.4]"
                           >
                             <CircleCheck
                               className={cn(
@@ -384,21 +473,31 @@ export function PricingPlansSection({
                     </CardContent>
                   </div>
 
-                  {/* pb-8 restores the 32px bottom card padding overridden by Card's has-data-[slot=card-footer]:pb-0 */}
-                  <CardFooter className="mt-8 border-0 bg-transparent px-0 pt-0 pb-8">
+                  {/* Bottom Section: CTA Button + Helper Line */}
+                  <CardFooter className="mt-4 flex-col items-stretch gap-[var(--spacing-space-12)] border-0 bg-transparent px-0 pt-0 pb-[var(--spacing-space-24)]">
                     <Button
                       type="button"
                       size="lg"
                       variant={isHighlighted ? "outline" : "default"}
                       onClick={() => handleQuoteClick(plan.key)}
                       className={cn(
-                        "w-full",
+                        "w-full rounded-full",
                         isHighlighted &&
                           "border-transparent bg-background-primary text-primary hover:bg-background-primary/90 hover:text-primary",
                       )}
                     >
-                      {t("cta")}
+                      {plan.ctaLabel}
                     </Button>
+                    <p
+                      className={cn(
+                        "text-center text-[length:var(--text-tooltip)] leading-[1.5] font-normal",
+                        isHighlighted
+                          ? "text-text-inverse/90"
+                          : "text-text-secondary",
+                      )}
+                    >
+                      {plan.footerNote}
+                    </p>
                   </CardFooter>
                 </Card>
               );

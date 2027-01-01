@@ -8,7 +8,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 <!-- END:nextjs-agent-rules -->
 
-## GleeCars web
+## RutaRent web
 
 Public marketplace. Read `docs/architecture.md` before adding features.
 
@@ -16,4 +16,3 @@ Public marketplace. Read `docs/architecture.md` before adding features.
 - Do not import `src/domain/catalog/fleet.ts` into a Client Component.
 - `API_BASE_URL` switches the repository from the fixture catalog to NestJS.
 - UI copy is in `messages/`. A new locale has to land in `LOCALES`, every `LocalizedName`, and a message file together.
-

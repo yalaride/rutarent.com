@@ -8,20 +8,36 @@ export type RentalTermItem = {
   tooltip: string;
 };
 
+function getTermTooltipAlign(idx: number) {
+  const twoColAlign = idx % 2 === 0 ? "start" : "end";
+
+  return {
+    base: twoColAlign,
+    sm: twoColAlign,
+    lg: twoColAlign,
+  } as const;
+}
+
 export function ListingRentalTerms({
   title,
   items,
+  className,
 }: {
   title: string;
   items: RentalTermItem[];
+  className?: string;
 }) {
   return (
-    <div className="flex flex-col gap-[var(--spacing-space-12)]">
-      <h3 className="text-[16px] font-semibold leading-[1.4] text-text-primary">
+    <div
+      className={`flex flex-col gap-[var(--spacing-space-12)]${
+        className ? ` ${className}` : ""
+      }`}
+    >
+      <h3 className="text-[15px] font-semibold leading-[1.4] text-text-primary sm:text-[16px]">
         {title}
       </h3>
 
-      <div className="grid grid-cols-2 gap-x-4 gap-y-3 text-[14px] leading-[1.4] text-text-secondary sm:grid-cols-4 sm:text-[15px] lg:grid-cols-2">
+      <div className="grid w-max max-w-full grid-cols-[minmax(0,auto)_minmax(0,auto)] gap-x-(--spacing-space-40) gap-y-(--spacing-space-12) text-[13px] leading-[1.4] text-text-secondary sm:text-[14px] lg:text-[15px]">
         {items.map((item, idx) => (
           <div
             key={item.key}
@@ -31,7 +47,7 @@ export function ListingRentalTerms({
             <InfoTooltip
               content={item.tooltip}
               label={item.label}
-              align={idx % 2 === 0 ? "start" : "end"}
+              align={getTermTooltipAlign(idx)}
             />
           </div>
         ))}

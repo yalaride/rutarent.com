@@ -1,26 +1,53 @@
 "use client";
 
-import { useEffect, useId, useState, type FormEvent } from "react";
 import { ArrowRight, Search, X } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 
+import { Button } from "@/components/ui/button";
 import {
   FAMOUS_SEARCHES,
   getFamousSearch,
 } from "@/domain/catalog/famous-searches";
-import { catalogPath } from "@/domain/routing/rent-paths";
 import type {
   SearchSuggestion,
   VehicleSearchQuery,
 } from "@/domain/catalog/types";
+import { catalogPath } from "@/domain/routing/rent-paths";
 import { useRouter } from "@/i18n/navigation";
-import { Button } from "@/components/ui/button";
 
 const popularSuggestions: SearchSuggestion[] = FAMOUS_SEARCHES.map((item) => ({
   kind: "famous",
   slug: item.slug,
   messageKey: item.messageKey,
 }));
+
+const VARIANT_STYLES = {
+  hero: {
+    form: "mx-auto w-full md:max-w-[561px] lg:max-w-[637px]",
+    container:
+      "relative flex h-[54px] w-full items-center justify-between gap-[var(--spacing-space-8)] rounded-[var(--radius-999)] border border-border-default bg-background-primary py-[var(--spacing-space-0)] ps-[var(--spacing-space-16)] pe-[5px] transition-all focus-within:border-border-default focus-within:bg-background-primary focus-within:shadow-spread md:border-white/50 md:bg-[#CFCFCF] md:focus-within:border-white md:focus-within:bg-white md:dark:border-white/15",
+    icon: "pointer-events-none size-6 shrink-0 text-text-primary",
+    input:
+      "h-full min-w-0 flex-1 bg-transparent font-sans text-[length:var(--text-body)] font-medium leading-[var(--text-body--line-height)] tracking-normal text-text-primary placeholder:text-text-primary focus:outline-none",
+  },
+  toolbar: {
+    form: "w-full shrink-0 lg:w-[406px] lg:max-w-[406px]",
+    container:
+      "relative flex h-[48px] w-full items-center gap-[var(--spacing-space-10)] rounded-[var(--radius-999)] border border-text-inverse/40 bg-transparent py-[var(--spacing-space-10)] pe-[var(--spacing-space-16)] ps-[var(--spacing-space-20)] transition-colors focus-within:border-text-inverse focus-within:bg-text-inverse/10",
+    icon: "pointer-events-none size-5 shrink-0 text-text-inverse/70",
+    input:
+      "h-full min-w-0 flex-1 bg-transparent font-sans text-[16px] font-medium leading-[1.5] tracking-normal text-text-inverse placeholder:text-text-inverse/55 focus:outline-none",
+  },
+  compact: {
+    form: "w-full shrink-0",
+    container:
+      "relative flex h-10 w-full items-center gap-[var(--spacing-space-10)] rounded-[var(--radius-999)] border border-text-inverse/40 bg-transparent py-[var(--spacing-space-8)] pe-[var(--spacing-space-16)] ps-[var(--spacing-space-16)] transition-colors focus-within:border-text-inverse focus-within:bg-text-inverse/10",
+    icon: "pointer-events-none size-4 shrink-0 text-text-inverse/70",
+    input:
+      "h-full min-w-0 flex-1 bg-transparent font-sans text-[14px] font-medium leading-[1.5] tracking-normal text-text-inverse placeholder:text-text-inverse/55 focus:outline-none",
+  },
+} as const;
 
 function buildBasePathUrl(
   basePath: string,
@@ -50,13 +77,15 @@ export function SearchPanel({
   city,
   initialQuery = "",
   variant = "hero",
+  placeholder,
   currentQuery,
   basePath,
 }: {
   country: string;
   city: string;
   initialQuery?: string;
-  variant?: "hero" | "toolbar";
+  variant?: "hero" | "toolbar" | "compact";
+  placeholder?: string;
   currentQuery?: Partial<VehicleSearchQuery>;
   basePath?: string;
 }) {
@@ -64,19 +93,30 @@ export function SearchPanel({
   const bodyLabels = useTranslations("BodyTypes");
   const router = useRouter();
   const queryId = useId();
+
   const [query, setQuery] = useState(initialQuery);
+  const [hasEdited, setHasEdited] = useState(false);
+  const isFocusedRef = useRef(false);
   const [selectedQuery, setSelectedQuery] =
     useState<Partial<VehicleSearchQuery> | null>(null);
-  const [suggestions, setSuggestions] =
-    useState<SearchSuggestion[]>(popularSuggestions);
+  const [suggestions, setSuggestions] = useState<SearchSuggestion[]>([]);
   const [open, setOpen] = useState(false);
 
   const trimmed = query.trim();
   const showingPopular = trimmed.length < 2;
-  const isToolbar = variant === "toolbar";
+  const isToolbar = variant === "toolbar" || variant === "compact";
+  const styles = VARIANT_STYLES[variant];
+
+  const resolvedPlaceholder =
+    placeholder ??
+    (isToolbar
+      ? t.has("toolbarPlaceholder")
+        ? t("toolbarPlaceholder")
+        : "Describe the car you're looking for"
+      : t("queryPlaceholder"));
 
   useEffect(() => {
-    if (trimmed.length < 2 || selectedQuery !== null) {
+    if (!hasEdited || trimmed.length < 2 || selectedQuery !== null) {
       return;
     }
 
@@ -94,11 +134,14 @@ export function SearchPanel({
         };
         if (body.success && body.data) {
           setSuggestions(body.data);
-          setOpen(true);
+          if (isFocusedRef.current) {
+            setOpen(true);
+          }
         }
       } catch (error) {
-        if (error instanceof DOMException && error.name === "AbortError")
+        if (error instanceof DOMException && error.name === "AbortError") {
           return;
+        }
       }
     }, 160);
 
@@ -106,7 +149,7 @@ export function SearchPanel({
       controller.abort();
       window.clearTimeout(timer);
     };
-  }, [city, country, selectedQuery, trimmed]);
+  }, [city, country, hasEdited, selectedQuery, trimmed]);
 
   function navigate(next: Partial<VehicleSearchQuery>) {
     setOpen(false);
@@ -124,6 +167,10 @@ export function SearchPanel({
       navigate(selectedQuery);
       return;
     }
+    if (isToolbar && !hasEdited && !currentQuery?.q) {
+      navigate({});
+      return;
+    }
     navigate({ q: trimmed || undefined });
   }
 
@@ -133,70 +180,57 @@ export function SearchPanel({
     if (suggestion.kind === "famous") {
       return getFamousSearch(suggestion.slug)?.query ?? {};
     }
-
     if (suggestion.kind === "bodyType") {
       return { bodyType: suggestion.slug };
     }
-
     if (suggestion.kind === "make") {
       return { make: suggestion.slug, model: undefined };
     }
-
     return { make: suggestion.makeSlug, model: suggestion.slug };
   }
 
   function applySuggestion(suggestion: SearchSuggestion) {
-    setQuery(suggestionLabel(suggestion));
     const next = suggestionQuery(suggestion);
-    setSelectedQuery(next);
     setOpen(false);
 
     if (isToolbar) {
+      setQuery("");
+      setHasEdited(false);
+      setSelectedQuery(null);
       navigate(next);
+      return;
     }
+
+    setQuery(suggestionLabel(suggestion));
+    setSelectedQuery(next);
   }
 
   function suggestionLabel(suggestion: SearchSuggestion) {
-    if (suggestion.kind === "famous")
+    if (suggestion.kind === "famous") {
       return t(`famous.${suggestion.messageKey}`);
-    if (suggestion.kind === "bodyType") return bodyLabels(suggestion.slug);
+    }
+    if (suggestion.kind === "bodyType") {
+      return bodyLabels(suggestion.slug);
+    }
     return suggestion.label;
   }
 
   const visible = showingPopular ? popularSuggestions : suggestions;
 
   return (
-    <form
-      role="search"
-      onSubmit={onSubmit}
-      className={
-        isToolbar
-          ? "w-full shrink-0 lg:max-w-[330px]"
-          : "mx-auto w-full max-w-[361px] md:max-w-[561px] lg:max-w-[637px]"
-      }
-    >
+    <form role="search" onSubmit={onSubmit} className={styles.form}>
       <div
-        className={
-          isToolbar
-            ? "relative flex h-11 w-full items-center rounded-[var(--radius-999)] border border-white/25 bg-white/5 px-1.5 transition-colors focus-within:border-white/60 focus-within:bg-white/10"
-            : "relative flex h-[54px] w-full items-center justify-between gap-[var(--spacing-space-8)] rounded-[var(--radius-999)] border border-white/50 bg-[#CFCFCF] py-[var(--spacing-space-0)] ps-[var(--spacing-space-16)] pe-[5px] transition-all focus-within:border-white focus-within:bg-white focus-within:shadow-spread dark:border-white/15"
-        }
+        className={styles.container}
         onBlur={(event) => {
           if (
             !event.currentTarget.contains(event.relatedTarget as Node | null)
           ) {
+            isFocusedRef.current = false;
             setOpen(false);
           }
         }}
       >
-        <Search
-          strokeWidth={2}
-          className={
-            isToolbar
-              ? "pointer-events-none ms-2.5 size-4 shrink-0 text-white/70"
-              : "pointer-events-none size-6 shrink-0 text-text-primary"
-          }
-        />
+        <Search strokeWidth={2} className={styles.icon} />
 
         <input
           id={queryId}
@@ -204,11 +238,17 @@ export function SearchPanel({
           value={query}
           onChange={(event) => {
             setQuery(event.target.value);
+            setHasEdited(true);
             setSelectedQuery(null);
             setOpen(true);
           }}
-          onFocus={() => setOpen(true)}
-          placeholder={t("queryPlaceholder")}
+          onFocus={() => {
+            isFocusedRef.current = true;
+            if (showingPopular || suggestions.length > 0) {
+              setOpen(true);
+            }
+          }}
+          placeholder={resolvedPlaceholder}
           autoComplete="off"
           spellCheck={false}
           aria-label={t("query")}
@@ -216,11 +256,7 @@ export function SearchPanel({
           aria-expanded={open}
           aria-controls={`${queryId}-suggestions`}
           aria-autocomplete="list"
-          className={
-            isToolbar
-              ? "h-full min-w-0 flex-1 bg-transparent px-2.5 text-sm text-white placeholder:text-white/70 focus:outline-none"
-              : "h-full min-w-0 flex-1 bg-transparent font-sans text-[length:var(--text-body)] font-medium leading-[var(--text-body--line-height)] tracking-normal text-text-primary placeholder:text-text-primary focus:outline-none"
-          }
+          className={styles.input}
         />
 
         {isToolbar ? (
@@ -230,12 +266,15 @@ export function SearchPanel({
               aria-label="Clear search"
               onClick={() => {
                 setQuery("");
+                setHasEdited(false);
                 setSelectedQuery(null);
-                if (initialQuery) {
+                setSuggestions([]);
+                setOpen(false);
+                if (initialQuery && currentQuery?.q) {
                   navigate({ q: undefined });
                 }
               }}
-              className="me-1.5 flex size-7 shrink-0 items-center justify-center rounded-[var(--radius-999)] text-white/70 transition-colors hover:bg-white/10 hover:text-white"
+              className="me-1.5 flex size-7 shrink-0 items-center justify-center rounded-(--radius-999) text-text-inverse/70 transition-colors hover:bg-text-inverse/10 hover:text-text-inverse"
             >
               <X className="size-3.5" />
             </button>
@@ -244,7 +283,7 @@ export function SearchPanel({
           <Button
             type="submit"
             aria-label={t("submit")}
-            className="flex h-[var(--spacing-dim-44)] w-[var(--spacing-dim-44)] shrink-0 items-center justify-center rounded-[var(--radius-999)] bg-primary p-0 text-primary-foreground shadow-sm transition-all hover:bg-primary/90 lg:w-auto lg:min-w-[147px] lg:gap-[var(--spacing-space-10)] lg:px-[var(--spacing-space-24)] lg:py-[var(--spacing-space-10)]"
+            className="flex h-(--spacing-dim-44) w-(--spacing-dim-44) shrink-0 items-center justify-center rounded-(--radius-999) bg-primary p-0 text-primary-foreground shadow-sm transition-all hover:bg-primary/90 lg:w-auto lg:min-w-36.75 lg:gap-(--spacing-space-10) lg:px-(--spacing-space-24) lg:py-(--spacing-space-10)"
           >
             <span className="hidden whitespace-nowrap text-sm font-medium lg:inline">
               {t("submit")}
@@ -258,7 +297,7 @@ export function SearchPanel({
             id={`${queryId}-suggestions`}
             role="listbox"
             aria-label={showingPopular ? t("popular") : t("suggestions")}
-            className="absolute inset-x-0 top-[calc(100%+8px)] z-30 max-h-72 overflow-auto rounded-2xl border border-border-default bg-background-primary p-1.5 text-start shadow-large"
+            className="absolute inset-x-0 top-[calc(100%+8px)] z-50 max-h-72 overflow-auto rounded-2xl border border-border-default bg-background-primary p-1.5 text-start shadow-large"
           >
             {visible.map((suggestion) => (
               <li key={`${suggestion.kind}-${suggestion.slug}`}>

@@ -2,8 +2,9 @@
 
 import * as React from "react";
 import Image from "next/image";
+import { Crown } from "lucide-react";
 
-import { CrownIcon } from "@/components/icons";
+import { Badge } from "@/components/ui/badge";
 import { ListingGalleryModal } from "@/components/car-detail/ListingGalleryModal";
 
 const normalizeImageSrc = (src: string) => {
@@ -50,12 +51,16 @@ export function ListingDesktopGallery({
     setModalOpen(true);
   };
 
-  const premiumBadge = isFeatured ? (
-    <span className="pointer-events-none absolute start-3 top-3 z-10 inline-flex h-[26px] items-center gap-1.5 rounded-full bg-warning px-2.5 text-xs font-semibold text-text-inverse shadow-small">
-      <CrownIcon className="size-3.5 shrink-0 fill-current" />
-      <span>{premiumLabel}</span>
-    </span>
-  ) : null;
+  const premiumBadge =
+    isFeatured && premiumLabel ? (
+      <Badge
+        variant="premium"
+        className="pointer-events-none absolute start-3 top-3 z-10 max-w-[calc(100%-24px)]"
+      >
+        <Crown className="shrink-0" />
+        <span className="truncate">{premiumLabel}</span>
+      </Badge>
+    ) : null;
 
   return (
     <>
@@ -262,7 +267,7 @@ export function ListingDesktopGallery({
                 <button
                   type="button"
                   onClick={() => openAt(0)}
-                  className="absolute bottom-3 end-3 z-10 cursor-pointer rounded-full bg-white px-4 py-2 text-xs font-semibold text-gray-900 shadow-md transition-colors hover:bg-gray-100"
+                  className="absolute bottom-3 end-3 z-10 inline-flex h-9 min-w-[125px] cursor-pointer items-center justify-center gap-[var(--spacing-space-6)] whitespace-nowrap rounded-[var(--radius-999)] bg-background-primary px-[var(--spacing-space-12)] py-0 text-center font-sans text-[13px] font-medium leading-[1.1] tracking-normal text-text-primary shadow-small transition-colors hover:bg-background-secondary"
                 >
                   {buttonLabel}
                 </button>

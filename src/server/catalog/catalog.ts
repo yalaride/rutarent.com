@@ -41,22 +41,86 @@ export async function getListingForPath(input: {
   country: string;
   city: string;
   makeToken: string;
-  modelToken: string;
+  modelToken?: string;
+  year?: number;
   id?: string;
 }): Promise<VehicleListing | undefined> {
-  if (input.id) {
-    const byId = await getListingById(input.id);
-    if (byId && byId.city === input.city) return byId;
-  }
-
   const make = makeFromToken(input.makeToken);
   if (!make) return undefined;
-  return getListing(input.country, input.city, `${make.slug}-${input.modelToken.toLowerCase()}`);
+
+  if (input.id) {
+    const byId = await getListingById(input.id);
+    if (
+      byId &&
+      byId.country === input.country &&
+      byId.city === input.city &&
+      byId.makeSlug === make.slug &&
+      (!input.modelToken ||
+        byId.modelSlug === input.modelToken.toLowerCase()) &&
+      (input.year === undefined ||
+        byId.year === undefined ||
+        byId.year === input.year)
+    ) {
+      return byId;
+    }
+  }
+
+  if (!input.modelToken) return undefined;
+
+  const listing = await getListing(
+    input.country,
+    input.city,
+    `${make.slug}-${input.modelToken.toLowerCase()}`,
+  );
+  return listing &&
+    (input.year === undefined ||
+      listing.year === undefined ||
+      listing.year === input.year)
+    ? listing
+    : undefined;
 }
 
 export async function listMakes(country: string, city: string) {
   if (!isRemoteCatalog) return makeOptions(country, city);
   return listRemoteMakes(country, city);
+}
+
+const MAKE_COUNT_PAGE_SIZE = 48;
+const MAKE_COUNT_PAGE_CAP = 100;
+
+export async function countListingsByMake(
+  country: string,
+  city: string,
+  locale: VehicleSearchQuery["locale"],
+) {
+  const counts = new Map<string, number>();
+  let page = 1;
+
+  while (page <= MAKE_COUNT_PAGE_CAP) {
+    const result = await searchCatalog({
+      country,
+      city,
+      locale,
+      sort: "recommended",
+      page,
+      limit: MAKE_COUNT_PAGE_SIZE,
+    });
+
+    for (const listing of result.items) {
+      counts.set(listing.makeSlug, (counts.get(listing.makeSlug) ?? 0) + 1);
+    }
+
+    if (
+      result.items.length === 0 ||
+      page * result.limit >= result.total
+    ) {
+      break;
+    }
+
+    page += 1;
+  }
+
+  return counts;
 }
 
 export async function listModels(country: string, city: string) {

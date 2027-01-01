@@ -2,13 +2,11 @@
 
 import * as React from "react";
 import Image from "next/image";
+import { Crown } from "lucide-react";
 
 import { ListingGalleryModal } from "@/components/car-detail/ListingGalleryModal";
-import {
-  ChevronLeftIcon,
-  ChevronRightIcon,
-  CrownIcon,
-} from "@/components/icons";
+import { ChevronLeftIcon, ChevronRightIcon } from "@/components/icons";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 
 const normalizeImageSrc = (src: string) => {
@@ -81,11 +79,14 @@ export function ListingMobileGallery({
             className="object-cover"
           />
 
-          {isFeatured ? (
-            <span className="pointer-events-none absolute start-3 top-3 z-10 inline-flex h-[26px] items-center gap-1.5 rounded-full bg-warning px-2.5 text-xs font-semibold text-text-inverse shadow-small">
-              <CrownIcon className="size-3.5 shrink-0 fill-current" />
-              <span>{premiumLabel}</span>
-            </span>
+          {isFeatured && premiumLabel ? (
+            <Badge
+              variant="premium"
+              className="pointer-events-none absolute start-3 top-3 z-10 max-w-[calc(100%-24px)]"
+            >
+              <Crown className="shrink-0" />
+              <span className="truncate">{premiumLabel}</span>
+            </Badge>
           ) : null}
 
           <span className="pointer-events-none absolute bottom-3 end-3 z-10 inline-flex h-7 items-center rounded-full bg-background-primary px-3 text-xs font-semibold text-text-primary shadow-small">

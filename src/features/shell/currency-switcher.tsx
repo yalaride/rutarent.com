@@ -1,14 +1,15 @@
 "use client";
 
-import { useTransition } from "react";
-import { useTranslations } from "next-intl";
 import { ChevronDownIcon } from "lucide-react";
+import { useTranslations } from "next-intl";
+import { useId } from "react";
 
 import {
   CURRENCY_CODES,
+  CURRENCY_SYMBOLS,
+  isCurrencyCode,
   type CurrencyCode,
 } from "@/domain/currency/currencies";
-import { setDisplayCurrency } from "@/features/preferences/set-currency";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -16,6 +17,12 @@ import {
   DropdownMenuRadioItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+
+function formatCurrencyOption(code: CurrencyCode) {
+  return `${code} ${CURRENCY_SYMBOLS[code]}`;
+}
 
 export function CurrencySwitcher({
   value,
@@ -24,46 +31,49 @@ export function CurrencySwitcher({
 }: {
   value: CurrencyCode;
   label: string;
-  onChange?: (currency: CurrencyCode) => void;
+  onChange: (currency: CurrencyCode) => void;
 }) {
   const t = useTranslations("Currencies");
-  const [pending, startTransition] = useTransition();
+  const inputId = useId();
+  const displayValue = formatCurrencyOption(value);
 
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <button
-          type="button"
-          aria-label={label}
-          disabled={pending}
-          className="group relative flex w-full cursor-pointer items-center justify-between rounded-xl border border-border-default bg-background-primary p-3 text-start text-sm font-medium text-text-primary outline-none transition-colors hover:border-primary focus-visible:border-primary focus-visible:ring-1 focus-visible:ring-primary disabled:cursor-not-allowed disabled:opacity-50 data-[state=open]:border-primary"
+      <div className="group relative">
+        <DropdownMenuTrigger asChild>
+          <Input
+            id={inputId}
+            type="text"
+            readOnly
+            aria-label={label}
+            value={displayValue}
+            className="peer cursor-pointer pe-9 text-transparent caret-transparent select-none data-[state=open]:border-primary"
+          />
+        </DropdownMenuTrigger>
+
+        <Label
+          htmlFor={inputId}
+          className="pointer-events-none absolute -top-2.5 inset-s-3 bg-background-primary px-1.5 text-xs font-medium text-text-secondary"
         >
-          <span className="pointer-events-none absolute -top-2.5 start-3 bg-background-primary px-1.5 text-xs font-medium text-text-secondary">
-            {label}
-          </span>
-          <div className="flex items-center gap-2 truncate">
-            <span className="font-semibold">{value}</span>
-            <span className="truncate text-xs text-text-secondary">
-              {t(value)}
-            </span>
-          </div>
-          <ChevronDownIcon className="size-4 shrink-0 text-text-secondary transition-transform duration-200 group-hover:text-primary group-data-[state=open]:rotate-180 group-data-[state=open]:text-primary" />
-        </button>
-      </DropdownMenuTrigger>
+          {label}
+        </Label>
+
+        <div className="pointer-events-none absolute inset-y-0 inset-s-3 inset-e-9 flex items-center truncate text-sm font-medium text-text-disabled">
+          {displayValue}
+        </div>
+
+        <ChevronDownIcon className="pointer-events-none absolute inset-e-3 top-1/2 size-4 -translate-y-1/2 text-text-disabled transition-transform duration-200 group-hover:text-primary peer-data-[state=open]:rotate-180 peer-data-[state=open]:text-primary" />
+      </div>
+
       <DropdownMenuContent
         align="start"
-        className="z-50 max-h-56 w-[var(--radix-dropdown-menu-trigger-width)] overflow-y-auto rounded-xl border border-border-default bg-background-primary p-1.5 shadow-xl"
+        className="z-70 max-h-56 w-(--radix-dropdown-menu-trigger-width) overflow-y-auto rounded-xl border border-border-default bg-background-primary p-1.5 shadow-xl"
       >
         <DropdownMenuRadioGroup
           value={value}
           onValueChange={(next) => {
-            const chosen = next as CurrencyCode;
-            if (onChange) {
-              onChange(chosen);
-            } else {
-              startTransition(() => {
-                void setDisplayCurrency(chosen);
-              });
+            if (isCurrencyCode(next)) {
+              onChange(next);
             }
           }}
         >
@@ -71,20 +81,22 @@ export function CurrencySwitcher({
             const selected = code === value;
 
             return (
-            <DropdownMenuRadioItem
-              key={code}
-              value={code}
-              className={`flex cursor-pointer items-center justify-between rounded-lg px-3 py-2 text-sm outline-none transition-colors hover:bg-primary/10 hover:text-primary focus:bg-primary/10 focus:text-primary [&_[data-slot=dropdown-menu-radio-item-indicator]]:hidden ${
-                selected
-                  ? "bg-primary/15 font-semibold text-primary"
-                  : "text-text-primary"
-              }`}
-            >
-              <span className="font-medium">{code}</span>
-              <span className={`text-xs ${selected ? "text-primary" : "text-text-secondary"}`}>
-                {t(code)}
-              </span>
-            </DropdownMenuRadioItem>
+              <DropdownMenuRadioItem
+                key={code}
+                value={code}
+                className={`flex cursor-pointer items-center justify-between rounded-lg px-3 py-2 text-sm outline-none transition-colors hover:bg-primary/10 hover:text-primary focus:bg-primary/10 focus:text-primary **:data-[slot=dropdown-menu-radio-item-indicator]:hidden ${
+                  selected
+                    ? "bg-primary/15 font-semibold text-primary"
+                    : "text-text-primary"
+                }`}
+              >
+                <span className="font-medium">{formatCurrencyOption(code)}</span>
+                <span
+                  className={`text-xs ${selected ? "text-primary" : "text-text-secondary"}`}
+                >
+                  {t(code)}
+                </span>
+              </DropdownMenuRadioItem>
             );
           })}
         </DropdownMenuRadioGroup>

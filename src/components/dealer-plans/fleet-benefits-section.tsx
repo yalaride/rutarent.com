@@ -58,7 +58,7 @@ export async function FleetBenefitsSection() {
         <div className="flex w-full flex-col items-center gap-[var(--spacing-space-40)] lg:gap-[60px]">
           {/* Header Block (686px max-width, 12px gap) */}
           <div className="mx-auto flex w-full max-w-[686px] flex-col items-center gap-[var(--spacing-space-12)] text-center">
-            <h2 className="w-full text-[length:var(--text-h1)] leading-[1.16] font-semibold tracking-[-0.02em] text-text-primary md:text-[length:var(--text-title)] lg:text-[3rem]">
+            <h2 className="w-full text-[36px] leading-[1.16] font-semibold tracking-[-0.02em] text-text-primary md:text-[3rem]">
               {t("title")}
             </h2>
             <p className="w-full text-[length:var(--text-body)] leading-[var(--text-body--line-height)] font-normal text-text-secondary">
@@ -73,10 +73,10 @@ export async function FleetBenefitsSection() {
                 key={id}
                 className="flex w-full flex-col items-start gap-[var(--spacing-space-20)]"
               >
-                <Icon className="h-[52px] w-[52px] shrink-0 text-primary" />
+                <Icon className="h-[39px] w-[39px] shrink-0 text-primary lg:h-[37.86px] lg:w-[39.68px]" />
 
                 <div className="flex w-full flex-col items-start gap-[var(--spacing-space-8)] text-start">
-                  <h3 className="w-full text-[length:var(--text-h4)] leading-[1.26] font-semibold tracking-[-0.02em] text-text-primary">
+                  <h3 className="w-full text-[20px] leading-[1.26] font-semibold tracking-[-0.02em] text-text-primary md:text-[length:var(--text-h4)]">
                     {title}
                   </h3>
                   <p className="w-full text-[length:var(--text-body)] leading-[var(--text-body--line-height)] font-normal text-text-secondary">

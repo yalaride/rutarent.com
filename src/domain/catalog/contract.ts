@@ -15,6 +15,7 @@ export const vehicleListingSchema = z.object({
   makeSlug: z.string(),
   model: z.string(),
   modelSlug: z.string(),
+  year: z.number().int().optional(),
   bodyType: z.enum(BODY_TYPES),
   seats: z.number().int(),
   transmission: z.enum(["automatic", "manual"]),

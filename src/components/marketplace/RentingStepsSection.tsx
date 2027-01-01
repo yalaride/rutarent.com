@@ -48,7 +48,7 @@ export function RentingStepsSection() {
     <section className="w-full bg-background-primary pt-[var(--spacing-space-40)] pb-[var(--spacing-space-40)] lg:pb-[var(--spacing-space-80)]">
       <LayoutWrapper>
         <div className="mx-auto flex w-full max-w-[1280px] flex-col items-center gap-[var(--spacing-space-30)] md:gap-[var(--spacing-space-40)] lg:gap-[60px]">
-          <h2 className="w-full text-center text-[length:var(--text-h1)] leading-[1.16] font-semibold tracking-[-0.02em] text-text-primary md:text-[length:var(--text-title)] lg:text-[3rem]">
+          <h2 className="w-full text-center text-[length:var(--text-h3)] leading-[var(--text-h3--line-height)] font-semibold tracking-[-0.02em] text-text-primary md:text-[length:var(--text-h2)] md:leading-[var(--text-h2--line-height)]">
             {t("title")}
           </h2>
 
@@ -74,7 +74,7 @@ export function RentingStepsSection() {
                   </div>
 
                   <div className="flex flex-1 flex-col items-start gap-[var(--spacing-space-8)] px-[var(--spacing-space-20)] pt-[var(--spacing-space-20)] pb-[var(--spacing-space-24)] text-start">
-                    <h3 className="w-full text-[length:var(--text-h3)] leading-[1.26] font-semibold tracking-[-0.02em] text-text-primary">
+                    <h3 className="w-full text-[length:var(--text-h4)] leading-[var(--text-h4--line-height)] font-semibold tracking-[-0.02em] text-text-primary">
                       {t(`steps.${id}.title`)}
                     </h3>
                     <p className="w-full text-[length:var(--text-body)] leading-[var(--text-body--line-height)] font-normal text-text-secondary">

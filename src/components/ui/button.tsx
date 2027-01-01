@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 import { Slot } from "radix-ui";
 
 const buttonVariants = cva(
-  "group/button inline-flex shrink-0 cursor-pointer items-center justify-center rounded-full font-medium whitespace-nowrap transition-all outline-none select-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 active:scale-[0.98] [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "group/button inline-flex shrink-0 cursor-pointer items-center justify-center rounded-full text-base font-medium whitespace-nowrap transition-all outline-none select-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 active:scale-[0.98] [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
@@ -36,13 +36,13 @@ const buttonVariants = cva(
       },
       size: {
         lg: "h-12 gap-2.5 px-6 py-2.5 text-base [&_svg:not([class*='size-'])]:size-5",
-        sm: "h-10 gap-1.5 px-4 py-0 text-sm [&_svg:not([class*='size-'])]:size-4",
+        sm: "h-10 gap-1.5 px-4 py-0 text-base [&_svg:not([class*='size-'])]:size-4",
 
         "icon-text-lg":
           "h-12 w-[178.5px] gap-2 pl-5 pr-6 py-2.5 text-base [&_svg:not([class*='size-'])]:size-5",
 
         "icon-text-sm":
-          "h-10 gap-2 px-4 py-0 text-sm [&_svg:not([class*='size-'])]:size-4",
+          "h-10 gap-2 px-4 py-0 text-base [&_svg:not([class*='size-'])]:size-4",
 
         "icon-wide": "h-10 w-[135px] p-0 [&_svg:not([class*='size-'])]:size-5",
 

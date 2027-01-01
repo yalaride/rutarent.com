@@ -1,22 +1,27 @@
 ﻿import type { Metadata } from "next";
-import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
 
-import { Skeleton } from "@/components/ui/skeleton";
 import { makeFromToken } from "@/domain/catalog/directory";
 import type { RawSearchParams } from "@/domain/catalog/params";
-import { DEFAULT_LOCALE, isLocale, LOCALES } from "@/domain/geo/locales";
+import { isLocale, LOCALES, type AppLocale } from "@/domain/geo/locales";
 import { countryHubPath } from "@/domain/routing/country-paths";
 import {
   catalogPath,
   indexableStaticPaths,
   listingPath,
   queryFromView,
+  type RentView,
 } from "@/domain/routing/rent-paths";
+import {
+  MarketHomeSkeleton,
+  SearchScreenSkeleton,
+} from "@/features/catalog/catalog-route-skeleton";
 import { ListingDetail } from "@/features/catalog/listing-detail";
+import { ListingRouteFallback } from "@/features/catalog/listing-route-fallback";
 import { MarketHome } from "@/features/home/market-home";
 import { SearchScreen } from "@/features/search/search-screen";
+import { hasHeaderSearchFilters } from "@/features/shell/header-search";
 import { AppShell } from "@/features/shell/app-shell";
 import { redirect } from "@/i18n/navigation";
 import { getListingForPath } from "@/server/catalog/catalog";
@@ -26,12 +31,7 @@ import {
   rentView,
   searchQueryFor,
 } from "@/server/rent/resolve-rent";
-import {
-  buildRentMetadata,
-  vehicleJsonLd,
-  websiteJsonLd,
-} from "@/server/seo/metadata";
-import { absoluteUrl } from "@/server/seo/origins";
+import { buildRentMetadata } from "@/server/seo/metadata";
 import { requestLocale } from "@/server/seo/request-locale";
 
 type PageParams = { locale: string; slug: string[] };
@@ -57,7 +57,6 @@ export async function generateMetadata({
   if (!locale) return {};
   const view = rentView(slug);
   if (!view) return {};
-  const query = searchQueryFor(view, raw, locale);
   const listing =
     view.kind === "listing"
       ? await getListingForPath({
@@ -65,6 +64,7 @@ export async function generateMetadata({
           city: view.market.city,
           makeToken: view.makeToken,
           modelToken: view.modelToken,
+          year: view.year,
           id: typeof raw.id === "string" ? raw.id : undefined,
         })
       : undefined;
@@ -84,30 +84,12 @@ export async function generateMetadata({
     locale,
     view,
     path,
-    indexable: isIndexable(view, query),
+    indexable: false,
     listing,
   });
 }
 
-export default function RentRoute({
-  params,
-  searchParams,
-}: {
-  params: Promise<PageParams>;
-  searchParams: Promise<RawSearchParams>;
-}) {
-  return (
-    <Suspense
-      fallback={
-        <Skeleton className="mx-auto mt-8 h-80 max-w-6xl rounded-2xl" />
-      }
-    >
-      <RentRouteContent params={params} searchParams={searchParams} />
-    </Suspense>
-  );
-}
-
-async function RentRouteContent({
+export default async function RentRoute({
   params,
   searchParams,
 }: {
@@ -127,13 +109,62 @@ async function RentRouteContent({
   }
 
   const query = searchQueryFor(view, raw, locale);
+  const showHome =
+    (view.kind === "country" || view.kind === "city") &&
+    isIndexable(view, query);
+  const contentFallback =
+    view.kind === "listing" ? (
+      <ListingRouteFallback />
+    ) : showHome ? (
+      <MarketHomeSkeleton />
+    ) : (
+      <SearchScreenSkeleton />
+    );
 
+  return (
+    <AppShell
+      locale={locale}
+      market={view.market}
+      scope={view.kind === "country" ? "country" : "city"}
+      hasSearchFilters={
+        view.kind === "listing" ? false : hasHeaderSearchFilters(raw)
+      }
+      contentFallback={contentFallback}
+    >
+      <RentRouteContent
+        locale={locale}
+        slug={slug}
+        raw={raw}
+        view={view}
+        query={query}
+        showHome={showHome}
+      />
+    </AppShell>
+  );
+}
+
+async function RentRouteContent({
+  locale,
+  slug,
+  raw,
+  view,
+  query,
+  showHome,
+}: {
+  locale: AppLocale;
+  slug: string[];
+  raw: RawSearchParams;
+  view: RentView;
+  query: ReturnType<typeof searchQueryFor>;
+  showHome: boolean;
+}) {
   if (view.kind === "listing") {
     const listing = await getListingForPath({
       country: view.market.country,
       city: view.market.city,
       makeToken: view.makeToken,
       modelToken: view.modelToken,
+      year: view.year,
       id: typeof raw.id === "string" ? raw.id : undefined,
     });
     if (!listing || !makeFromToken(view.makeToken)) notFound();
@@ -143,48 +174,24 @@ async function RentRouteContent({
       model: listing.model,
       id: listing.id,
     });
-    const pageUrl = absoluteUrl(
-      locale === DEFAULT_LOCALE ? path : `/${locale}${path}`,
-    );
-
+    if (
+      path.split("?")[0] !== `/${slug.join("/")}` ||
+      raw.id !== listing.id
+    ) {
+      redirect({ href: path, locale });
+    }
     return (
-      <AppShell locale={locale} market={view.market}>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(vehicleJsonLd(listing, locale, pageUrl)),
-          }}
-        />
-        <ListingDetail market={view.market} locale={locale} listing={listing} />
-      </AppShell>
+      <ListingDetail market={view.market} locale={locale} listing={listing} />
     );
   }
 
-  const showHome =
-    (view.kind === "country" || view.kind === "city") && isIndexable(view, query);
-
-  return (
-    <AppShell
-      locale={locale}
+  return showHome ? (
+    <MarketHome
       market={view.market}
+      locale={locale}
       scope={view.kind === "country" ? "country" : "city"}
-      stickyHeader={false}
-    >
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(websiteJsonLd(view.market, locale)),
-        }}
-      />
-      {showHome ? (
-        <MarketHome
-          market={view.market}
-          locale={locale}
-          scope={view.kind === "country" ? "country" : "city"}
-        />
-      ) : (
-        <SearchScreen market={view.market} locale={locale} query={query} />
-      )}
-    </AppShell>
+    />
+  ) : (
+    <SearchScreen market={view.market} locale={locale} query={query} />
   );
 }
